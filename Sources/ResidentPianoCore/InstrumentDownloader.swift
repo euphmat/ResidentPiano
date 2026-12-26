@@ -109,6 +109,10 @@ public struct InstrumentDownloader: Sendable {
     private func fetchOnce(_ entry: ManifestEntry, from url: URL, into directory: URL) async throws {
         let temporary: URL
         let response: URLResponse
+        if url.isFileURL {
+            try save(Data(contentsOf: url), as: entry, into: directory)
+            return
+        }
         do {
             (temporary, response) = try await session.download(from: url)
         } catch let error as URLError where error.code != .cancelled {
@@ -122,16 +126,21 @@ public struct InstrumentDownloader: Sendable {
             let seconds = http.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
             throw RetryableError(underlying: error, retryAfter: seconds.map { min($0, Self.longestDelay) })
         }
-        let data = try Data(contentsOf: temporary, options: .mappedIfSafe)
-        guard Int64(data.count) == entry.bytes, Self.blobSHA1(of: data).map({ $0 == entry.sha1 }) ?? true else {
-            throw RetryableError(underlying: DownloadError.corrupted(entry.path))
+        do {
+            try save(Data(contentsOf: temporary), as: entry, into: directory)
+        } catch DownloadError.corrupted(let path) {
+            throw RetryableError(underlying: DownloadError.corrupted(path))
         }
+    }
 
+    /// 中身を確かめてから、途中の状態が見えないように書き込む。
+    private func save(_ data: Data, as entry: ManifestEntry, into directory: URL) throws {
+        guard Int64(data.count) == entry.bytes, Self.blobSHA1(of: data).map({ $0 == entry.sha1 }) ?? true else {
+            throw DownloadError.corrupted(entry.path)
+        }
         let destination = directory.appendingPathComponent(entry.path)
-        let parent = destination.deletingLastPathComponent()
-        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
-        try? FileManager.default.removeItem(at: destination)
-        try FileManager.default.moveItem(at: temporary, to: destination)
+        try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try data.write(to: destination, options: .atomic)
     }
 
     /// 検査済みのファイルだけを移してくるので、大きさが合っていれば取得済みとみなせる。

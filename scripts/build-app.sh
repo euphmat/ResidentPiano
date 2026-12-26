@@ -13,6 +13,13 @@ mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources"
 cp "$BIN/ResidentPiano" "$CONTENTS/MacOS/"
 strip -x "$CONTENTS/MacOS/ResidentPiano"
 cp Sources/ResidentPiano/Info.plist "$CONTENTS/"
+
+# swift build は、使った SDK の版として対応する最低の macOS の版を記録することがある。
+# そのままだと画面が古い macOS 向けの互換表示になるので、実際の版に直す。
+vtool -set-build-version macos "$(plutil -extract LSMinimumSystemVersion raw "$CONTENTS/Info.plist")" \
+    "$(xcrun --sdk macosx --show-sdk-version)" -replace \
+    -output "$CONTENTS/MacOS/ResidentPiano" "$CONTENTS/MacOS/ResidentPiano"
+
 cp -R Sources/ResidentPiano/Resources/Catalog Sources/ResidentPiano/Resources/Icons "$CONTENTS/Resources/"
 cp .deps/sfizz/LICENSE "$CONTENTS/Resources/sfizz-LICENSE.txt"
 
