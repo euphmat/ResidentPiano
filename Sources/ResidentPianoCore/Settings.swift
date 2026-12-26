@@ -7,7 +7,7 @@ public final class Settings {
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         defaults.register(defaults: [
-            Key.volume: 0.8,
+            Key.volume: 0.9,
             Key.idleSeconds: 60.0,
             Key.bufferFrames: 128,
         ])

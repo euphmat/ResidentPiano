@@ -7,7 +7,7 @@ import RPEngine
 /// - キーボードがつながっていない間は、音源も音声出力も持たない。
 /// - つながったら音源だけを読み、最初の打鍵で音声出力を動かす。
 /// - 無音が続いたら音声出力を止める。音源は残すので、次の打鍵ですぐ鳴る。
-final class PlayerController {
+final class PlayerController: @unchecked Sendable {
     enum LoadState: Equatable {
         case empty
         case loading
@@ -95,7 +95,8 @@ final class PlayerController {
     }
 
     func setVolume(_ volume: Double) {
-        rp_engine_set_volume(engine, Float(volume))
+        // 耳の感じ方に近づけるため、つまみの位置を 2 乗して掛ける。
+        rp_engine_set_volume(engine, Float(volume * volume))
     }
 
     // MARK: 音源

@@ -8,7 +8,7 @@ import ResidentPianoCore
 /// メインスレッドで作り、メインスレッドから使う。
 final class MidiInput {
     /// CoreMIDI の受信スレッドで呼ばれる。
-    typealias MessageHandler = (_ status: UInt8, _ data1: UInt8, _ data2: UInt8) -> Void
+    typealias MessageHandler = @Sendable (_ status: UInt8, _ data1: UInt8, _ data2: UInt8) -> Void
 
     private var client = MIDIClientRef()
     private var inputPort = MIDIPortRef()

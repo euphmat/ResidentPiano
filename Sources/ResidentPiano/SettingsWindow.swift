@@ -45,7 +45,8 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     func windowWillClose(_ notification: Notification) {
-        onClose()
+        // 閉じる処理の途中で自分が解放されないよう、終わってから手放してもらう。
+        DispatchQueue.main.async { self.onClose() }
     }
 }
 
