@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 40
+    # 同じリポジトリのブランチは push で動くので、プルリクエストでは繰り返さない。
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: .deps/sfizz
+          key: sfizz-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-sfizz.sh') }}
+      - name: sfizz をビルドする
+        run: scripts/build-sfizz.sh
+      - name: 単体テスト
+        run: swift test
+        env:
+          RESIDENTPIANO_NETWORK_TESTS: "1"
+      - name: アプリを組み立てる
+        run: scripts/build-app.sh
+      - name: 常駐・検知・復帰を確かめる
+        run: |
+          swift run --configuration release rp-fetch build/instruments warm-grand wurlitzer
+          SCREENSHOT=build/screen.png Tests/e2e/run.sh build/ResidentPiano.app build/instruments
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: build/*.png
+          if-no-files-found: ignore
+      - name: 配布用に固める
+        run: ditto -c -k --keepParent build/ResidentPiano.app build/ResidentPiano.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ResidentPiano
+          path: build/ResidentPiano.zip
