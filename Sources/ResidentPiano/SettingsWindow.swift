@@ -83,6 +83,13 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
 
     func refresh(_ instrument: Instrument) {
         guard isViewLoaded, let row = owner.allInstruments.firstIndex(of: instrument) else { return }
+        // 進み具合だけなら、行を作り直さずに動かす。
+        if case .running(let fraction) = owner.downloadCenter.states[instrument.id],
+           let cell = table.view(atColumn: 0, row: row, makeIfNecessary: false) as? InstrumentCell,
+           let progress = cell.progress {
+            progress.doubleValue = fraction
+            return
+        }
         table.reloadData(forRowIndexes: [row], columnIndexes: [0])
     }
 
@@ -109,11 +116,8 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
         texts.alignment = .leading
         texts.spacing = 2
 
-        let line = NSStackView(views: [icon, texts] + controls(for: instrument, row: row))
-        line.spacing = 10
-        line.edgeInsets = NSEdgeInsets(top: 0, left: 10, bottom: 0, right: 10)
         texts.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        return line
+        return InstrumentCell(views: [icon, texts] + controls(for: instrument, row: row))
     }
 
     private func isFailed(_ instrument: Instrument) -> Bool {
@@ -172,6 +176,30 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
             if response == .alertFirstButtonReturn { self?.owner.removeInstrument(instrument) }
         }
     }
+}
+
+/// 音源の一覧の 1 行。
+private final class InstrumentCell: NSTableCellView {
+    let progress: NSProgressIndicator?
+
+    init(views: [NSView]) {
+        progress = views.lazy.compactMap { $0 as? NSProgressIndicator }.first
+        super.init(frame: .zero)
+        let line = NSStackView(views: views)
+        line.spacing = 10
+        addSubview(line)
+        // 表が幅を決めるまでは幅が 0 なので、右端だけは譲れるようにして、制約どうしをぶつけない。
+        let trailing = line.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -10)
+        trailing.priority = NSLayoutConstraint.Priority(999)
+        NSLayoutConstraint.activate([
+            line.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 10),
+            line.centerYAnchor.constraint(equalTo: centerYAnchor),
+            trailing,
+        ])
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("コードからだけ作る") }
 }
 
 // MARK: ショートカット
