@@ -1,0 +1,363 @@
+// ストリングス（コントラバス・チェロ・ビオラ・バイオリンを鍵盤に並べたもの）
+// 音源: VSCO 2 Community Edition (CC0 1.0) — Versilian Studios
+// scripts/build_strings_overlay.py が作る。手で編集しない。
+
+<global>
+ampeg_attack=0.02
+ampeg_release=0.9
+
+<group> // ContrabassSusVB.sfz
+group_volume=0.0
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav
+lokey=33
+hikey=34
+pitch_keycenter=34
+lovel=0
+hivel=62
+volume=18
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v1_rr1.wav
+lokey=35
+hikey=35
+pitch_keycenter=36
+lovel=0
+hivel=62
+volume=18
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav
+lokey=24
+hikey=30
+pitch_keycenter=30
+lovel=0
+hivel=62
+volume=18
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav
+lokey=31
+hikey=32
+pitch_keycenter=31
+lovel=0
+hivel=62
+volume=18
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v3_rr1.wav
+lokey=33
+hikey=34
+pitch_keycenter=34
+lovel=63
+hivel=127
+volume=6
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v3_rr1.wav
+lokey=35
+hikey=35
+pitch_keycenter=36
+lovel=63
+hivel=127
+volume=6
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v3_rr1.wav
+lokey=24
+hikey=30
+pitch_keycenter=30
+lovel=63
+hivel=127
+volume=6
+<region>
+sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v3_rr1.wav
+lokey=31
+hikey=32
+pitch_keycenter=31
+lovel=63
+hivel=127
+volume=6
+
+<group> // CelloEnsSusVib.sfz
+group_volume=0.0
+<region>
+sample=Strings/Cello Section/susvib/susvib_B1_v1_1.wav
+lokey=45
+hikey=48
+pitch_keycenter=47
+lovel=0
+hivel=62
+volume=16
+<region>
+sample=Strings/Cello Section/susvib/susvib_C1_v1_1.wav
+lokey=36
+hikey=37
+pitch_keycenter=36
+lovel=0
+hivel=62
+volume=16
+<region>
+sample=Strings/Cello Section/susvib/susvib_D2_v1_1.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=0
+hivel=62
+volume=16
+<region>
+sample=Strings/Cello Section/susvib/susvib_E1_v1_1.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=0
+hivel=41
+volume=16
+<region>
+sample=Strings/Cello Section/susvib/susvib_E1_v1_2.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=42
+hivel=62
+volume=16
+<region>
+sample=Strings/Cello Section/susvib/susvib_F2_v1_1.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=0
+hivel=62
+volume=16
+<region>
+sample=Strings/Cello Section/susvib/susvib_G1_v1_1.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=0
+hivel=62
+volume=16
+<region>
+sample=Strings/Cello Section/susvib/susvib_B1_v3_1.wav
+lokey=45
+hikey=48
+pitch_keycenter=47
+lovel=63
+hivel=127
+volume=4
+<region>
+sample=Strings/Cello Section/susvib/susvib_C1_v3_1.wav
+lokey=36
+hikey=37
+pitch_keycenter=36
+lovel=63
+hivel=127
+volume=4
+<region>
+sample=Strings/Cello Section/susvib/susvib_D2_v3_1.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=63
+hivel=127
+volume=4
+<region>
+sample=Strings/Cello Section/susvib/susvib_E1_v3_1.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=63
+hivel=127
+volume=3
+<region>
+sample=Strings/Cello Section/susvib/susvib_F2_v3_1.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=63
+hivel=127
+volume=4
+<region>
+sample=Strings/Cello Section/susvib/susvib_G1_v3_1.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=63
+hivel=127
+volume=4
+
+<group> // ViolaEnsSusVib.sfz
+group_volume=-3.0
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=0
+hivel=62
+volume=28
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=0
+hivel=62
+volume=28
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=0
+hivel=62
+volume=28
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=0
+hivel=62
+volume=28
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=63
+hivel=127
+volume=7
+
+<group> // ViolinEnsSusVib.sfz
+group_volume=9.0
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=0
+hivel=62
+volume=20
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=0
+hivel=62
+volume=20
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=0
+hivel=62
+volume=20
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=0
+hivel=62
+volume=20
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=0
+hivel=62
+volume=20
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav
+lokey=67
+hikey=67
+pitch_keycenter=66
+lovel=0
+hivel=62
+volume=20
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=0
+hivel=62
+volume=20
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav
+lokey=67
+hikey=67
+pitch_keycenter=66
+lovel=63
+hivel=127
+volume=7
+<region>
+sample=Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=63
+hivel=127
+volume=7
