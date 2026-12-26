@@ -34,13 +34,19 @@ jobs:
           key: ${{ steps.sfizz.outputs.cache-primary-key }}
       - name: 単体テスト
         run: swift test
-        env:
-          RESIDENTPIANO_NETWORK_TESTS: "1"
       - name: アプリを組み立てる
         run: scripts/build-app.sh
+      # GitHub の共有マシンからは、公開ファイルの直接の取得が混雑で断られる。
+      # 実際の音源はリポジトリごと取り、アプリと同じ取得処理に渡す。
+      - uses: actions/checkout@v5
+        with:
+          repository: sfzinstruments/GregSullivan.E-Pianos
+          ref: 8c3e581acda3594b553948ff0222d4f84a698376
+          path: build/source/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376
       - name: 常駐・検知・復帰を確かめる
         run: |
-          swift run --configuration release rp-fetch build/instruments warm-grand wurlitzer
+          RESIDENTPIANO_SOURCE_HOST="file://$PWD/build/source" \
+            swift run --configuration release rp-fetch build/instruments wurlitzer cp80
           SCREENSHOT=build/screen.png Tests/e2e/run.sh build/ResidentPiano.app build/instruments
       - uses: actions/upload-artifact@v4
         if: always()

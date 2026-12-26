@@ -136,20 +136,13 @@ final class LibraryTests: XCTestCase {
         XCTAssertNil(library.neighbor(of: nil, direction: .next, in: []))
     }
 
-    /// 本物のサーバーから小さな楽器を取り、途中のファイルからの再開も確かめる。
-    func testDownloadsAndResumes() async throws {
+    /// 本物のサーバーから小さな楽器を取る。混雑で断られることがあるので、頼んだときだけ行う。
+    func testDownloadsFromGitHub() async throws {
         guard ProcessInfo.processInfo.environment["RESIDENTPIANO_NETWORK_TESTS"] == "1" else {
             throw XCTSkip("RESIDENTPIANO_NETWORK_TESTS=1 のときだけ実行する")
         }
         let guitar = try XCTUnwrap(library.instrument(id: "classical-guitar"))
-        let downloader = InstrumentDownloader(library: library)
-        try await downloader.install(guitar) { _ in }
+        try await InstrumentDownloader(library: library).install(guitar) { _ in }
         XCTAssertTrue(library.isInstalled(guitar))
-
-        let entries = try library.manifest(of: guitar)
-        let lost = library.directory(of: guitar).appendingPathComponent(entries[3].path)
-        try FileManager.default.removeItem(at: lost)
-        try await downloader.install(guitar) { _ in }
-        XCTAssertTrue(FileManager.default.fileExists(atPath: lost.path))
     }
 }

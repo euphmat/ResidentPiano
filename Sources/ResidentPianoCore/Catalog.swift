@@ -58,10 +58,13 @@ public struct ManifestEntry: Hashable, Sendable {
         text.split(separator: "\n").compactMap(ManifestEntry.init(line:))
     }
 
-    public func remoteURL(in source: Catalog.Source) -> URL? {
+    public static let defaultHost = URL(string: "https://raw.githubusercontent.com")!
+
+    public func remoteURL(in source: Catalog.Source, host: URL = defaultHost) -> URL? {
         var allowed = CharacterSet.urlPathAllowed
         allowed.remove(charactersIn: "+;")
         guard let escaped = path.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
-        return URL(string: "https://raw.githubusercontent.com/\(source.repo)/\(source.commit)/\(escaped)")
+        let base = host.absoluteString.hasSuffix("/") ? String(host.absoluteString.dropLast()) : host.absoluteString
+        return URL(string: "\(base)/\(source.repo)/\(source.commit)/\(escaped)")
     }
 }

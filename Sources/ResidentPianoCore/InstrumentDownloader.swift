@@ -9,6 +9,7 @@ import CryptoKit
 public enum DownloadError: LocalizedError {
     case badURL(String)
     case badStatus(Int)
+    case tooManyRequests
     case corrupted(String)
     case notEnoughSpace(needed: Int64)
 
@@ -16,6 +17,7 @@ public enum DownloadError: LocalizedError {
         switch self {
         case .badURL(let path): return "ファイルの場所が正しくありません: \(path)"
         case .badStatus(let code): return "サーバーがエラーを返しました（HTTP \(code)）"
+        case .tooManyRequests: return "GitHub が混み合っています。しばらくしてから「再試行」を押すと、続きから取得します"
         case .corrupted(let path): return "ダウンロードしたファイルが壊れています: \(path)"
         case .notEnoughSpace(let needed):
             return "ディスクの空きが足りません。\(ByteCountFormatter.string(fromByteCount: needed, countStyle: .file)) 必要です"
@@ -26,13 +28,17 @@ public enum DownloadError: LocalizedError {
 /// 楽器の音源を GitHub から取ってくる。途中でやめても、次は残りのファイルから続ける。
 public struct InstrumentDownloader: Sendable {
     static let parallelDownloads = 6
-    static let attempts = 5
+    /// 混雑で断られたときも含め、待ち時間を倍にしながら合計 4 分ほど粘る。
+    static let attempts = 8
+    static let longestDelay = 60.0
 
     let library: InstrumentLibrary
+    let host: URL
     let session: URLSession
 
-    public init(library: InstrumentLibrary, session: URLSession? = nil) {
+    public init(library: InstrumentLibrary, host: URL = ManifestEntry.defaultHost, session: URLSession? = nil) {
         self.library = library
+        self.host = host
         if let session {
             self.session = session
         } else {
@@ -76,7 +82,7 @@ public struct InstrumentDownloader: Sendable {
     }
 
     private func fetch(_ entry: ManifestEntry, from source: Catalog.Source, into directory: URL) async throws -> Int64 {
-        guard let url = entry.remoteURL(in: source) else { throw DownloadError.badURL(entry.path) }
+        guard let url = entry.remoteURL(in: source, host: host) else { throw DownloadError.badURL(entry.path) }
         var delay = 1.0
         for _ in 1..<Self.attempts {
             do {
@@ -84,7 +90,7 @@ public struct InstrumentDownloader: Sendable {
                 return entry.bytes
             } catch let error as RetryableError {
                 try await Task.sleep(nanoseconds: UInt64((error.retryAfter ?? delay) * 1_000_000_000))
-                delay *= 2
+                delay = min(delay * 2, Self.longestDelay)
             }
         }
         do {
@@ -111,10 +117,10 @@ public struct InstrumentDownloader: Sendable {
         defer { try? FileManager.default.removeItem(at: temporary) }
 
         if let http = response as? HTTPURLResponse, http.statusCode != 200 {
-            let error = DownloadError.badStatus(http.statusCode)
+            let error: DownloadError = http.statusCode == 429 ? .tooManyRequests : .badStatus(http.statusCode)
             guard http.statusCode == 429 || http.statusCode >= 500 else { throw error }
             let seconds = http.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
-            throw RetryableError(underlying: error, retryAfter: seconds.map { min($0, 120) })
+            throw RetryableError(underlying: error, retryAfter: seconds.map { min($0, Self.longestDelay) })
         }
         let data = try Data(contentsOf: temporary, options: .mappedIfSafe)
         guard Int64(data.count) == entry.bytes, Self.blobSHA1(of: data).map({ $0 == entry.sha1 }) ?? true else {
