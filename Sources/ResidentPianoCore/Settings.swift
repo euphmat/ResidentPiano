@@ -21,6 +21,7 @@ public final class Settings {
         static let idleSeconds = "idleSeconds"
         static let bufferFrames = "bufferFrames"
         static let didOfferFirstDownload = "didOfferFirstDownload"
+        static let unfinishedDownloads = "unfinishedDownloads"
     }
 
     public var instrumentID: String? {
@@ -47,6 +48,12 @@ public final class Settings {
     public var didOfferFirstDownload: Bool {
         get { defaults.bool(forKey: Key.didOfferFirstDownload) }
         set { defaults.set(newValue, forKey: Key.didOfferFirstDownload) }
+    }
+
+    /// 頼まれたのに、まだ取り終えていない楽器の id。頼まれた順。
+    public var unfinishedDownloads: [String] {
+        get { defaults.stringArray(forKey: Key.unfinishedDownloads) ?? [] }
+        set { defaults.set(newValue, forKey: Key.unfinishedDownloads) }
     }
 
     public var shortcuts: ShortcutMap {

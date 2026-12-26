@@ -81,6 +81,11 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
         preferredContentSize = scroll.frame.size
     }
 
+    override func viewDidLayout() {
+        super.viewDidLayout()
+        table.sizeLastColumnToFit()
+    }
+
     func refresh(_ instrument: Instrument) {
         guard isViewLoaded, let row = owner.allInstruments.firstIndex(of: instrument) else { return }
         // 進み具合だけなら、行を作り直さずに動かす。

@@ -61,6 +61,16 @@ final class EngineTests: XCTestCase {
         XCTAssertGreaterThan(render(seconds: 0.1), 0.05, "起こした最初の音が鳴る")
     }
 
+    /// 音声出力は、動かす直前に 1 フレームだけ空回しする。そこで届いた打鍵も、続けて鳴り出すこと。
+    func testNoteStartedInOneFrameWarmupKeepsPlaying() throws {
+        try loadSine()
+        _ = rp_engine_midi(engine, 0x90, 60, 100)
+        _ = rp_engine_set_awake(engine, true)
+        var left: Float = 0, right: Float = 0
+        rp_engine_render(engine, &left, &right, 1)
+        XCTAssertGreaterThan(render(seconds: 0.1), 0.05)
+    }
+
     func testKnobsDoNotWakeSleepingOutput() throws {
         try loadSine()
         XCTAssertFalse(rp_engine_midi(engine, 0xB0, 74, 10))

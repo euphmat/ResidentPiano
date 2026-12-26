@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         player.onStateChange = { [weak self] state in self?.playerChanged(state) }
         player.setVolume(settings.volume)
 
-        downloads = DownloadCenter(library: library)
+        downloads = DownloadCenter(library: library, settings: settings)
         downloads.onChange = { [weak self] instrument in self?.settingsWindow?.refresh(instrument) }
         downloads.onInstalled = { [weak self] instrument in self?.instrumentInstalled(instrument) }
 
@@ -60,6 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DistributedNotificationCenter.default().addObserver(
             self, selector: #selector(reopened), name: LaunchAgent.reopenNotification, object: nil)
         statusMenu.refresh()
+        downloads.resumeUnfinished()
         offerFirstDownload()
     }
 
@@ -207,6 +208,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func instrumentInstalled(_ instrument: Instrument) {
         installed = library.installed
+        Log.notice("音源を追加しました: \(instrument.id)")
         settingsWindow?.refresh(instrument)
         // 初めての 1 台と、最初の起動で続けて届く標準のグランドピアノは、そのまま選ぶ。
         let isUpgrade = instrument.id == "grand-piano" && installed.count == 2 && current?.id == "warm-grand"

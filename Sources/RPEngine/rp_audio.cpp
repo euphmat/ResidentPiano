@@ -140,6 +140,12 @@ bool rp_audio_start(rp_audio *audio, uint32_t buffer_frames)
     if (AudioUnitInitialize(audio->unit) != noErr)
         return false;
     audio->initialized = true;
+
+    // 最初の打鍵の準備（ボイスの割り当てと、しばらく触れていないメモリの読み戻し）は時間がかかることがある。
+    // 締め切りのある音声スレッドに持ち込まないよう、動かす前に 1 フレームだけ描画して済ませる。
+    float left = 0.0f, right = 0.0f;
+    rp_engine_render(audio->engine, &left, &right, 1);
+
     audio->running = AudioOutputUnitStart(audio->unit) == noErr;
     return audio->running;
 }

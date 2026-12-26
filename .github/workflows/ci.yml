@@ -45,9 +45,10 @@ jobs:
           path: build/source/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376
       - name: 常駐・検知・復帰を確かめる
         run: |
-          RESIDENTPIANO_SOURCE_HOST="file://$PWD/build/source" \
-            swift run --configuration release rp-fetch build/instruments wurlitzer cp80
-          SCREENSHOT=build/screen.png Tests/e2e/run.sh build/ResidentPiano.app build/instruments
+          swift run --configuration release rp-fetch build/instruments wurlitzer
+          Tests/e2e/run.sh build/ResidentPiano.app build/instruments
+        env:
+          RESIDENTPIANO_SOURCE_HOST: file://${{ github.workspace }}/build/source
       - uses: actions/upload-artifact@v4
         if: always()
         with:

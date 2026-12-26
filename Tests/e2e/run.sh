@@ -1,7 +1,8 @@
 #!/bin/bash
 # 組み立てたアプリを実際に常駐させ、終了要求・強制終了・キーボードの抜き差し・メモリを確かめる。
 #
-# 使い方: Tests/e2e/run.sh <ResidentPiano.app> <音源のフォルダ>
+# 使い方: Tests/e2e/run.sh <ResidentPiano.app> <wurlitzer を入れた音源のフォルダ>
+# RESIDENTPIANO_SOURCE_HOST に、cp80 の取得元を渡す。画面の写しを build/ に残す。
 # 設定と launchd の登録を書き換えるので、CI でだけ使う。
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -27,11 +28,14 @@ mkdir -p "$SUPPORT"
 cp -R "$INSTRUMENTS"/. "$SUPPORT/"
 defaults write "$LABEL" didOfferFirstDownload -bool true
 defaults write "$LABEL" idleSeconds -float 5
+defaults write "$LABEL" unfinishedDownloads -array cp80
 launchctl setenv RESIDENTPIANO_ALLOW_VIRTUAL_MIDI 1
+launchctl setenv RESIDENTPIANO_SOURCE_HOST "$RESIDENTPIANO_SOURCE_HOST"
 
 echo "== 常駐の開始"
 open "$APP"
 check "launchd の管理下で起動する" 'wait_for "[[ -n \$(agent_pid) ]]" 30'
+check "前に取り終えていなかった音源を、続きから取る" 'wait_log "音源を追加しました: cp80"'
 sleep 3
 PID="$(agent_pid)"
 echo "   キーボードを待っているときのメモリ: $(memory "$PID")"
@@ -72,11 +76,14 @@ BEFORE="$(ps -o cputime= -p "$PID")"
 sleep 20
 echo "   待機 20 秒の間の CPU 時間: $BEFORE → $(ps -o cputime= -p "$PID")"
 
-if [[ -n "${SCREENSHOT:-}" ]]; then
-    osascript -e 'tell application "System Events" to key code 45 using {control down, option down, command down}' 2>&1 | head -2
-    sleep 0.7
-    screencapture -x "$SCREENSHOT" || true
-fi
+echo "== 画面"
+osascript -e 'tell application "System Events" to key code 45 using {control down, option down, command down}' 2>&1 | head -2
+sleep 0.7
+screencapture -x build/hud.png
+open "$APP"
+sleep 3
+screencapture -x build/settings.png
+check "設定画面の制約がぶつからない" '! log show --start "$START" --predicate "process == \"ResidentPiano\"" | grep -q "satisfy constraints"'
 
 echo "== 記録"
 logs | tail -40

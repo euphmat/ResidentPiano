@@ -58,7 +58,10 @@ public struct ManifestEntry: Hashable, Sendable {
         text.split(separator: "\n").compactMap(ManifestEntry.init(line:))
     }
 
-    public static let defaultHost = URL(string: "https://raw.githubusercontent.com")!
+    /// 音源の取得元。テストでは RESIDENTPIANO_SOURCE_HOST に file:// の URL を渡し、
+    /// GitHub の代わりに、その下の <リポジトリ>/<コミット>/ に置いたファイルを使う。
+    public static let defaultHost = ProcessInfo.processInfo.environment["RESIDENTPIANO_SOURCE_HOST"].flatMap(URL.init(string:))
+        ?? URL(string: "https://raw.githubusercontent.com")!
 
     public func remoteURL(in source: Catalog.Source, host: URL = defaultHost) -> URL? {
         var allowed = CharacterSet.urlPathAllowed

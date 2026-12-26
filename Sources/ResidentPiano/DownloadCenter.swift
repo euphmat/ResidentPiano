@@ -2,6 +2,7 @@ import Foundation
 import ResidentPianoCore
 
 /// 音源のダウンロードを 1 つずつ順番に進める。メインスレッドから使う。
+/// 頼まれた楽器は、取り終えるか取りやめるまで設定に残し、途中で終了しても次の起動で続ける。
 @MainActor
 final class DownloadCenter {
     enum State: Equatable {
@@ -16,18 +17,28 @@ final class DownloadCenter {
     var onInstalled: ((Instrument) -> Void)?
 
     private let library: InstrumentLibrary
+    private let settings: Settings
     private var queue: [Instrument] = []
     private var current: (instrument: Instrument, task: Task<Void, Never>)?
 
-    init(library: InstrumentLibrary) {
+    init(library: InstrumentLibrary, settings: Settings) {
         self.library = library
+        self.settings = settings
     }
 
     var isBusy: Bool { current != nil }
 
+    /// 前に動いていたときに取り終えられなかった楽器を、続きから取る。
+    func resumeUnfinished() {
+        let unfinished = settings.unfinishedDownloads.compactMap { library.instrument(id: $0) }
+        settings.unfinishedDownloads = []
+        unfinished.forEach(start)
+    }
+
     func start(_ instrument: Instrument) {
         guard current?.instrument.id != instrument.id, !queue.contains(instrument), !library.isInstalled(instrument) else { return }
         queue.append(instrument)
+        settings.unfinishedDownloads = settings.unfinishedDownloads.filter { $0 != instrument.id } + [instrument.id]
         set(.waiting, for: instrument)
         startNext()
     }
@@ -37,6 +48,7 @@ final class DownloadCenter {
             current.task.cancel()
         } else {
             queue.removeAll { $0.id == instrument.id }
+            forget(instrument)
             set(nil, for: instrument)
         }
     }
@@ -74,9 +86,15 @@ final class DownloadCenter {
 
     private func finish(_ instrument: Instrument, _ result: State?) {
         current = nil
+        // 失敗したものは残し、次の起動でもう一度試す。
+        if result == nil { forget(instrument) }
         set(result, for: instrument)
         if library.isInstalled(instrument) { onInstalled?(instrument) }
         startNext()
+    }
+
+    private func forget(_ instrument: Instrument) {
+        settings.unfinishedDownloads.removeAll { $0 == instrument.id }
     }
 
     private func set(_ state: State?, for instrument: Instrument) {
