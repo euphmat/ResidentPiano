@@ -29,6 +29,7 @@ let package = Package(
                 .unsafeFlags(["-L\(sfizz)/lib"]),
                 .linkedLibrary("sfizz"),
                 .linkedLibrary("m", .when(platforms: [.linux])),
+                .linkedFramework("CoreFoundation", .when(platforms: [.macOS])),
                 .linkedFramework("AudioToolbox", .when(platforms: [.macOS])),
                 .linkedFramework("CoreAudio", .when(platforms: [.macOS])),
             ]
