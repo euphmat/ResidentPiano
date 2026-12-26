@@ -67,7 +67,7 @@ defaults write com.euphmat.ResidentPiano bufferFrames -int 64     # 小さいほ
 
 ```sh
 scripts/build-sfizz.sh   # 最初の 1 回だけ
-swift test
+swift test               # Xcode が必要。コマンドラインツールだけでは XCTest がない
 scripts/build-app.sh     # build/ResidentPiano.app を作る
 ```
 

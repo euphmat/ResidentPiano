@@ -18,7 +18,7 @@ enum LaunchAgent {
         set {
             UserDefaults.standard.set(!newValue, forKey: loginDisabledKey)
             // 登録済みのジョブは今のログイン中そのまま生かし、次のログインで読む plist だけを出し入れする。
-            try? writePropertyList()
+            _ = try? writePropertyList()
         }
     }
 

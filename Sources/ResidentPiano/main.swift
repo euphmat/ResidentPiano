@@ -6,8 +6,11 @@ if LaunchAgent.handOffIfNeeded() {
     exit(EXIT_SUCCESS)
 }
 
-let application = NSApplication.shared
-let delegate = AppDelegate()
-application.delegate = delegate
-application.setActivationPolicy(.accessory)
-application.run()
+MainActor.assumeIsolated {
+    let application = NSApplication.shared
+    let delegate = AppDelegate()
+    application.delegate = delegate
+    application.setActivationPolicy(.accessory)
+    // NSApplication は delegate を弱く持つので、動いている間はここで持ち続ける。
+    withExtendedLifetime(delegate) { application.run() }
+}

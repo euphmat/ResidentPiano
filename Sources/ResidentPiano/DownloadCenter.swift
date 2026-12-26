@@ -47,12 +47,13 @@ final class DownloadCenter {
         set(.running(0), for: instrument)
         // 通信の道具は使うときだけ作り、終われば捨てる。
         let downloader = InstrumentDownloader(library: library)
+        let progress: @Sendable (Double) -> Void = { [weak self] fraction in
+            Task { @MainActor in self?.advance(instrument, to: fraction) }
+        }
         let task = Task { [weak self] in
             var result: State?
             do {
-                try await downloader.install(instrument) { fraction in
-                    Task { @MainActor [weak self] in self?.advance(instrument, to: fraction) }
-                }
+                try await downloader.install(instrument, progress: progress)
             } catch is CancellationError {
                 result = nil
             } catch let error as URLError where error.code == .cancelled {

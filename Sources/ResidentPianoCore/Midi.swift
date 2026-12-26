@@ -65,7 +65,11 @@ public enum MidiPortPolicy {
     static let controlPortWords: Set<String> = ["DAW", "MCU", "HUI", "ALV", "THRU"]
 
     /// 鍵盤がなくても常に存在する、macOS 自身のポート。
-    static let systemDrivers: Set<String> = ["com.apple.AppleMIDIIACDriver", "com.apple.AppleMIDIRTPDriver"]
+    static let systemDrivers: Set<String> = [
+        "com.apple.AppleMIDIIACDriver",
+        "com.apple.AppleMIDIRTPDriver", // ネットワーク MIDI の、以前の macOS での名前
+        "com.apple.AppleMIDINetworkDriver",
+    ]
 
     public static func isPlayable(_ port: MidiPort, allowVirtual: Bool = false) -> Bool {
         if port.isOffline || systemDrivers.contains(port.driver) { return false }

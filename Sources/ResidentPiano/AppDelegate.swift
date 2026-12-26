@@ -48,9 +48,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let player = self.player!
         midi = MidiInput(
-            onMessage: { status, data1, data2 in
+            onMessage: { [weak self] status, data1, data2 in
                 if status & 0xF0 == 0xC0 {
-                    DispatchQueue.main.async { [weak self] in self?.programChanged(to: Int(data1)) }
+                    DispatchQueue.main.async { self?.programChanged(to: Int(data1)) }
                 } else {
                     player.receive(status, data1, data2)
                 }

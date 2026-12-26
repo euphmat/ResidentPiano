@@ -35,6 +35,7 @@ final class MidiTests: XCTestCase {
         XCTAssertFalse(MidiPortPolicy.isPlayable(port("Minilab3 MIDI", offline: true)))
         XCTAssertFalse(MidiPortPolicy.isPlayable(port("Bus 1", driver: "com.apple.AppleMIDIIACDriver")))
         XCTAssertFalse(MidiPortPolicy.isPlayable(port("Session 1", driver: "com.apple.AppleMIDIRTPDriver")))
+        XCTAssertFalse(MidiPortPolicy.isPlayable(port("ネットワーク", driver: "com.apple.AppleMIDINetworkDriver")))
         XCTAssertFalse(MidiPortPolicy.isPlayable(port("Synth Out", driver: "", virtual: true)))
         XCTAssertTrue(MidiPortPolicy.isPlayable(port("Synth Out", driver: "", virtual: true), allowVirtual: true))
     }
