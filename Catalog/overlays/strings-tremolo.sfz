@@ -1,0 +1,327 @@
+// ストリングスのトレモロ（コントラバス・チェロ・ビオラ・バイオリンを鍵盤に並べたもの）
+// 音源: VSCO 2 Community Edition (CC0 1.0) — Versilian Studios
+// scripts/build_overlays.py が作る。手で編集しない。
+
+<global>
+ampeg_attack=0.02
+ampeg_release=0.9
+
+<group> // ContrabassTrem.sfz
+group_volume=0.0
+<region>
+seq_length=1
+seq_position=1
+sample=Strings/Solo Contrabass/Trem/BKCtbss_Trem_C1_v1_rr1.wav
+lokey=34
+hikey=35
+pitch_keycenter=36
+lovel=0
+hivel=62
+volume=17.9
+<region>
+seq_length=1
+seq_position=1
+sample=Strings/Solo Contrabass/Trem/BKCtbss_Trem_E0_v1_rr1.wav
+lokey=24
+hikey=29
+pitch_keycenter=28
+lovel=0
+hivel=62
+volume=21.7
+<region>
+seq_length=1
+seq_position=1
+sample=Strings/Solo Contrabass/Trem/BKCtbss_Trem_G0_v1_rr1.wav
+lokey=30
+hikey=33
+pitch_keycenter=31
+lovel=0
+hivel=62
+volume=17.0
+<region>
+seq_length=1
+seq_position=1
+sample=Strings/Solo Contrabass/Trem/BKCtbss_Trem_C1_v2_rr1.wav
+lokey=34
+hikey=35
+pitch_keycenter=36
+lovel=63
+hivel=127
+volume=11.0
+<region>
+seq_length=1
+seq_position=1
+sample=Strings/Solo Contrabass/Trem/BKCtbss_Trem_E0_v2_rr1.wav
+lokey=24
+hikey=29
+pitch_keycenter=28
+lovel=63
+hivel=127
+volume=9.0
+<region>
+seq_length=1
+seq_position=1
+sample=Strings/Solo Contrabass/Trem/BKCtbss_Trem_G0_v2_rr1.wav
+lokey=30
+hikey=33
+pitch_keycenter=31
+lovel=63
+hivel=127
+volume=9.3
+
+<group> // CelloEnsTrem.sfz
+group_volume=0.0
+<region>
+sample=Strings/Cello Section/trem/trem_B1_v1_1.wav
+lokey=45
+hikey=48
+pitch_keycenter=47
+lovel=0
+hivel=127
+volume=30.5
+<region>
+sample=Strings/Cello Section/trem/trem_D2_v1_1.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=0
+hivel=62
+volume=27.1
+<region>
+sample=Strings/Cello Section/trem/trem_E1_v1_1.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=0
+hivel=62
+volume=35.8
+<region>
+sample=Strings/Cello Section/trem/trem_F2_v1_1.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=0
+hivel=62
+volume=22.8
+<region>
+sample=Strings/Cello Section/trem/trem_G1_v1_1.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=0
+hivel=62
+volume=26.9
+<region>
+sample=Strings/Cello Section/trem/trem_C1_v2_1.wav
+lokey=36
+hikey=37
+pitch_keycenter=36
+lovel=0
+hivel=127
+volume=-7.2
+<region>
+sample=Strings/Cello Section/trem/trem_D2_v2_1.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=63
+hivel=127
+volume=-4.3
+<region>
+sample=Strings/Cello Section/trem/trem_E1_v2_1.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=63
+hivel=127
+volume=0.7
+<region>
+sample=Strings/Cello Section/trem/trem_F2_v2_1.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=63
+hivel=127
+volume=-0.3
+<region>
+sample=Strings/Cello Section/trem/trem_G1_v2_1.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=63
+hivel=127
+volume=-3.5
+
+<group> // ViolaEnsTrem.sfz
+group_volume=0.0
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_B2_v1_rr1.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=0
+hivel=62
+volume=32.7
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_D3_v1_rr1.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=0
+hivel=62
+volume=37.9
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_F3_v1_rr1.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=0
+hivel=62
+volume=45.0
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_G2_v1_rr1.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=0
+hivel=62
+volume=31.8
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_B2_v2_rr1.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=63
+hivel=127
+volume=2.1
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_D3_v2_rr1.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=63
+hivel=127
+volume=2.7
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_F3_v2_rr1.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=63
+hivel=127
+volume=2.0
+<region>
+sample=Strings/Viola Section/trem/Violas_trem_G2_v2_rr1.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=63
+hivel=127
+volume=3.9
+
+<group> // ViolinEnsTrem.sfz
+group_volume=0.0
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_A3_v1.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=0
+hivel=62
+volume=19.3
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_B4_v1.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=0
+hivel=62
+volume=19.2
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_C4_v1.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=0
+hivel=62
+volume=14.0
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_D5_v1.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=0
+hivel=62
+volume=15.6
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_E4_v1.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=0
+hivel=62
+volume=21.2
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_F#3_v1.wav
+lokey=67
+hikey=67
+pitch_keycenter=66
+lovel=0
+hivel=127
+volume=23.9
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_G4_v1.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=0
+hivel=62
+volume=19.6
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_A3_v2.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=63
+hivel=127
+volume=2.6
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_B4_v2.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=63
+hivel=127
+volume=-3.2
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_C4_v2.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=63
+hivel=127
+volume=1.9
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_D5_v2.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=63
+hivel=127
+volume=1.7
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_E4_v2.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=63
+hivel=127
+volume=4.5
+<region>
+sample=Strings/Violin Section/Trem/VlnEns_Trem_G4_v2.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=63
+hivel=127
+volume=-1.6
