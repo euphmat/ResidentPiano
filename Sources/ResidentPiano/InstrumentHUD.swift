@@ -123,7 +123,7 @@ private final class HUDView: NSView {
     private static let margin: CGFloat = 22
     private static let headerIcon: CGFloat = 76
     private static let headerWidth: CGFloat = 340
-    private static let cell = NSSize(width: 86, height: 84)
+    private static let cell = NSSize(width: 100, height: 84)
     private static let categoryWidth: CGFloat = 96
     private static let headerGap: CGFloat = 16
     private static let moreHeight: CGFloat = 14
@@ -194,7 +194,7 @@ private final class HUDView: NSView {
         drawIcon(instrument.icon, in: NSRect(x: cell.midX - 21, y: cell.minY + 8, width: 42, height: 42), opacity: isSelected ? 1 : 0.8)
         drawText(instrument.name, font: .systemFont(ofSize: 10, weight: isSelected ? .semibold : .regular),
                  color: isSelected ? .labelColor : .secondaryLabelColor,
-                 in: NSRect(x: cell.minX + 5, y: cell.minY + 53, width: cell.width - 10, height: 26), alignment: .center, lines: 2)
+                 in: NSRect(x: cell.minX + 4, y: cell.minY + 53, width: cell.width - 8, height: 26), alignment: .center, lines: 2)
     }
 
     /// 見えている範囲の上や下に、まだ行があることを知らせる。

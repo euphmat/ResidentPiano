@@ -170,7 +170,8 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
         texts.alignment = .leading
         texts.spacing = 2
 
-        texts.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        // 名前や説明が短くても、余った幅はここで受けて、ボタンを右端にそろえる。
+        texts.setHuggingPriority(NSLayoutConstraint.Priority(1), for: .horizontal)
         return InstrumentCell(views: [icon, texts] + controls(for: instrument, row: row))
     }
 
@@ -250,6 +251,7 @@ private final class InstrumentCell: NSTableCellView {
         progress = views.lazy.compactMap { $0 as? NSProgressIndicator }.first
         super.init(frame: .zero)
         let line = NSStackView(views: views)
+        line.distribution = .fill
         line.spacing = 10
         addSubview(line)
         // 表が幅を決めるまでは幅が 0 なので、右端だけは譲れるようにして、制約どうしをぶつけない。
