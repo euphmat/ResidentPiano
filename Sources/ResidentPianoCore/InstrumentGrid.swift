@@ -12,6 +12,11 @@ public struct InstrumentGrid: Equatable, Sendable {
     public struct Position: Equatable, Sendable {
         public var row: Int
         public var column: Int
+
+        public init(row: Int, column: Int) {
+            self.row = row
+            self.column = column
+        }
     }
 
     /// 1 行に並べる楽器の数。これより多い分類は、次の行へ折り返す。
