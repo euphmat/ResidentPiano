@@ -7,7 +7,6 @@ public final class Settings {
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         defaults.register(defaults: [
-            Key.volume: 0.9,
             Key.idleSeconds: 60.0,
             Key.bufferFrames: 128,
         ])
@@ -15,7 +14,6 @@ public final class Settings {
 
     private enum Key {
         static let instrument = "instrument"
-        static let volume = "volume"
         static let paused = "paused"
         static let shortcuts = "shortcuts"
         static let idleSeconds = "idleSeconds"
@@ -27,11 +25,6 @@ public final class Settings {
     public var instrumentID: String? {
         get { defaults.string(forKey: Key.instrument) }
         set { defaults.set(newValue, forKey: Key.instrument) }
-    }
-
-    public var volume: Double {
-        get { min(1, max(0, defaults.double(forKey: Key.volume))) }
-        set { defaults.set(min(1, max(0, newValue)), forKey: Key.volume) }
     }
 
     public var isPaused: Bool {

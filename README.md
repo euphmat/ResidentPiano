@@ -5,8 +5,9 @@ Mac につないだ MIDI キーボードを、いつでもすぐ弾ける楽器�
 - **つなげば鳴る** — キーボードの電源が後から入っても自動で検知します。
 - **待っている間は軽い** — 弾いていないときは音声出力を止め、キーボードが抜けたら音源もメモリから手放します。
 - **止まらない** — 他のアプリからの終了要求は断り、強制終了されても launchd がすぐに起動し直します。
-- **28 種類の楽器** — グランドピアノ、エレピ、オルガン、弦、管、ギター、シンセ、ドラム。使うものだけをダウンロードします。
-- **画面で分かる切り替え** — ショートカットキーで楽器を替えると、絵と名前が画面に出ます。
+- **89 種類の楽器** — ピアノ、エレピ、チェンバロ、オルガン、マレット、弦、管、ギター、ベース、シンセ、打楽器、民族楽器。使うものだけをダウンロードします。
+- **画面で分かる切り替え** — ショートカットキーを押すと、使える楽器が分類ごとに並んだ一覧が画面に出ます。上下左右に動かして選びます。
+- **いつも最大の音量** — アプリの中の音量は常に最大です。音の大きさは Mac の音量で決まります。
 
 macOS 13 以降で動きます。
 
@@ -28,10 +29,11 @@ scripts/install.sh
 
 | キー | 操作 |
 | --- | --- |
-| ⌃⌥⌘N / ⌃⌥⌘P | 次の楽器 / 前の楽器 |
+| ⌃⌥⌘← / ⌃⌥⌘→ | 一覧で左 / 右の楽器。端まで行くと隣の行へ続く |
+| ⌃⌥⌘↑ / ⌃⌥⌘↓ | 一覧で上 / 下の楽器（分類の移動） |
+| ⌃⌥⌘N / ⌃⌥⌘P | 次の楽器 / 前の楽器（→ / ← と同じ） |
 | ⌃⌥⌘1 〜 9 | メニューの上から 1 〜 9 番目の楽器 |
 | ⌃⌥⌘I | 今の楽器を表示 |
-| ⌃⌥⌘↑ / ⌃⌥⌘↓ | 音量 |
 | ⌃⌥⌘M | 一時停止 / 再開（DAW などでキーボードを使うとき） |
 
 キーボードからプログラムチェンジを送っても楽器を選べます（0 がメニューの一番上）。
@@ -71,7 +73,13 @@ swift test               # Xcode が必要。コマンドラインツールだ�
 scripts/build-app.sh     # build/ResidentPiano.app を作る
 ```
 
-楽器を足すときは `Catalog/instruments.json` に書き、`scripts/build_catalog.py` を実行します。必要なファイルだけで鳴ることを確かめ、音量をそろえた値を書き出します。
+楽器を足すときは `Catalog/instruments.json` に書き、`scripts/build_catalog.py` を実行します。必要なファイルだけで鳴ることを確かめ、音量をそろえた値を書き出します。鍵盤ごとに音量のむらがある音源は、`scripts/build_overlays.py` で補正した SFZ を `Catalog/overlays/` に作ります。録音そのものは変えません。
+
+音源を選ぶ基準は次のとおりです。
+
+- 再配布と演奏での利用が認められていて、GitHub から 1 ファイルずつ取得できる。
+- 強弱のある楽器は、ほぼすべての鍵盤に、強さの違う録音か同じ強さの別の録音が 2 つ以上ある。オルガン・チェンバロ・笛・リード楽器のように強さで音色があまり変わらない楽器とシンセは、録音の間隔が狭い。
+- 音程が合っていて、隣り合う鍵盤で音量が大きく変わらない（補正した後の値で判断する）。
 
 ## 音源とライセンス
 
@@ -92,5 +100,29 @@ scripts/build-app.sh     # build/ResidentPiano.app を作る
 | [Synth Strings 2](https://github.com/freepats/synth-strings-2) | FreePats project | CC0 1.0 |
 | [Synth Pad Choir](https://github.com/freepats/synth-pad-choir) | FreePats project | CC0 1.0 |
 | [MuldjordKit](https://github.com/freepats/muldjordkit) | DrumGizmo / FreePats project | CC BY 4.0 |
+| [jSteelDrum](https://github.com/sfzinstruments/jlearman.SteelDrum) | Jeff Learman | Unlicense |
+| [Bigcat Cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello) | Karoryfer Samples | CC0 1.0 |
+| [Button Accordion HN](https://github.com/freepats/button-accordion-HN) | FreePats project | CC0 1.0 |
+| [Bagpipe](https://github.com/freepats/bagpipe) | FreePats project | CC0 1.0 |
+| [Cithara Barbarica](https://github.com/sfzinstruments/cithara-barbarica) | sfzinstruments | CC0 1.0 |
+| [Weresax](https://github.com/sfzinstruments/karoryfer.weresax) | Karoryfer Samples | CC0 1.0 |
+| [Shinyguitar](https://github.com/sfzinstruments/karoryfer.shinyguitar) | Karoryfer Samples | CC0 1.0 |
+| [Electric Guitar FSBS (clean)](https://github.com/freepats/electric-guitar-FSBS-clean) | FreePats project | CC0 1.0 |
+| [Electric Guitar FSBS (distortion 1)](https://github.com/freepats/electric-guitar-FSBS-dist1) | FreePats project | CC0 1.0 |
+| [Electric Guitar FSBS (distortion 2)](https://github.com/freepats/electric-guitar-FSBS-dist2) | FreePats project | CC0 1.0 |
+| [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars) | Karoryfer Samples | CC0 1.0 |
+| [Fashionbass](https://github.com/sfzinstruments/karoryfer.fashionbass) | Karoryfer Samples | CC0 1.0 |
+| [Swagbass](https://github.com/sfzinstruments/karoryfer.swagbass) | Karoryfer Samples | CC0 1.0 |
+| [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass) | Karoryfer Samples | CC0 1.0 |
+| [Pastabass](https://github.com/sfzinstruments/karoryfer.pastabass) | Karoryfer Samples | CC0 1.0 |
+| [Ergo EUB](https://github.com/sfzinstruments/karoryfer.ergo) | Karoryfer Samples | CC0 1.0 |
+| [New Age](https://github.com/freepats/new-age) | FreePats project | CC0 1.0 |
+| [Synth Pad Bowed](https://github.com/freepats/synth-pad-bowed) | FreePats project | CC0 1.0 |
+| [Synth Soundtrack](https://github.com/freepats/synth-soundtrack) | FreePats project | CC0 1.0 |
+| [Synth Brass 1](https://github.com/freepats/synth-brass-1) | FreePats project | CC0 1.0 |
+| [Synth Square](https://github.com/freepats/synth-square) | FreePats project | CC0 1.0 |
+| [Synth Bass 2](https://github.com/freepats/synth-bass-2) | FreePats project | CC0 1.0 |
+| [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) | Versilian Studios / Karoryfer Samples | CC0 1.0 |
+| [World Percussion](https://github.com/freepats/world-percussion) | FreePats project | CC0 1.0 |
 
 音源エンジンには [sfizz](https://github.com/sfztools/sfizz)（BSD 2-Clause）を使っています。

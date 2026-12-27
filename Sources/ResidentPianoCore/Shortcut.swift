@@ -2,27 +2,32 @@ import Foundation
 
 /// ショートカットキーで行える操作。
 public enum ShortcutAction: Hashable, Codable, Sendable {
+    /// 画面の一覧の中を、上下左右に動く。左右は nextInstrument・previousInstrument と同じ順に進む。
+    case moveLeft
+    case moveRight
+    case moveUp
+    case moveDown
     case nextInstrument
     case previousInstrument
     case showInstrument
     case togglePause
-    case volumeUp
-    case volumeDown
     /// 使える楽器の n 番目（1〜9）。
     case selectInstrument(Int)
 
     public static let all: [ShortcutAction] =
-        [.nextInstrument, .previousInstrument, .showInstrument, .togglePause, .volumeUp, .volumeDown]
+        [.moveLeft, .moveRight, .moveUp, .moveDown, .nextInstrument, .previousInstrument, .showInstrument, .togglePause]
         + (1...9).map(ShortcutAction.selectInstrument)
 
     public var title: String {
         switch self {
+        case .moveLeft: return "左の楽器"
+        case .moveRight: return "右の楽器"
+        case .moveUp: return "上の楽器"
+        case .moveDown: return "下の楽器"
         case .nextInstrument: return "次の楽器"
         case .previousInstrument: return "前の楽器"
         case .showInstrument: return "今の楽器を表示"
         case .togglePause: return "一時停止 / 再開"
-        case .volumeUp: return "音量を上げる"
-        case .volumeDown: return "音量を下げる"
         case .selectInstrument(let number): return "\(number) 番目の楽器"
         }
     }
@@ -30,12 +35,14 @@ public enum ShortcutAction: Hashable, Codable, Sendable {
     /// 設定に保存するときの名前。
     var key: String {
         switch self {
+        case .moveLeft: return "left"
+        case .moveRight: return "right"
+        case .moveUp: return "up"
+        case .moveDown: return "down"
         case .nextInstrument: return "next"
         case .previousInstrument: return "previous"
         case .showInstrument: return "show"
         case .togglePause: return "pause"
-        case .volumeUp: return "volumeUp"
-        case .volumeDown: return "volumeDown"
         case .selectInstrument(let number): return "select\(number)"
         }
     }
@@ -95,12 +102,14 @@ public struct ShortcutMap: Equatable, Sendable {
     public static let defaultCombos: [ShortcutAction: KeyCombo] = {
         let modifiers: KeyModifiers = [.control, .option, .command]
         var result: [ShortcutAction: KeyCombo] = [
+            .moveLeft: KeyCombo(keyCode: 123, modifiers: modifiers), // ←
+            .moveRight: KeyCombo(keyCode: 124, modifiers: modifiers), // →
+            .moveUp: KeyCombo(keyCode: 126, modifiers: modifiers), // ↑
+            .moveDown: KeyCombo(keyCode: 125, modifiers: modifiers), // ↓
             .nextInstrument: KeyCombo(keyCode: 45, modifiers: modifiers), // N
             .previousInstrument: KeyCombo(keyCode: 35, modifiers: modifiers), // P
             .showInstrument: KeyCombo(keyCode: 34, modifiers: modifiers), // I
             .togglePause: KeyCombo(keyCode: 46, modifiers: modifiers), // M
-            .volumeUp: KeyCombo(keyCode: 126, modifiers: modifiers), // ↑
-            .volumeDown: KeyCombo(keyCode: 125, modifiers: modifiers), // ↓
         ]
         let digits: [UInt16] = [18, 19, 20, 21, 23, 22, 26, 28, 25]
         for (index, keyCode) in digits.enumerated() {
@@ -125,15 +134,35 @@ public struct ShortcutMap: Equatable, Sendable {
 
     // MARK: 保存
 
+    /// 保存の形。`version` のない古い形（操作の名前とキーの表だけ）には、上下左右の操作がない。
+    private struct Saved: Codable {
+        var version = 2
+        var combos: [String: KeyCombo]
+    }
+
     public func encoded() -> Data {
         let table = Dictionary(uniqueKeysWithValues: combos.map { ($0.key.key, $0.value) })
-        return (try? JSONEncoder().encode(table)) ?? Data()
+        return (try? JSONEncoder().encode(Saved(combos: table))) ?? Data()
     }
 
     public init?(encoded: Data) {
-        guard let table = try? JSONDecoder().decode([String: KeyCombo].self, from: encoded) else { return nil }
-        var combos: [ShortcutAction: KeyCombo] = [:]
+        let decoder = JSONDecoder()
+        if let saved = try? decoder.decode(Saved.self, from: encoded) {
+            self.init(table: saved.combos)
+        } else if let old = try? decoder.decode([String: KeyCombo].self, from: encoded) {
+            self.init(table: old)
+            // 後から増えた操作には、空いている初期設定のキーを割り当てる。
+            for action in [ShortcutAction.moveLeft, .moveRight, .moveUp, .moveDown] {
+                guard let combo = Self.defaultCombos[action], !combos.values.contains(combo) else { continue }
+                combos[action] = combo
+            }
+        } else {
+            return nil
+        }
+    }
+
+    private init(table: [String: KeyCombo]) {
+        combos = [:]
         for action in ShortcutAction.all { combos[action] = table[action.key] }
-        self.combos = combos
     }
 }

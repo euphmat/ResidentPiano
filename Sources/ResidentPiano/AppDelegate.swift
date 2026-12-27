@@ -14,7 +14,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: SettingsWindowController?
 
     private var keyboards: [MidiPort] = []
-    private var installed: [Instrument] = []
+    private var installed: [Instrument] = [] {
+        didSet { grid = InstrumentGrid(installed) }
+    }
+    private var grid = InstrumentGrid([])
+    /// 上下に動き続ける間の、もとの列。楽器の少ない行を通り過ぎても、同じ列へ戻る。
+    private var column: Int?
     private var isQuitting = false
 
     private var current: Instrument? {
@@ -33,7 +38,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         player = PlayerController(library: library, idleSeconds: settings.idleSeconds, bufferFrames: settings.bufferFrames)
         player.onStateChange = { [weak self] state in self?.playerChanged(state) }
-        player.setVolume(settings.volume)
 
         downloads = DownloadCenter(library: library, settings: settings)
         downloads.onChange = { [weak self] instrument in self?.settingsWindow?.refresh(instrument) }
@@ -130,44 +134,45 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func perform(_ action: ShortcutAction) {
         switch action {
-        case .nextInstrument: step(.next)
-        case .previousInstrument: step(.previous)
+        case .moveLeft, .previousInstrument: move(.left)
+        case .moveRight, .nextInstrument: move(.right)
+        case .moveUp: move(.up)
+        case .moveDown: move(.down)
         case .showInstrument: showCurrent()
         case .togglePause: togglePause()
-        case .volumeUp: changeVolume(by: 0.05)
-        case .volumeDown: changeVolume(by: -0.05)
         case .selectInstrument(let number):
             if installed.indices.contains(number - 1) { select(installed[number - 1]) }
         }
     }
 
-    private func step(_ direction: InstrumentLibrary.Direction) {
-        guard let instrument = library.neighbor(of: settings.instrumentID, direction: direction, in: installed) else {
+    private func move(_ direction: InstrumentGrid.Direction) {
+        let keepsColumn = direction == .up || direction == .down
+        let column = keepsColumn ? self.column ?? grid.position(of: settings.instrumentID)?.column : nil
+        guard let position = grid.move(from: settings.instrumentID, direction, column: column) else {
             showSettings()
             return
         }
-        select(instrument, motion: direction == .next ? .forward : .backward)
+        select(grid[position])
+        self.column = column
     }
 
-    func select(_ instrument: Instrument, motion: InstrumentHUD.Motion = .none) {
+    func select(_ instrument: Instrument) {
+        column = nil
         settings.instrumentID = instrument.id
         player.select(instrument)
         statusMenu.refresh()
-        show(instrument, motion: motion)
+        show(instrument, withGrid: true)
     }
 
     private func showCurrent() {
         guard let current else { return showSettings() }
-        show(current)
+        show(current, withGrid: true)
     }
 
-    private func show(_ instrument: Instrument, detail: String? = nil, motion: InstrumentHUD.Motion = .none) {
-        var content = InstrumentHUD.Content(icon: instrument.icon, title: instrument.name, detail: detail ?? statusText(of: instrument))
-        if installed.count > 1 {
-            content.previous = library.neighbor(of: instrument.id, direction: .previous, in: installed)?.name
-            content.next = library.neighbor(of: instrument.id, direction: .next, in: installed)?.name
-        }
-        hud.show(content, motion: motion)
+    private func show(_ instrument: Instrument, detail: String? = nil, withGrid: Bool = false) {
+        hud.show(.init(
+            icon: instrument.icon, title: instrument.name, detail: detail ?? statusText(of: instrument),
+            grid: withGrid && installed.count > 1 ? grid : nil, selected: grid.position(of: instrument.id)))
     }
 
     private func statusText(of instrument: Instrument) -> String {
@@ -180,18 +185,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.isPaused.toggle()
         updateActivity()
         if let current { show(current, detail: settings.isPaused ? "一時停止中" : "再開しました") }
-    }
-
-    func setVolume(_ volume: Double) {
-        settings.volume = volume
-        player.setVolume(settings.volume)
-    }
-
-    private func changeVolume(by amount: Double) {
-        setVolume(settings.volume + amount)
-        guard let current else { return }
-        let percent = Int((settings.volume * 100).rounded())
-        hud.show(.init(icon: current.icon, title: current.name, detail: "音量 \(percent)%", level: settings.volume))
     }
 
     // MARK: 音源の追加と削除
@@ -263,7 +256,6 @@ extension AppDelegate {
     var currentInstrument: Instrument? { current }
     var keyboardNames: [String] { Array(Set(keyboards.map(\.displayName))).sorted() }
     var isPaused: Bool { settings.isPaused }
-    var volume: Double { settings.volume }
     var shortcuts: ShortcutMap { settings.shortcuts }
     var downloadCenter: DownloadCenter { downloads }
 

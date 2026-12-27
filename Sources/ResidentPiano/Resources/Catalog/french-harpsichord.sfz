@@ -1,0 +1,569 @@
+// Chordophones/Zithers/Harpsichord, French.sfz の録音ごとの音量のむらをならしたもの
+// 音源: Versilian Community Sample Library — Versilian Studios (CC0 1.0)
+// scripts/build_overlays.py が作る。手で編集しない。
+
+<global>
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_D0_rr1_Main.wav
+pitch_keycenter=26
+lokey=24
+hikey=29
+volume=3.8
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_G#0_rr1_Main.wav
+pitch_keycenter=32
+lokey=30
+hikey=33
+volume=-1.0
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_A#0_rr1_Main.wav
+pitch_keycenter=34
+lokey=34
+hikey=35
+volume=0.7
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C1_rr1_Main.wav
+pitch_keycenter=36
+lokey=36
+hikey=37
+volume=4.7
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_D1_rr1_Main.wav
+pitch_keycenter=38
+lokey=38
+hikey=39
+volume=4.5
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_E1_rr1_Main.wav
+pitch_keycenter=40
+lokey=40
+hikey=41
+volume=1.6
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_F#1_rr1_Main.wav
+pitch_keycenter=42
+lokey=42
+hikey=43
+volume=2.5
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_G#1_rr1_Main.wav
+pitch_keycenter=44
+lokey=44
+hikey=45
+volume=2.2
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_A#1_rr1_Main.wav
+pitch_keycenter=46
+lokey=46
+hikey=47
+volume=-2.6
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C2_rr1_Main.wav
+pitch_keycenter=48
+lokey=48
+hikey=49
+volume=-0.3
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+seq_length=2
+seq_position=1
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_D2_rr1_Main.wav
+pitch_keycenter=50
+lokey=50
+hikey=51
+volume=-1.4
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+seq_length=2
+seq_position=2
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_D2_rr3_Main.wav
+pitch_keycenter=50
+lokey=50
+hikey=51
+volume=-1.8
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_E2_rr1_Main.wav
+pitch_keycenter=52
+lokey=52
+hikey=53
+volume=-3.4
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_F#2_rr1_Main.wav
+pitch_keycenter=54
+lokey=54
+hikey=55
+volume=-1.2
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_G#2_rr1_Main.wav
+pitch_keycenter=56
+lokey=56
+hikey=57
+volume=-0.2
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+seq_length=2
+seq_position=1
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_A#2_rr1_Main.wav
+pitch_keycenter=58
+lokey=58
+hikey=59
+volume=1.7
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+seq_length=2
+seq_position=2
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_A#2_rr3_Main.wav
+pitch_keycenter=58
+lokey=58
+hikey=59
+volume=1.5
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C3_rr1_Main.wav
+pitch_keycenter=60
+lokey=60
+hikey=61
+volume=1.6
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_D3_rr1_Main.wav
+pitch_keycenter=62
+lokey=62
+hikey=63
+volume=-1.3
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_E3_rr1_Main.wav
+pitch_keycenter=64
+lokey=64
+hikey=65
+volume=-1.2
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_F#3_rr1_Main.wav
+pitch_keycenter=66
+lokey=66
+hikey=67
+volume=-1.1
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_G#3_rr1_Main.wav
+pitch_keycenter=68
+lokey=68
+hikey=69
+volume=-2.1
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_A#3_rr1_Main.wav
+pitch_keycenter=70
+lokey=70
+hikey=71
+volume=1.2
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav
+pitch_keycenter=72
+lokey=72
+hikey=73
+volume=4.3
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_D4_rr1_Main.wav
+pitch_keycenter=74
+lokey=74
+hikey=75
+volume=4.1
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_E4_rr1_Main.wav
+pitch_keycenter=76
+lokey=76
+hikey=77
+volume=1.8
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_F#4_rr1_Main.wav
+pitch_keycenter=78
+lokey=78
+hikey=79
+volume=0.5
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_G#4_rr1_Main.wav
+pitch_keycenter=80
+lokey=80
+hikey=81
+volume=-1.0
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_A#4_rr1_Main.wav
+pitch_keycenter=82
+lokey=82
+hikey=83
+volume=-1.0
+<region>
+trigger=attack
+ampeg_attack=0.004000
+ampeg_release=0.400000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C5_rr1_Main.wav
+pitch_keycenter=84
+lokey=84
+hikey=84
+volume=4.2
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_D0_rr1_Main.wav
+pitch_keycenter=26
+lokey=24
+hikey=29
+volume=17.267628
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_G#0_rr1_Main.wav
+pitch_keycenter=32
+lokey=30
+hikey=33
+volume=-8.127224
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_A#0_rr1_Main.wav
+pitch_keycenter=34
+lokey=34
+hikey=35
+volume=0.412528
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_C1_rr1_Main.wav
+pitch_keycenter=36
+lokey=36
+hikey=37
+volume=6.660507
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_D1_rr1_Main.wav
+pitch_keycenter=38
+lokey=38
+hikey=39
+volume=2.952312
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_E1_rr1_Main.wav
+pitch_keycenter=40
+lokey=40
+hikey=41
+volume=3.577054
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_F#1_rr1_Main.wav
+pitch_keycenter=42
+lokey=42
+hikey=43
+offset=254
+volume=-4.395496
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_G#1_rr1_Main.wav
+pitch_keycenter=44
+lokey=44
+hikey=45
+offset=123
+volume=0.567530
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_A#1_rr1_Main.wav
+pitch_keycenter=46
+lokey=46
+hikey=47
+offset=12
+volume=-1.321497
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_C2_rr1_Main.wav
+pitch_keycenter=48
+lokey=48
+hikey=49
+volume=6.203619
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_D2_rr1_Main.wav
+pitch_keycenter=50
+lokey=50
+hikey=51
+offset=40
+volume=-2.776787
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_E2_rr1_Main.wav
+pitch_keycenter=52
+lokey=52
+hikey=53
+volume=5.269565
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_F#2_rr1_Main.wav
+pitch_keycenter=54
+lokey=54
+hikey=55
+volume=4.422229
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_G#2_rr1_Main.wav
+pitch_keycenter=56
+lokey=56
+hikey=57
+volume=-8.311825
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_A#2_rr1_Main.wav
+pitch_keycenter=58
+lokey=58
+hikey=59
+volume=7.965918
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_C3_rr1_Main.wav
+pitch_keycenter=60
+lokey=60
+hikey=61
+volume=4.281698
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_D3_rr1_Main.wav
+pitch_keycenter=62
+lokey=62
+hikey=63
+volume=-2.478774
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_E3_rr1_Main.wav
+pitch_keycenter=64
+lokey=64
+hikey=65
+volume=7.250177
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_F#3_rr1_Main.wav
+pitch_keycenter=66
+lokey=66
+hikey=67
+volume=0.015947
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_G#3_rr1_Main.wav
+pitch_keycenter=68
+lokey=68
+hikey=69
+volume=-3.548026
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_A#3_rr1_Main.wav
+pitch_keycenter=70
+lokey=70
+hikey=71
+volume=-2.153138
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_C4_rr1_Main.wav
+pitch_keycenter=72
+lokey=72
+hikey=73
+volume=0.403890
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_D4_rr1_Main.wav
+pitch_keycenter=74
+lokey=74
+hikey=75
+volume=4.318252
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_E4_rr1_Main.wav
+pitch_keycenter=76
+lokey=76
+hikey=77
+volume=0.303327
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_F#4_rr1_Main.wav
+pitch_keycenter=78
+lokey=78
+hikey=79
+volume=0.079983
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_G#4_rr1_Main.wav
+pitch_keycenter=80
+lokey=80
+hikey=81
+volume=-0.755849
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_A#4_rr1_Main.wav
+pitch_keycenter=82
+lokey=82
+hikey=83
+volume=0.045054
+<region>
+trigger=release
+ampeg_release=0.300000
+amp_veltrack=0
+sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_C5_rr1_Main.wav
+pitch_keycenter=84
+lokey=84
+hikey=84
+volume=4.732608

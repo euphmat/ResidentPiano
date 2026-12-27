@@ -38,8 +38,6 @@ bool rp_engine_is_loaded(const rp_engine *engine);
 /// [制御] 読み込んだ SFZ が参照していて、見つからなかったファイルの数。
 int rp_engine_missing_files(const rp_engine *engine);
 
-/// [制御] 全体の音量（0〜1）。
-void rp_engine_set_volume(rp_engine *engine, float volume);
 /// [制御] 鳴っている音と、まだ描画していない演奏をすべて捨てる。ペダルなどの状態も戻す。
 void rp_engine_panic(rp_engine *engine);
 /// [制御] 演奏を受け付けるか。false の間に届いたメッセージは捨てる。最初は true。

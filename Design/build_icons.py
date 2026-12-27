@@ -20,6 +20,7 @@ TILES = {
     "mallet": ("#ef8a3c", "#b0431c"),
     "strings": ("#c9414f", "#74182f"),
     "wind": ("#3a8fe0", "#1c4a97"),
+    "folk": ("#c2567f", "#6f2350"),
     "guitar": ("#3fa565", "#17603f"),
     "synth": ("#8f55d6", "#4a2390"),
     "drums": ("#5d6b82", "#2c3546"),
@@ -267,6 +268,153 @@ def drums():
     )
 
 
+def accordion():
+    bellows = "".join(fill(f"M{88 + i * 12} {82 - i % 2 * 5} H{100 + i * 12} V{186 + i % 2 * 5} H{88 + i * 12} Z", W if i % 2 else S) for i in range(8))
+    buttons = "".join(dot(196 + c * 11, y + c * 7, 3.6, W) for c in range(2) for y in range(88, 176, 15))
+    white = rect(44, 70, 20, 128, W, 3) + "".join(line(f"M44 {70 + i * 16} H64", "#9aa3b8", 1.6) for i in range(1, 8))
+    white += "".join(rect(44, 70 + i * 16 - 4, 12, 8, D, 1.5) for i in (1, 2, 4, 5, 6))
+    return turn(-6, bellows + rect(60, 66, 32, 136, D, 8) + white + rect(68, 78, 5, 112, G, 2)
+                + "".join(line(f"M80 {y} H86", G, 3) for y in range(88, 190, 14)) + rect(184, 72, 34, 124, D, 8) + buttons)
+
+
+def tubular_bells():
+    tubes = "".join(rect(64 + i * 17, 62, 10, 130 - i * 9, W if i % 2 == 0 else S, 5) + rect(64 + i * 17, 62, 10, 8, G, 3) for i in range(8))
+    return (line("M50 50 V210 M206 50 V210", D, 8) + line("M34 212 H66 M190 212 H222", D, 8) + rect(44, 44, 168, 12, D, 5) + tubes
+            + turn(38, rect(176, 116, 7, 74, G, 3) + rect(164, 100, 31, 22, D, 5), 180, 140))
+
+
+def steel_drum():
+    dents = "".join(f'<ellipse cx="{128 + 54 * math.cos(a):.1f}" cy="{102 + 18 * math.sin(a):.1f}" rx="15" ry="7" fill="{W}"/>'
+                    for a in (i * math.pi / 3 + .3 for i in range(6)))
+    return (line("M70 124 L58 214 M186 124 L198 214 M64 178 H192", S, 5)
+            + fill("M46 102 V136 C52 178 204 178 210 136 V102 Z", W) + fill("M150 166 C186 162 208 150 210 136 V102 H150 Z", S)
+            + f'<ellipse cx="128" cy="102" rx="82" ry="32" fill="{G}"/><ellipse cx="128" cy="103" rx="75" ry="27" fill="{D}"/>'
+            + dents + f'<ellipse cx="128" cy="102" rx="19" ry="8" fill="{S}"/>'
+            + line("M150 86 L196 40", W, 5) + dot(148, 88, 7, G) + line("M108 84 L74 38", W, 5) + dot(110, 87, 7, G))
+
+
+def oboe():
+    body = (line("M128 14 V36", G, 5) + rect(122, 34, 12, 18, D, 3) + rect(119, 50, 18, 7, G, 2)
+            + rect(118, 56, 20, 128, D, 4) + rect(115, 112, 26, 7, G, 2)
+            + fill("M118 180 H138 C140 196 150 206 148 222 Q128 232 108 222 C106 206 116 196 118 180 Z", D)
+            + fill("M108 220 Q128 230 148 220 L149 227 Q128 238 107 227 Z", G))
+    body += "".join(dot(128, y, 5, W) + dot(128, y, 2.4, S) for y in (68, 82, 96, 130, 144, 158, 172))
+    return turn(24, body + line("M143 64 V104 M143 124 V176 M113 84 V104 M113 132 V166", W, 3.6))
+
+
+def bassoon():
+    body = (rect(106, 58, 20, 158, D, 5) + rect(130, 26, 18, 190, D, 5) + rect(102, 206, 50, 16, G, 6)
+            + rect(127, 18, 24, 12, W, 4) + rect(103, 96, 26, 8, G, 2) + rect(127, 120, 24, 8, G, 2) + rect(127, 62, 24, 8, G, 2)
+            + line("M112 60 C108 26 82 26 74 50 L66 70", W, 5) + line("M66 70 L60 84", G, 6))
+    body += "".join(dot(116, y, 5, W) for y in (78, 118, 134, 150, 184)) + "".join(dot(139, y, 5, W) for y in (46, 88, 104, 146, 164, 184))
+    return turn(18, body + line("M154 80 V112 M154 136 V190 M100 112 V170", W, 3.6))
+
+
+def recorder():
+    body = (fill("M116 28 Q128 20 140 28 L144 78 H112 Z", G) + rect(119, 46, 18, 14, D, 2) + rect(110, 76, 36, 12, W, 4)
+            + fill("M114 88 H142 L139 180 H117 Z", G) + rect(112, 178, 32, 11, W, 4) + fill("M117 189 H139 L145 222 Q128 230 111 222 Z", G))
+    return turn(24, body + "".join(dot(128, y, 5, D) for y in (100, 114, 128, 142, 156, 170)) + dot(128, 205, 4.4, D))
+
+
+def ocarina():
+    return turn(-16, (
+        fill("M56 134 C56 92 98 84 142 92 C184 98 214 116 214 138 C214 164 176 184 132 184 C86 184 56 172 56 134 Z", W)
+        + fill("M60 152 C76 172 140 172 212 146 C204 170 172 184 132 184 C92 184 66 174 60 152 Z", S)
+        + fill("M96 92 L82 48 Q100 38 116 46 L128 90 Z", G) + rect(92, 64, 24, 7, D, 3)
+        + "".join(dot(x, y, r, D) for x, y, r in ((90, 126, 8), (116, 120, 8), (142, 122, 8), (168, 128, 7), (104, 148, 6), (134, 148, 6)))
+        + dot(192, 138, 4, G)))
+
+
+def trombone():
+    return turn(-20, (
+        line("M34 118 H206 Q222 118 222 132 Q222 146 206 146 H74", W, 8) + rect(24, 108, 14, 20, G, 4)
+        + line("M74 146 C52 146 52 96 74 96 H140", S, 8)
+        + fill("M136 91 C166 90 178 78 188 60 V132 C178 114 166 102 136 101 Z", W) + rect(186, 56, 7, 80, G, 3)
+        + line("M96 118 V146 M150 118 V146", G, 6) + line("M110 96 V118", G, 5)))
+
+
+def tuba():
+    return (fill("M84 40 H172 C166 66 154 74 152 100 H104 C102 74 90 66 84 40 Z", W) + rect(78, 34, 100, 9, G, 4)
+            + line("M128 96 V168 C128 214 62 208 66 160 V120 C66 98 100 98 100 120 V152", W, 20)
+            + line("M128 168 C128 214 192 208 188 160 V126 Q188 112 172 112 H150", S, 14)
+            + "".join(rect(142 + i * 15, 124, 11, 48, W, 4) + rect(144 + i * 15, 112, 7, 12, G, 2) + rect(141 + i * 15, 108, 13, 6, D, 2) for i in range(3))
+            + line("M66 128 H44", G, 7) + rect(34, 120, 12, 16, G, 4))
+
+
+def bass_guitar():
+    body = (rect(121, 14, 14, 126, D, 3) + fill("M115 -2 L142 4 L137 34 H118 Z", W)
+            + "".join(dot(112, y, 3.6, G) for y in (6, 18)) + "".join(dot(143, y, 3.6, G) for y in (10, 22))
+            + fill("M119 132 C100 92 80 104 88 138 C92 154 80 164 80 188 C80 214 104 226 130 222 C158 226 180 208 178 184 "
+                   "C176 164 162 156 168 142 C178 120 164 110 138 134 Z", G)
+            + fill("M118 146 C104 140 100 152 104 166 C110 186 104 196 116 206 C134 212 150 200 146 180 L138 146 Z", W)
+            + rect(110, 158, 36, 10, D, 3) + rect(110, 176, 36, 10, D, 3) + rect(108, 198, 40, 9, S, 3)
+            + "".join(line(f"M{122 + i * 4} 16 V200", S, 1.6) for i in range(4)) + dot(160, 180, 5, D) + dot(158, 196, 5, D)
+            + "".join(line(f"M121 {42 + i * 15} H135", S, 1.6) for i in range(6)))
+    return turn(32, body)
+
+
+def timpani():
+    def drum(x, y, r):
+        return (line(f"M{x - r * .6:.0f} {y + r * .5:.0f} L{x - r * .8:.0f} {y + r * 1.5:.0f} M{x + r * .6:.0f} {y + r * .5:.0f} L{x + r * .8:.0f} {y + r * 1.5:.0f} M{x} {y + r:.0f} V{y + r * 1.5:.0f}", D, 6)
+                + fill(f"M{x - r} {y} C{x - r} {y + r * 1.45:.0f} {x + r} {y + r * 1.45:.0f} {x + r} {y} Z", G)
+                + fill(f"M{x + r * .2:.0f} {y} H{x + r} C{x + r} {y + r * .8:.0f} {x + r * .5:.0f} {y + r * 1.1:.0f} {x} {y + r * 1.09:.0f} Z", "#d9a236")
+                + f'<ellipse cx="{x}" cy="{y}" rx="{r + 3}" ry="{r * .3:.0f}" fill="{D}"/><ellipse cx="{x}" cy="{y - 2}" rx="{r - 2}" ry="{r * .24:.0f}" fill="{W}"/>')
+    return (drum(90, 118, 50) + drum(176, 130, 42) + line("M100 108 L136 42", S, 5) + dot(99, 109, 9, W)
+            + line("M170 122 L206 60", S, 5) + dot(169, 123, 9, W))
+
+
+def percussion():
+    def drum(x, y, w, h):
+        return (fill(f"M{x - w} {y} C{x - w * 1.18:.0f} {y + h * .4:.0f} {x - w * .8:.0f} {y + h * .8:.0f} {x - w * .7:.0f} {y + h} H{x + w * .7:.0f} C{x + w * .8:.0f} {y + h * .8:.0f} {x + w * 1.18:.0f} {y + h * .4:.0f} {x + w} {y} Z", G)
+                + line(f"M{x - w * .4:.0f} {y + 14} L{x - w * .3:.0f} {y + h - 4} M{x + w * .4:.0f} {y + 14} L{x + w * .3:.0f} {y + h - 4}", "#d9a236", 3)
+                + line(f"M{x - w * 1.05:.0f} {y + 22} Q{x} {y + 36} {x + w * 1.05:.0f} {y + 22}", D, 7)
+                + "".join(line(f"M{x + w * k:.0f} {y + 8} V{y + 32}", S, 4) for k in (-.7, 0, .7))
+                + f'<ellipse cx="{x}" cy="{y}" rx="{w + 3}" ry="13" fill="{D}"/><ellipse cx="{x}" cy="{y - 2}" rx="{w - 3}" ry="9" fill="{W}"/>')
+    return drum(92, 62, 38, 146) + drum(172, 92, 32, 116)
+
+
+def harmonica():
+    holes = "".join(rect(52 + i * 15.6, 122, 11, 20, W, 2) for i in range(10))
+    return turn(-14, (rect(34, 88, 188, 80, S, 12) + rect(34, 88, 188, 34, W, 12) + rect(42, 116, 172, 32, D, 4) + holes
+                      + line("M78 102 H178", G, 5) + dot(48, 102, 4, G) + dot(208, 102, 4, G) + dot(48, 158, 3.6, G) + dot(208, 158, 3.6, G)))
+
+
+def bagpipe():
+    def pipe(x1, y1, x2, y2):
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        return line(f"M{x1} {y1} L{x2} {y2}", D, 11) + dot(mx, my, 8, G) + dot(x2, y2, 9, G)
+    return (pipe(120, 120, 78, 26) + pipe(140, 114, 128, 20) + pipe(160, 116, 180, 28)
+            + fill("M62 142 C66 106 116 98 158 104 C200 110 214 140 196 166 C178 192 114 198 84 182 C68 172 60 160 62 142 Z", W)
+            + fill("M66 158 C96 180 160 178 202 152 C196 184 150 196 112 192 C84 188 70 176 66 158 Z", S)
+            + line("M84 118 L112 188 M118 104 L142 190 M154 104 L172 182", G, 3.4) + line("M72 142 C110 156 160 154 202 134", G, 3.4)
+            + line("M196 142 L224 118", D, 9) + dot(226, 116, 6, G) + line("M92 180 L76 226", D, 11) + dot(74, 230, 8, G)
+            + "".join(dot(x, y, 2.6, W) for x, y in ((88, 192), (85, 201), (82, 210))))
+
+
+def zither():
+    strings = "".join(line(f"M{58 + i * 3} {101 + i * 9} L{204 - i * 2} {93 + i * 11.4:.0f}", W, 1.8) for i in range(6))
+    bridges = "".join(fill(f"M{84 + i * 20} {111 + i * 8} l5 -11 l5 11 Z", W) for i in range(6))
+    return turn(-12, (fill("M38 92 Q128 70 218 84 V160 Q128 170 38 152 Z", D) + fill("M44 97 Q128 76 212 90 V153 Q128 163 44 147 Z", G)
+                      + rect(50, 94, 6, 56, D, 2) + rect(204, 88, 6, 66, D, 2) + strings + bridges
+                      + line("M56 158 V176 M200 164 V182", D, 8)))
+
+
+def lyre():
+    return (line("M84 176 C40 128 84 100 62 44 M172 176 C216 128 172 100 194 44", W, 13) + dot(62, 42, 9, G) + dot(194, 42, 9, G)
+            + rect(58, 62, 140, 12, G, 5) + "".join(line(f"M{101 + i * 9} 70 V188", S, 2.4) for i in range(7))
+            + "".join(rect(98 + i * 9, 56, 6, 12, D, 2) for i in range(7))
+            + fill("M76 168 C96 158 160 158 180 168 C192 200 166 218 128 218 C90 218 64 200 76 168 Z", W)
+            + fill("M128 161 C150 161 168 163 180 168 C192 200 166 218 128 218 Z", S) + rect(96, 186, 64, 9, D, 3) + dot(128, 206, 5, G))
+
+
+def strumstick():
+    body = (rect(120, 24, 16, 134, G, 3) + fill("M116 6 H140 L137 32 H119 Z", D) + "".join(dot(111, y, 3.4, W) for y in (12, 24)) + dot(145, 18, 3.4, W)
+            + fill("M120 140 H136 L160 206 Q162 224 146 224 H110 Q94 224 96 206 Z", W) + fill("M128 140 H136 L160 206 Q162 224 146 224 H128 Z", S)
+            + dot(128, 180, 11, D) + rect(112, 204, 32, 7, D, 3) + "".join(line(f"M{123.5 + i * 4.5} 20 V206", D, 1.4) for i in range(3))
+            + "".join(line(f"M120 {46 + i * 15} H136", D, 1.8) for i in range(7)))
+    return turn(32, body)
+
+
 ILLUSTRATIONS = {
     "grand-piano": ("piano", grand_piano), "upright-piano": ("piano", upright_piano),
     "electric-piano": ("electric", electric_piano), "harpsichord": ("keyboard", harpsichord), "organ": ("keyboard", organ),
@@ -274,6 +422,12 @@ ILLUSTRATIONS = {
     "flute": ("wind", flute), "clarinet": ("wind", clarinet), "trumpet": ("wind", trumpet), "horn": ("wind", horn),
     "saxophone": ("wind", saxophone), "acoustic-guitar": ("guitar", acoustic_guitar), "electric-guitar": ("guitar", electric_guitar),
     "synth": ("synth", synth), "drums": ("drums", drums),
+    "accordion": ("keyboard", accordion), "tubular-bells": ("mallet", tubular_bells),
+    "steel-drum": ("mallet", steel_drum), "oboe": ("wind", oboe), "bassoon": ("wind", bassoon), "recorder": ("wind", recorder),
+    "trombone": ("wind", trombone), "tuba": ("wind", tuba), "bass-guitar": ("guitar", bass_guitar),
+    "timpani": ("drums", timpani), "percussion": ("drums", percussion), "harmonica": ("folk", harmonica),
+    "bagpipe": ("folk", bagpipe), "ocarina": ("folk", ocarina), "zither": ("folk", zither),
+    "lyre": ("folk", lyre), "strumstick": ("folk", strumstick),
 }
 
 

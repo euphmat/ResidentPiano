@@ -87,7 +87,6 @@ struct rp_engine {
     std::atomic<bool> panic { false };
     std::atomic<bool> accepting { true };
     std::atomic<uint32_t> generation { 0 };
-    std::atomic<float> volume { 1.0f };
     std::atomic<float> instrumentGain { 1.0f };
     std::atomic<uint64_t> silentFrames { 0 };
     std::atomic<double> sampleRate { 48000.0 };
@@ -181,15 +180,10 @@ struct rp_engine {
         render(scratch.data(), scratch.data() + kBlockFrames, kBlockFrames);
     }
 
-    float targetGain() const noexcept
-    {
-        return volume.load(std::memory_order_relaxed) * instrumentGain.load(std::memory_order_relaxed);
-    }
-
     /// 音量を滑らかに変えながら掛け、割れそうなときだけリミッターで抑える。
     float applyOutputStage(float *left, float *right, int frames) noexcept
     {
-        const float target = targetGain();
+        const float target = instrumentGain.load(std::memory_order_relaxed);
         const float rate = static_cast<float>(sampleRate.load(std::memory_order_relaxed));
         const float smoothing = 1.0f - std::exp(-1.0f / (0.01f * rate));
         const float release = std::exp(-1.0f / (0.15f * rate));
@@ -321,11 +315,6 @@ bool rp_engine_is_loaded(const rp_engine *engine) { return engine->loaded.load(s
 
 int rp_engine_missing_files(const rp_engine *engine) { return engine->missingFiles; }
 
-void rp_engine_set_volume(rp_engine *engine, float volume)
-{
-    engine->volume.store(std::clamp(volume, 0.0f, 1.0f), std::memory_order_relaxed);
-}
-
 void rp_engine_panic(rp_engine *engine)
 {
     engine->panic.store(true, std::memory_order_release);
@@ -366,7 +355,7 @@ bool rp_engine_midi(rp_engine *engine, uint8_t status, uint8_t data1, uint8_t da
 bool rp_engine_set_awake(rp_engine *engine, bool awake)
 {
     if (awake && !engine->awake.load()) // 最初の音の立ち上がりが、音量の変化で鈍らないようにする。
-        engine->currentGain = engine->targetGain();
+        engine->currentGain = engine->instrumentGain.load();
     engine->awake.store(awake, std::memory_order_seq_cst);
     if (awake) {
         engine->silentFrames.store(0, std::memory_order_relaxed);

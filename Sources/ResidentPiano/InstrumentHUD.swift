@@ -4,41 +4,34 @@ import ResidentPianoCore
 /// 楽器を切り替えたときなどに、画面の中央下へ少しの間だけ出す表示。
 ///
 /// 操作の邪魔をしないよう、クリックは素通しし、今のアプリの入力も奪わない。
-/// 消えたらウインドウごと捨てるので、普段はメモリを使わない。
+/// 消えたらウインドウと絵を捨てるので、普段はメモリを使わない。
 final class InstrumentHUD {
     struct Content {
         var icon: String
         var title: String
         var detail: String
-        /// 前後の楽器名。切り替えのときだけ出す。
-        var previous: String?
-        var next: String?
-        /// 0〜1 の棒。音量のときだけ出す。
-        var level: Double?
+        /// 選べる楽器の一覧。楽器を選んでいるときだけ、見出しの下に出す。
+        var grid: InstrumentGrid?
+        var selected: InstrumentGrid.Position?
     }
 
-    enum Motion {
-        case none
-        case forward
-        case backward
-    }
-
-    private static let size = NSSize(width: 340, height: 292)
     private static let visibleSeconds = 1.8
+    /// 一覧から選んでいる間は、次の楽器を探す時間を見込んで長めに出す。
+    private static let gridVisibleSeconds = 2.6
 
     private var panel: NSPanel?
-    private var contentView: NSView?
+    private var contentView: HUDView?
     private var pendingHide: DispatchWorkItem?
 
-    func show(_ content: Content, motion: Motion = .none) {
+    func show(_ content: Content) {
         pendingHide?.cancel()
         let isNew = panel == nil
         let panel = panel ?? makePanel()
         self.panel = panel
-        replaceContent(with: content, motion: isNew ? .none : motion)
+        contentView?.content = content
 
         if isNew { panel.alphaValue = 0 }
-        place(panel)
+        place(panel, size: HUDView.size(of: content))
         panel.orderFrontRegardless()
         NSAnimationContext.runAnimationGroup { context in
             context.duration = 0.12
@@ -47,7 +40,8 @@ final class InstrumentHUD {
 
         let hide = DispatchWorkItem { [weak self] in self?.hide() }
         pendingHide = hide
-        DispatchQueue.main.asyncAfter(deadline: .now() + Self.visibleSeconds, execute: hide)
+        let seconds = content.grid == nil ? Self.visibleSeconds : Self.gridVisibleSeconds
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: hide)
     }
 
     private func hide() {
@@ -66,12 +60,9 @@ final class InstrumentHUD {
         })
     }
 
-    // MARK: 組み立て
-
     private func makePanel() -> NSPanel {
         let panel = NSPanel(
-            contentRect: NSRect(origin: .zero, size: Self.size),
-            styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+            contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.level = .statusBar
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         panel.isOpaque = false
@@ -82,12 +73,16 @@ final class InstrumentHUD {
         panel.isReleasedWhenClosed = false
         panel.appearance = NSAppearance(named: .darkAqua)
 
-        let background = NSVisualEffectView(frame: NSRect(origin: .zero, size: Self.size))
+        let background = NSVisualEffectView()
         background.material = .hudWindow
         background.blendingMode = .behindWindow
         background.state = .active
-        background.maskImage = Self.roundedMask(radius: 30)
+        background.maskImage = Self.roundedMask(radius: 28)
+        let view = HUDView(frame: background.bounds)
+        view.autoresizingMask = [.width, .height]
+        background.addSubview(view)
         panel.contentView = background
+        contentView = view
         return panel
     }
 
@@ -104,71 +99,124 @@ final class InstrumentHUD {
         return image
     }
 
-    /// 今使っている画面の、下から 1/5 あたりに置く。
-    private func place(_ panel: NSPanel) {
+    /// 今使っている画面の下寄りに置く。一覧の行数が変わっても、見出しではなく下端の位置を保つ。
+    private func place(_ panel: NSPanel, size: NSSize) {
         let mouse = NSEvent.mouseLocation
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(mouse) }) ?? NSScreen.main else { return }
         let area = screen.visibleFrame
-        panel.setFrameOrigin(NSPoint(x: area.midX - Self.size.width / 2, y: area.minY + area.height * 0.18))
+        let origin = NSPoint(x: (area.midX - size.width / 2).rounded(), y: (area.minY + area.height * 0.12).rounded())
+        panel.setFrame(NSRect(origin: origin, size: size), display: true)
+        panel.invalidateShadow()
+    }
+}
+
+/// 見出し（絵・名前・説明）と、楽器の一覧を描く。
+///
+/// キーを押し続けると続けて描き直すので、楽器ごとの部品は作らずに直接描く。
+private final class HUDView: NSView {
+    var content: InstrumentHUD.Content? {
+        didSet { needsDisplay = true }
     }
 
-    private func replaceContent(with content: Content, motion: Motion) {
-        guard let background = panel?.contentView else { return }
-        background.wantsLayer = true
+    private var icons: [String: NSImage] = [:]
 
-        let view = NSView(frame: background.bounds)
-        layOut(content, in: view)
-        if motion != .none, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
-            let transition = CATransition()
-            transition.type = .push
-            transition.subtype = motion == .forward ? .fromRight : .fromLeft
-            transition.duration = 0.22
-            transition.timingFunction = CAMediaTimingFunction(name: .easeOut)
-            background.layer?.add(transition, forKey: "switch")
+    private static let margin: CGFloat = 22
+    private static let headerIcon: CGFloat = 76
+    private static let headerWidth: CGFloat = 340
+    private static let cell = NSSize(width: 86, height: 84)
+    private static let categoryWidth: CGFloat = 96
+    private static let headerGap: CGFloat = 16
+    private static let moreHeight: CGFloat = 14
+    private static let visibleRows = 5
+
+    override var isFlipped: Bool { true }
+
+    static func size(of content: InstrumentHUD.Content) -> NSSize {
+        var size = NSSize(width: headerWidth + margin * 2, height: headerIcon + margin * 2)
+        guard let grid = content.grid else { return size }
+        let columns = grid.rows.map(\.count).max() ?? 0
+        size.width = max(size.width, categoryWidth + CGFloat(columns) * cell.width + margin * 2)
+        size.height += headerGap + CGFloat(min(grid.rows.count, visibleRows)) * cell.height
+        if grid.rows.count > visibleRows { size.height += moreHeight * 2 }
+        return size
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard let content else { return }
+        drawHeader(content)
+        if let grid = content.grid, let selected = content.selected { draw(grid, selected: selected) }
+    }
+
+    private func drawHeader(_ content: InstrumentHUD.Content) {
+        let side = Self.headerIcon
+        drawIcon(content.icon, in: NSRect(x: Self.margin, y: Self.margin, width: side, height: side))
+        let x = Self.margin + side + 18
+        let width = bounds.width - x - Self.margin
+        drawText(content.title, font: .systemFont(ofSize: 25, weight: .semibold), color: .labelColor,
+                 in: NSRect(x: x, y: Self.margin + 10, width: width, height: 32))
+        drawText(content.detail, font: .systemFont(ofSize: 13), color: .secondaryLabelColor,
+                 in: NSRect(x: x, y: Self.margin + 46, width: width, height: 18))
+    }
+
+    private func draw(_ grid: InstrumentGrid, selected: InstrumentGrid.Position) {
+        let range = grid.visibleRows(around: selected.row, limit: Self.visibleRows)
+        var y = Self.margin + Self.headerIcon + Self.headerGap
+        if grid.rows.count > Self.visibleRows {
+            if range.lowerBound > 0 { drawMore("⌃", y: y) }
+            y += Self.moreHeight
         }
-        contentView?.removeFromSuperview()
-        background.addSubview(view)
-        contentView = view
-    }
-
-    private func layOut(_ content: Content, in view: NSView) {
-        let width = view.bounds.width
-        let icon = NSImageView(frame: NSRect(x: (width - 132) / 2, y: 132, width: 132, height: 132))
-        icon.image = Resources.icon(content.icon)
-        icon.imageScaling = .scaleProportionallyUpOrDown
-        view.addSubview(icon)
-
-        addLabel(content.title, font: .systemFont(ofSize: 25, weight: .semibold), color: .labelColor,
-                 frame: NSRect(x: 16, y: 86, width: width - 32, height: 34), to: view)
-        addLabel(content.detail, font: .systemFont(ofSize: 13), color: .secondaryLabelColor,
-                 frame: NSRect(x: 16, y: 64, width: width - 32, height: 18), to: view)
-
-        if let level = content.level {
-            let track = NSView(frame: NSRect(x: 60, y: 36, width: width - 120, height: 6))
-            let bar = NSView(frame: NSRect(x: 0, y: 0, width: track.bounds.width * level, height: 6))
-            for (part, color) in [(track, NSColor.tertiaryLabelColor), (bar, NSColor.white)] {
-                part.wantsLayer = true
-                part.layer?.cornerRadius = 3
-                part.layer?.backgroundColor = color.cgColor
+        for row in range {
+            let instruments = grid.rows[row]
+            // 折り返した分類の 2 行目以降には、分類の名前を繰り返さない。
+            if row == range.lowerBound || grid.rows[row - 1][0].category != instruments[0].category {
+                drawText(instruments[0].category, font: .systemFont(ofSize: 12, weight: .medium),
+                         color: row == selected.row ? .labelColor : .secondaryLabelColor,
+                         in: NSRect(x: Self.margin, y: y + 22, width: Self.categoryWidth - 10, height: 32), lines: 2)
             }
-            track.addSubview(bar)
-            view.addSubview(track)
-        } else if let previous = content.previous, let next = content.next {
-            let small = NSFont.systemFont(ofSize: 11.5, weight: .medium)
-            addLabel("‹  \(previous)", font: small, color: .tertiaryLabelColor,
-                     frame: NSRect(x: 20, y: 24, width: width / 2 - 26, height: 16), alignment: .left, to: view)
-            addLabel("\(next)  ›", font: small, color: .tertiaryLabelColor,
-                     frame: NSRect(x: width / 2 + 6, y: 24, width: width / 2 - 26, height: 16), alignment: .right, to: view)
+            for (column, instrument) in instruments.enumerated() {
+                let origin = NSPoint(x: Self.margin + Self.categoryWidth + CGFloat(column) * Self.cell.width, y: y)
+                draw(instrument, in: NSRect(origin: origin, size: Self.cell), isSelected: selected == .init(row: row, column: column))
+            }
+            y += Self.cell.height
         }
+        if range.upperBound < grid.rows.count { drawMore("⌄", y: y) }
     }
 
-    private func addLabel(_ text: String, font: NSFont, color: NSColor, frame: NSRect, alignment: NSTextAlignment = .center, to view: NSView) {
-        let label = NSTextField(labelWithString: text)
-        label.font = font
-        label.textColor = color
-        label.alignment = alignment
-        label.lineBreakMode = .byTruncatingTail
-        label.frame = frame
-        view.addSubview(label)
+    private func draw(_ instrument: Instrument, in cell: NSRect, isSelected: Bool) {
+        if isSelected {
+            let highlight = NSBezierPath(roundedRect: cell.insetBy(dx: 2, dy: 2), xRadius: 12, yRadius: 12)
+            NSColor.white.withAlphaComponent(0.2).setFill()
+            highlight.fill()
+            NSColor.white.withAlphaComponent(0.85).setStroke()
+            highlight.lineWidth = 2
+            highlight.stroke()
+        }
+        drawIcon(instrument.icon, in: NSRect(x: cell.midX - 21, y: cell.minY + 8, width: 42, height: 42), opacity: isSelected ? 1 : 0.8)
+        drawText(instrument.name, font: .systemFont(ofSize: 10, weight: isSelected ? .semibold : .regular),
+                 color: isSelected ? .labelColor : .secondaryLabelColor,
+                 in: NSRect(x: cell.minX + 5, y: cell.minY + 53, width: cell.width - 10, height: 26), alignment: .center, lines: 2)
+    }
+
+    /// 見えている範囲の上や下に、まだ行があることを知らせる。
+    private func drawMore(_ mark: String, y: CGFloat) {
+        drawText(mark, font: .systemFont(ofSize: 11, weight: .bold), color: .secondaryLabelColor,
+                 in: NSRect(x: 0, y: y, width: bounds.width, height: Self.moreHeight), alignment: .center)
+    }
+
+    private func drawIcon(_ name: String, in rect: NSRect, opacity: CGFloat = 1) {
+        if icons[name] == nil { icons[name] = Resources.icon(name) }
+        icons[name]?.draw(in: rect, from: .zero, operation: .sourceOver, fraction: opacity, respectFlipped: true,
+                          hints: [.interpolation: NSImageInterpolation.high.rawValue])
+    }
+
+    private func drawText(
+        _ text: String, font: NSFont, color: NSColor, in rect: NSRect, alignment: NSTextAlignment = .left, lines: Int = 1
+    ) {
+        let style = NSMutableParagraphStyle()
+        style.alignment = alignment
+        style.lineBreakMode = lines == 1 ? .byTruncatingTail : .byWordWrapping
+        (text as NSString).draw(
+            with: rect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine],
+            attributes: [.font: font, .foregroundColor: color, .paragraphStyle: style])
     }
 }

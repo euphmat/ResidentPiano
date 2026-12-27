@@ -1,6 +1,6 @@
 // ストリングス（コントラバス・チェロ・ビオラ・バイオリンを鍵盤に並べたもの）
 // 音源: VSCO 2 Community Edition (CC0 1.0) — Versilian Studios
-// scripts/build_strings_overlay.py が作る。手で編集しない。
+// scripts/build_overlays.py が作る。手で編集しない。
 
 <global>
 ampeg_attack=0.02

@@ -162,14 +162,6 @@ final class EngineTests: XCTestCase {
         XCTAssertLessThanOrEqual(render(seconds: 0.5), 1.0)
     }
 
-    func testVolumeZeroIsSilent() throws {
-        try loadSine()
-        rp_engine_set_volume(engine, 0)
-        _ = rp_engine_set_awake(engine, true)
-        _ = rp_engine_midi(engine, 0x90, 69, 100)
-        XCTAssertLessThan(render(seconds: 0.2), 1e-6)
-    }
-
     func testSilenceTimerCountsOnlyWhileNothingSounds() throws {
         try loadSine()
         _ = rp_engine_set_awake(engine, true)

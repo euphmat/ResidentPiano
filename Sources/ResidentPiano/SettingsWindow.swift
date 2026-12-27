@@ -54,11 +54,28 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
 @MainActor
 private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTableViewDelegate {
+    /// 分類の見出しと、その中の楽器。
+    private enum Row {
+        case category(String)
+        case instrument(Instrument)
+    }
+
     private unowned let owner: AppDelegate
     private let table = NSTableView()
+    private let rows: [Row]
 
     init(owner: AppDelegate) {
         self.owner = owner
+        var rows: [Row] = []
+        var category = ""
+        for instrument in owner.allInstruments {
+            if instrument.category != category {
+                category = instrument.category
+                rows.append(.category(category))
+            }
+            rows.append(.instrument(instrument))
+        }
+        self.rows = rows
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -68,9 +85,7 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
     override func loadView() {
         table.addTableColumn(NSTableColumn(identifier: .init("instrument")))
         table.headerView = nil
-        table.rowHeight = 56
         table.selectionHighlightStyle = .none
-        table.usesAlternatingRowBackgroundColors = true
         table.dataSource = self
         table.delegate = self
 
@@ -87,7 +102,10 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
     }
 
     func refresh(_ instrument: Instrument) {
-        guard isViewLoaded, let row = owner.allInstruments.firstIndex(of: instrument) else { return }
+        guard isViewLoaded, let row = rows.firstIndex(where: {
+            if case .instrument(instrument) = $0 { return true }
+            return false
+        }) else { return }
         // 進み具合だけなら、行を作り直さずに動かす。
         if case .running(let fraction) = owner.downloadCenter.states[instrument.id],
            let cell = table.view(atColumn: 0, row: row, makeIfNecessary: false) as? InstrumentCell,
@@ -98,10 +116,41 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
         table.reloadData(forRowIndexes: [row], columnIndexes: [0])
     }
 
-    func numberOfRows(in tableView: NSTableView) -> Int { owner.allInstruments.count }
+    func numberOfRows(in tableView: NSTableView) -> Int { rows.count }
+
+    /// 分類の見出しは、その分類を見ている間、一覧の上端に残る。
+    func tableView(_ tableView: NSTableView, isGroupRow row: Int) -> Bool {
+        if case .category = rows[row] { return true }
+        return false
+    }
+
+    func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat {
+        if case .category = rows[row] { return 28 }
+        return 56
+    }
 
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
-        let instrument = owner.allInstruments[row]
+        switch rows[row] {
+        case .category(let name): return categoryView(name)
+        case .instrument(let instrument): return instrumentView(instrument, row: row)
+        }
+    }
+
+    private func categoryView(_ name: String) -> NSView {
+        let label = NSTextField(labelWithString: name)
+        label.font = .systemFont(ofSize: 12, weight: .semibold)
+        label.textColor = .secondaryLabelColor
+        label.translatesAutoresizingMaskIntoConstraints = false
+        let view = NSTableCellView()
+        view.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+            label.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+        ])
+        return view
+    }
+
+    private func instrumentView(_ instrument: Instrument, row: Int) -> NSView {
         let icon = NSImageView()
         icon.image = Resources.icon(instrument.icon)
         icon.imageScaling = .scaleProportionallyUpOrDown
@@ -162,15 +211,25 @@ private final class LibraryPane: NSViewController, NSTableViewDataSource, NSTabl
         button.controlSize = .small
         button.font = .systemFont(ofSize: NSFont.systemFontSize(for: .small))
         button.tag = row
-        button.setAccessibilityLabel("\(owner.allInstruments[row].name)を\(title)")
+        if let name = instrument(at: row)?.name { button.setAccessibilityLabel("\(name)を\(title)") }
         return button
     }
 
-    @objc private func startDownload(_ sender: NSButton) { owner.downloadCenter.start(owner.allInstruments[sender.tag]) }
-    @objc private func cancelDownload(_ sender: NSButton) { owner.downloadCenter.cancel(owner.allInstruments[sender.tag]) }
+    private func instrument(at row: Int) -> Instrument? {
+        guard rows.indices.contains(row), case .instrument(let instrument) = rows[row] else { return nil }
+        return instrument
+    }
+
+    @objc private func startDownload(_ sender: NSButton) {
+        if let instrument = instrument(at: sender.tag) { owner.downloadCenter.start(instrument) }
+    }
+
+    @objc private func cancelDownload(_ sender: NSButton) {
+        if let instrument = instrument(at: sender.tag) { owner.downloadCenter.cancel(instrument) }
+    }
 
     @objc private func remove(_ sender: NSButton) {
-        let instrument = owner.allInstruments[sender.tag]
+        guard let instrument = instrument(at: sender.tag) else { return }
         let alert = NSAlert()
         alert.messageText = "「\(instrument.name)」の音源を削除しますか？"
         alert.informativeText = "もう一度使うには、ダウンロードし直す必要があります。"

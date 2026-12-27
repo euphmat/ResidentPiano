@@ -76,14 +76,46 @@ BEFORE="$(ps -o cputime= -p "$PID")"
 sleep 20
 echo "   待機 20 秒の間の CPU 時間: $BEFORE → $(ps -o cputime= -p "$PID")"
 
-echo "== 画面"
-osascript -e 'tell application "System Events" to key code 45 using {control down, option down, command down}' 2>&1 | head -2
-sleep 0.7
-screencapture -x build/hud.png
+echo "== 設定画面"
 open "$APP"
 sleep 3
 screencapture -x build/settings.png
 check "設定画面の制約がぶつからない" '! log show --start "$START" --predicate "process == \"ResidentPiano\"" | grep -q "satisfy constraints"'
+
+echo "== 上下左右での楽器選び"
+# 一覧の見た目を確かめるため、すべての楽器を取得済みに見せかける。
+python3 - "$APP" "$SUPPORT" << 'PYTHON'
+import json, pathlib, sys
+catalog = json.loads(next(pathlib.Path(sys.argv[1]).rglob("catalog.json")).read_text(encoding="utf-8"))
+for instrument in catalog["instruments"]:
+    folder = pathlib.Path(sys.argv[2], instrument["id"])
+    folder.mkdir(exist_ok=True)
+    (folder / ".complete").write_text(catalog["sources"][instrument["source"]]["commit"])
+PYTHON
+OLD="$(agent_pid)"
+kill -TERM "$OLD"
+wait_for "[[ -n \$(agent_pid) && \$(agent_pid) != $OLD ]]" 30
+sleep 3
+press() {
+    osascript -e "tell application \"System Events\" to key code $1 using {control down, option down, command down}" 2>&1 | head -2
+    sleep 0.7
+}
+selected() { defaults read "$LABEL" instrument; }
+FIRST="$(selected)"
+press 124
+screencapture -x build/hud-right.png
+check "→ で隣の楽器へ移る" '[[ "$(selected)" != "$FIRST" ]]'
+press 123
+check "← でもとの楽器へ戻る" '[[ "$(selected)" == "$FIRST" ]]'
+press 125
+press 125
+press 125
+screencapture -x build/hud-down.png
+check "↓ で別の分類の楽器へ移る" '[[ "$(selected)" != "$FIRST" ]]'
+press 126
+press 126
+press 126
+check "↑ でもとの楽器へ戻る" '[[ "$(selected)" == "$FIRST" ]]'
 
 echo "== 記録"
 logs | tail -40

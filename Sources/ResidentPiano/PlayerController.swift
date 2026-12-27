@@ -94,11 +94,6 @@ final class PlayerController: @unchecked Sendable {
         }
     }
 
-    func setVolume(_ volume: Double) {
-        // 耳の感じ方に近づけるため、つまみの位置を 2 乗して掛ける。
-        rp_engine_set_volume(engine, Float(volume * volume))
-    }
-
     // MARK: 音源
 
     private func loadWanted() {

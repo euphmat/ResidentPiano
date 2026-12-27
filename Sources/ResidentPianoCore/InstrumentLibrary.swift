@@ -69,18 +69,3 @@ public struct InstrumentLibrary: Sendable {
         }
     }
 }
-
-extension InstrumentLibrary {
-    public enum Direction: Sendable {
-        case next
-        case previous
-    }
-
-    /// 使える楽器の中で、今の楽器の次（または前）を返す。端まで行ったら反対側へ回る。
-    public func neighbor(of id: String?, direction: Direction, in installed: [Instrument]) -> Instrument? {
-        guard !installed.isEmpty else { return nil }
-        guard let index = installed.firstIndex(where: { $0.id == id }) else { return installed.first }
-        let step = direction == .next ? 1 : installed.count - 1
-        return installed[(index + step) % installed.count]
-    }
-}
