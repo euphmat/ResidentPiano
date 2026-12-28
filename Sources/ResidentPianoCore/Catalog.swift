@@ -29,9 +29,14 @@ public struct Instrument: Decodable, Identifiable, Hashable, Sendable {
     public let sfz: String
     /// SFZ をアプリに同梱しているか。true なら、ダウンロードしたファイルの隣へ書き出す。
     public let overlay: Bool?
-    /// 音がある鍵盤の範囲（MIDI ノート番号）。
+    /// 元の音源に音がある鍵盤の範囲（MIDI ノート番号）。
     public let low: Int
     public let high: Int
+    /// 音がない鍵盤を補った SFZ（<id>.wide.sfz）を、元の SFZ の代わりに読むか。
+    public let wide: Bool?
+    /// エンジンが鳴らせる鍵盤の範囲。外の鍵盤は、オクターブ単位でずらして鳴らす。
+    public let playLow: Int
+    public let playHigh: Int
     public let gainDb: Float
     public let bytes: Int64
     public let files: Int

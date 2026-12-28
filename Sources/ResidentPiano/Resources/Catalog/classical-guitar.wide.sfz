@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "SpanishClassicalGuitar-20190618.sfz"
+
+<control>
+<global>
+<region> loop_mode=no_loop ampeg_release=1.5 sample=samples/G1.flac lokey=21 hikey=28 pitch_keycenter=31
+<region> loop_mode=no_loop ampeg_release=1.5 sample=samples/C6.flac lokey=89 hikey=96 pitch_keycenter=84

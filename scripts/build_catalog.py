@@ -17,10 +17,13 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from widen import silent_strikes, widen
+
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "Sources/ResidentPiano/Resources/Catalog"
 TARGET_LOUDNESS = -23.0  # 強さ 80 の和音の音量 (dBFS)
 PEAK_CEILING = -4.0  # 強さ 115 の和音の山 (dBFS)
+BUILD_ONLY = ("kit", "keep", "fill", "patch")  # widen.py だけが使い、アプリには渡さない項目
 TOKEN = re.compile(
     r'#include\s+"(?P<include>[^"]+)"'
     r"|#define\s+(?P<name>\$\w+)\s+(?P<value>\S+)"
@@ -92,9 +95,9 @@ def build(instrument: dict, sources: Path, audit: str) -> dict:
             files = referenced_files(root, placed) - {placed}
         else:
             files = referenced_files(root, root / instrument["sfz"])
-        missing = [f for f in files if not f.is_file()]
+        missing = [f for f in files if not f.is_file() or f.stat().st_size == 0]
         if missing:
-            raise SystemExit(f"{instrument['id']}: 見つからないファイル {missing[:5]}")
+            raise SystemExit(f"{instrument['id']}: 見つからないか空のファイル {missing[:5]}")
         rows = []
         for file in sorted(files):
             relative = file.relative_to(root)
@@ -104,16 +107,30 @@ def build(instrument: dict, sources: Path, audit: str) -> dict:
         if overlay:
             shutil.copy(text, stage / instrument["sfz"])
             shutil.copy(text, OUTPUT / instrument["sfz"])
-        output = subprocess.run(
-            [audit, str(stage / instrument["sfz"]), str(instrument["low"]), str(instrument["high"])],
-            capture_output=True, text=True).stdout.strip().splitlines()
+        export = [audit, "--export", str(stage / instrument["sfz"])]
+        exported = subprocess.run(export, capture_output=True, text=True, check=True).stdout
+        wide, play_low, play_high = widen(instrument, exported)
+        command = [audit, str(stage / instrument["sfz"]), str(instrument["low"]), str(instrument["high"]),
+                   "--play", str(play_low), str(play_high)]
+        wide_path = OUTPUT / f"{instrument['id']}.wide.sfz"
+        wide_path.unlink(missing_ok=True)
+        if wide:
+            wide_path.write_text(wide, encoding="utf-8")
+            command += ["--wide", str(wide_path)]
+            exported = subprocess.run([*export, str(wide_path)], capture_output=True, text=True, check=True).stdout
+        if silent := silent_strikes(exported, play_low, play_high):
+            raise SystemExit(f"{instrument['id']}: 音が出ない弾き方がある {silent[:5]}")
+        output = subprocess.run(command, capture_output=True, text=True).stdout.strip().splitlines()
         report = json.loads(output[-1])
-    # silent は、元の SFZ が音を割り当てていない鍵盤（ドラムキットの一部など）。
-    if not report["loaded"] or report["missing"] or report["silent_keys"] != instrument.get("silent", []):
+    # 音域の外も含めて、128 鍵のすべてが鳴ること。
+    if not report["loaded"] or report["missing"] or report["silent_keys"]:
         raise SystemExit(f"{instrument['id']}: 一覧のファイルだけでは鳴らない {report}")
     gain = min(TARGET_LOUDNESS - report["loudness_db"][1], PEAK_CEILING - report["peak_db"])
     (OUTPUT / f"{instrument['id']}.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
-    entry = {**instrument, "gainDb": round(gain, 1), "bytes": sum(int(r.split("\t")[0]) for r in rows), "files": len(rows)}
+    entry = {k: v for k, v in instrument.items() if k not in BUILD_ONLY}
+    entry |= {"wide": True} if wide else {}
+    entry |= {"playLow": play_low, "playHigh": play_high}
+    entry |= {"gainDb": round(gain, 1), "bytes": sum(int(r.split("\t")[0]) for r in rows), "files": len(rows)}
     print(f"{entry['id']:18} {entry['files']:5} files {entry['bytes'] / 1e6:7.0f} MB gain {gain:+5.1f} dB "
           f"loaded {report['loaded_mb']} MB busy {report['busy_mb']} MB cpu {report['cpu_percent']}%", flush=True)
     return entry
@@ -135,7 +152,8 @@ def main() -> None:
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         built = {e["id"]: e for e in pool.map(lambda i: build(i, options.sources.resolve(), options.audit), targets)}
     # 作り直さなかった楽器も、名前や分類は instruments.json に合わせる。
-    entries = [built.get(i["id"]) or {**previous[i["id"]], **i} for i in definition["instruments"]]
+    entries = [built.get(i["id"]) or {**previous[i["id"]], **{k: v for k, v in i.items() if k not in BUILD_ONLY}}
+               for i in definition["instruments"]]
     catalog = {"sources": definition["sources"], "instruments": entries}
     catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

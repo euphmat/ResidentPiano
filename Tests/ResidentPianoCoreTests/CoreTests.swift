@@ -91,7 +91,7 @@ final class InstrumentGridTests: XCTestCase {
             try (0..<count).map { index in
                 try JSONDecoder().decode(Instrument.self, from: Data("""
                 {"id": "\(category)-\(index)", "name": "", "detail": "", "category": "\(category)", "icon": "", "source": "",
-                 "sfz": "", "low": 0, "high": 127, "gainDb": 0, "bytes": 0, "files": 0}
+                 "sfz": "", "low": 0, "high": 127, "playLow": 0, "playHigh": 127, "gainDb": 0, "bytes": 0, "files": 0}
                 """.utf8))
             }
         }
@@ -172,6 +172,15 @@ final class LibraryTests: XCTestCase {
             XCTAssertEqual(entries.count, instrument.files, instrument.id)
             XCTAssertEqual(entries.reduce(0) { $0 + $1.bytes }, instrument.bytes, instrument.id)
             XCTAssertTrue(entries.allSatisfy { $0.remoteURL(in: source) != nil }, instrument.id)
+            // 空のファイルとして記録されていると、取得したものが壊れていると判断して、いつまでもそろわない。
+            XCTAssertTrue(entries.allSatisfy { $0.bytes > 0 }, instrument.id)
+            // 1 オクターブより広くないと、折り返しても音のない鍵盤が残る。
+            XCTAssertGreaterThanOrEqual(instrument.playHigh - instrument.playLow, 11, instrument.id)
+            XCTAssertLessThanOrEqual(instrument.playLow, instrument.low, instrument.id)
+            XCTAssertGreaterThanOrEqual(instrument.playHigh, instrument.high, instrument.id)
+            if let wide = library.wideSFZURL(of: instrument) {
+                XCTAssertTrue(FileManager.default.fileExists(atPath: wide.path), instrument.id)
+            }
             if instrument.overlay == true {
                 XCTAssertTrue(FileManager.default.fileExists(atPath: library.catalogDirectory.appendingPathComponent(instrument.sfz).path))
             } else {

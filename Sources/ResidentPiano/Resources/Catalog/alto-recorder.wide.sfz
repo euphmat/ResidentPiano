@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "alto-recorder.sfz"
+
+<control>
+<global>
+<region> sample=Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_F3_rr1_Main.wav offset=1109 lokey=53 hikey=64 volume=25.7 pitch_keycenter=65 pitch=-4 ampeg_attack=0.004 ampeg_release=0.3
+<region> sample=Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_E5_rr1_Main.wav offset=460 lokey=92 hikey=100 volume=11.1 pitch_keycenter=88 ampeg_attack=0.004 ampeg_release=0.3

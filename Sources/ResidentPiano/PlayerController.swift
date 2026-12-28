@@ -100,7 +100,10 @@ final class PlayerController: @unchecked Sendable {
         guard isActive, let wanted, wanted.id != loadedID else { return }
         report(.loading)
         let start = DispatchTime.now().uptimeNanoseconds
-        if rp_engine_load(engine, library.sfzURL(of: wanted).path, wanted.gainDb) {
+        if rp_engine_load(
+            engine, library.sfzURL(of: wanted).path, library.wideSFZURL(of: wanted)?.path,
+            Int32(wanted.playLow), Int32(wanted.playHigh), wanted.gainDb
+        ) {
             loadedID = wanted.id
             let missing = rp_engine_missing_files(engine)
             if missing > 0 { Log.error("\(wanted.id) のファイルが \(missing) 個ありません") }

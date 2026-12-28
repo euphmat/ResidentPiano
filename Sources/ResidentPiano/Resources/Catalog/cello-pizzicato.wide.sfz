@@ -1,0 +1,13 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "cello-pizzicato.sfz"
+
+<control>
+<global>
+<region> sample=Samples/pizzcato/C2_1.wav lokey=24 hikey=34 hihdcc107=0.09448818 seq_length=4 volume=0.5 pitch_keycenter=36 ampeg_release=0.4
+<region> sample=Samples/pizzcato/C2_2.wav lokey=24 hikey=34 hihdcc107=0.09448818 seq_length=4 seq_position=2 volume=-0.2 pitch_keycenter=36 ampeg_release=0.4
+<region> sample=Samples/pizzcato/C2_3.wav lokey=24 hikey=34 hihdcc107=0.09448818 seq_length=4 seq_position=3 volume=-2.3 pitch_keycenter=36 ampeg_release=0.4
+<region> sample=Samples/pizzcato/C2_4.wav lokey=24 hikey=34 hihdcc107=0.09448818 seq_length=4 seq_position=4 volume=0.8 pitch_keycenter=36 ampeg_release=0.4
+<region> sample=Samples/pizzcato/C4_1.wav lokey=68 hikey=72 hihdcc107=0.09448818 seq_length=4 volume=-0.3 ampeg_release=0.4
+<region> sample=Samples/pizzcato/C4_2.wav lokey=68 hikey=72 hihdcc107=0.09448818 seq_length=4 seq_position=2 volume=-0.3 ampeg_release=0.4
+<region> sample=Samples/pizzcato/C4_3.wav lokey=68 hikey=72 hihdcc107=0.09448818 seq_length=4 seq_position=3 volume=-0.4 ampeg_release=0.4
+<region> sample=Samples/pizzcato/C4_4.wav lokey=68 hikey=72 hihdcc107=0.09448818 seq_length=4 seq_position=4 volume=0.9 ampeg_release=0.4

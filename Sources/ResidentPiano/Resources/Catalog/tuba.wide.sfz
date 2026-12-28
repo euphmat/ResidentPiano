@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "tuba.sfz"
+
+<control>
+<global>
+<region> sample=Brass/Tuba/sus/Tuba3_sus_F0_v1_rr1_Mid.wav lokey=21 hikey=28 volume=16.2 pitch_keycenter=29 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Tuba/sus/Tuba3_sus_D3_v1_rr1_Mid.wav lokey=63 hikey=74 volume=19.1 pitch_keycenter=62 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on

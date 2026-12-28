@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "french-harpsichord.sfz"
+
+<control>
+<global>
+<region> sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_D0_rr1_Main.wav lokey=21 hikey=23 volume=3.8 amp_veltrack=0 pitch_keycenter=26 ampeg_attack=0.004 ampeg_release=0.4
+<region> sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_D0_rr1_Main.wav lokey=21 hikey=23 trigger=release volume=17.267628 amp_veltrack=0 pitch_keycenter=26 ampeg_release=0.3
+<region> sample=Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C5_rr1_Main.wav lokey=85 hikey=96 volume=4.2 amp_veltrack=0 pitch_keycenter=84 ampeg_attack=0.004 ampeg_release=0.4
+<region> sample=Chordophones/Zithers/Harpsichord, French/Releases/Harpsi2_Rel_C5_rr1_Main.wav lokey=85 hikey=96 trigger=release volume=4.732608 amp_veltrack=0 pitch_keycenter=84 ampeg_release=0.3

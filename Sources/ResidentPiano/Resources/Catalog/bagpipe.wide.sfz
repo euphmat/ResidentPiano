@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Bagpipe 20260806.sfz"
+
+<control>
+<global>
+<region> sample=samples/F4_31.flac loop_mode=loop_continuous loop_start=52224 loop_end=166144 lokey=60 hikey=63 pitch_keycenter=65 pitch=40 ampeg_release=0.5
+<region> sample=samples/G5_31.flac loop_mode=loop_continuous loop_start=48896 loop_end=268288 lokey=82 hikey=91 pitch_keycenter=79 pitch=31 ampeg_release=0.5

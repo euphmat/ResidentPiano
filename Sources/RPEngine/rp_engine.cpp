@@ -7,7 +7,10 @@
 #include <atomic>
 #include <cmath>
 #include <cstddef>
+#include <fstream>
+#include <iterator>
 #include <memory>
+#include <string>
 #include <vector>
 
 namespace {
@@ -27,6 +30,22 @@ struct MidiEvent {
     uint8_t status;
     uint8_t data1;
     uint8_t data2;
+};
+
+/// 楽器が音を出せる鍵盤の範囲。
+struct KeyRange {
+    uint8_t low { 0 };
+    uint8_t high { 127 };
+
+    /// 範囲の外の鍵盤を、オクターブ単位でずらして範囲に収める。音名は変わらない。
+    int fold(int key) const noexcept
+    {
+        if (key < low)
+            key += (low - key + 11) / 12 * 12;
+        else if (key > high)
+            key -= (key - high + 11) / 12 * 12;
+        return std::clamp(key, 0, 127);
+    }
 };
 
 /// 書き手 1・読み手 1 のロックフリーキュー。
@@ -88,6 +107,7 @@ struct rp_engine {
     std::atomic<bool> accepting { true };
     std::atomic<uint32_t> generation { 0 };
     std::atomic<float> instrumentGain { 1.0f };
+    std::atomic<KeyRange> keyRange { KeyRange {} };
     std::atomic<uint64_t> silentFrames { 0 };
     std::atomic<double> sampleRate { 48000.0 };
 
@@ -104,6 +124,8 @@ struct rp_engine {
     // ここから下は音声スレッドだけが触る。
     uint32_t seenGeneration { 0 };
     std::array<int, 128> controller {};
+    // 押されている鍵盤ごとの、実際に鳴らした鍵盤（-1 は押されていない）。
+    std::array<int, 128> sounding {};
     float currentGain { 0.0f };
     float limiterEnvelope { 0.0f };
 
@@ -112,6 +134,30 @@ struct rp_engine {
         for (auto &value : pendingController)
             value.store(-1, std::memory_order_relaxed);
         controller.fill(-1);
+        sounding.fill(-1);
+    }
+
+    int soundingKey(int key) const noexcept
+    {
+        const int held = sounding[static_cast<size_t>(key)];
+        return held >= 0 ? held : keyRange.load(std::memory_order_relaxed).fold(key);
+    }
+
+    void noteOn(sfizz_synth_t *target, int key, int velocity) noexcept
+    {
+        const int sounded = keyRange.load(std::memory_order_relaxed).fold(key);
+        sounding[static_cast<size_t>(key)] = sounded;
+        sfizz_send_note_on(target, 0, sounded, velocity);
+    }
+
+    /// 押した後に楽器が替わっていても、押したときに鳴らした鍵盤を離す。
+    void noteOff(sfizz_synth_t *target, int key, int velocity) noexcept
+    {
+        const int sounded = soundingKey(key);
+        sounding[static_cast<size_t>(key)] = -1;
+        // 折り返しで同じ音になる別の鍵盤がまだ押されていれば、鳴らし続ける。
+        if (std::find(sounding.begin(), sounding.end(), sounded) == sounding.end())
+            sfizz_send_note_off(target, 0, sounded, velocity);
     }
 
     void dispatch(sfizz_synth_t *target, const MidiEvent &event) noexcept
@@ -120,19 +166,21 @@ struct rp_engine {
         const int d2 = event.data2 & 0x7F;
         switch (event.status & 0xF0) {
         case 0x80:
-            sfizz_send_note_off(target, 0, d1, d2);
+            noteOff(target, d1, d2);
             break;
         case 0x90:
             if (d2 == 0)
-                sfizz_send_note_off(target, 0, d1, 0);
+                noteOff(target, d1, 0);
             else
-                sfizz_send_note_on(target, 0, d1, d2);
+                noteOn(target, d1, d2);
             break;
         case 0xA0:
-            sfizz_send_poly_aftertouch(target, 0, d1, d2);
+            sfizz_send_poly_aftertouch(target, 0, soundingKey(d1), d2);
             break;
         case 0xB0:
             controller[static_cast<size_t>(d1)] = d2;
+            if (d1 == 120 || d1 == 123) // 全部の音を止める合図。離した知らせは、もう来ないことがある。
+                sounding.fill(-1);
             sfizz_send_cc(target, 0, d1, d2);
             break;
         case 0xD0:
@@ -214,6 +262,7 @@ struct rp_engine {
             while (queue.pop(discarded)) { }
             panic.store(false, std::memory_order_relaxed);
             controller.fill(-1);
+            sounding.fill(-1);
             std::fill_n(left, frames, 0.0f);
             std::fill_n(right, frames, 0.0f);
             silentFrames.fetch_add(static_cast<uint64_t>(frames), std::memory_order_relaxed);
@@ -226,6 +275,7 @@ struct rp_engine {
             while (queue.pop(discarded)) { }
             hasPending.store(false, std::memory_order_relaxed);
             controller.fill(-1);
+            sounding.fill(-1);
             sfizz_all_sound_off(target);
             sfizz_send_cc(target, 0, 64, 0);
             sfizz_send_pitch_wheel(target, 0, 0);
@@ -274,7 +324,20 @@ void rp_engine_set_sample_rate(rp_engine *engine, double sample_rate)
         sfizz_set_sample_rate(engine->synth.get(), static_cast<float>(sample_rate));
 }
 
-bool rp_engine_load(rp_engine *engine, const char *sfz_path, float gain_db)
+namespace {
+
+bool loadInstrument(sfizz_synth_t *synth, const char *path, const char *wide_path)
+{
+    if (wide_path == nullptr)
+        return sfizz_load_file(synth, path);
+    std::ifstream file(wide_path, std::ios::binary);
+    const std::string text { std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>() };
+    return !text.empty() && sfizz_load_string(synth, path, text.c_str());
+}
+
+} // namespace
+
+bool rp_engine_load(rp_engine *engine, const char *sfz_path, const char *wide_path, int low, int high, float gain_db)
 {
     // 音源がない状態からの読み込みでは、できあがるまで音声スレッドに見せない。
     // loaded が false の間、音声スレッドは synth の中身に触れない。
@@ -289,12 +352,13 @@ bool rp_engine_load(rp_engine *engine, const char *sfz_path, float gain_db)
         engine->synth = std::move(created);
     }
 
-    if (!sfizz_load_file(engine->synth.get(), sfz_path) || sfizz_get_num_regions(engine->synth.get()) == 0) {
+    if (!loadInstrument(engine->synth.get(), sfz_path, wide_path) || sfizz_get_num_regions(engine->synth.get()) == 0) {
         engine->loaded.store(false, std::memory_order_release);
         return false;
     }
 
     engine->missingFiles = static_cast<int>(sfizz_get_num_missing_files(engine->synth.get()));
+    engine->keyRange.store({ static_cast<uint8_t>(low), static_cast<uint8_t>(high) }, std::memory_order_relaxed);
     engine->instrumentGain.store(std::pow(10.0f, gain_db / 20.0f), std::memory_order_relaxed);
     engine->generation.fetch_add(1, std::memory_order_release);
     engine->loaded.store(true, std::memory_order_release);

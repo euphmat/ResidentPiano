@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "SynthPadBowed 20190719.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.001 ampeg_release=2 sample=samples/C2R.flac lokey=24 hikey=30 pan=100 pitch_keycenter=36 pitch=-1
+<region> ampeg_attack=0.001 ampeg_release=2 sample=samples/C2L.flac lokey=24 hikey=30 pan=-100 pitch_keycenter=36 pitch=4
+<region> ampeg_attack=0.001 ampeg_release=2 sample=samples/C7R.flac lokey=106 hikey=108 pan=100 pitch_keycenter=96 pitch=9
+<region> ampeg_attack=0.001 ampeg_release=2 sample=samples/C7L.flac lokey=106 hikey=108 pan=-100 pitch_keycenter=96

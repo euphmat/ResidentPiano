@@ -1,0 +1,8 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "muted-horn.sfz"
+
+<control>
+<global>
+<region> sample=Brass/F Horn/mute/MOHorn_mute_A#1_v1_1.wav lokey=34 hikey=45 hivel=62 volume=16.4 pitch_keycenter=46 ampeg_attack=0.001 ampeg_release=0.7 ampeg_dynamic=on
+<region> sample=Brass/F Horn/mute/MOHorn_mute_A#1_v2_1.wav lokey=34 hikey=45 lovel=63 volume=13.2 pitch_keycenter=46 ampeg_attack=0.001 ampeg_release=0.7 ampeg_dynamic=on
+<region> sample=Brass/F Horn/mute/MOHorn_mute_F4_v1_1.wav lokey=78 hikey=89 volume=7.2 pitch_keycenter=77 ampeg_attack=0.001 ampeg_release=0.7 ampeg_dynamic=on

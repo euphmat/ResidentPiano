@@ -234,6 +234,8 @@
    "sfz": "Salamander Grand Piano V3.sfz",
    "low": 21,
    "high": 108,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -1.0,
    "bytes": 748426784,
    "files": 665
@@ -248,6 +250,8 @@
    "sfz": "Intimate Piano.sfz",
    "low": 21,
    "high": 108,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": 4.8,
    "bytes": 21729914,
    "files": 65
@@ -262,6 +266,8 @@
    "sfz": "Chordophones/Zithers/Grand Piano, Steinway B.sfz",
    "low": 21,
    "high": 108,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": 1.6,
    "bytes": 1339777002,
    "files": 352
@@ -277,6 +283,8 @@
    "overlay": true,
    "low": 21,
    "high": 108,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": 4.9,
    "bytes": 455943628,
    "files": 222
@@ -291,6 +299,8 @@
    "sfz": "Chordophones/Zithers/Upright Piano, Knight.sfz",
    "low": 21,
    "high": 108,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -2.7,
    "bytes": 419784920,
    "files": 144
@@ -305,6 +315,8 @@
    "sfz": "Chordophones/Zithers/Upright Piano, Yamaha.sfz",
    "low": 21,
    "high": 108,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": 1.3,
    "bytes": 240444917,
    "files": 139
@@ -319,6 +331,8 @@
    "sfz": "jRhodes3d-st.sfz",
    "low": 28,
    "high": 100,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -9.0,
    "bytes": 37946214,
    "files": 66
@@ -333,6 +347,9 @@
    "sfz": "Wurlitzer EP200/Wurlitzer EP200.sfz",
    "low": 33,
    "high": 96,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 104,
    "gainDb": -0.1,
    "bytes": 2396987,
    "files": 43
@@ -347,6 +364,9 @@
    "sfz": "Pianet T/Pianet T.sfz",
    "low": 29,
    "high": 88,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 100,
    "gainDb": -3.1,
    "bytes": 8054557,
    "files": 50
@@ -361,6 +381,8 @@
    "sfz": "CP80/CP80.sfz",
    "low": 21,
    "high": 108,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -1.4,
    "bytes": 11012270,
    "files": 82
@@ -375,6 +397,9 @@
    "sfz": "Electrophones/TX81Z - FM Piano.sfz",
    "low": 24,
    "high": 96,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": 1.4,
    "bytes": 67581838,
    "files": 67
@@ -389,6 +414,9 @@
    "sfz": "Electrophones/TX81Z - Clavisynth.sfz",
    "low": 24,
    "high": 96,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": 3.8,
    "bytes": 30822639,
    "files": 58
@@ -403,6 +431,9 @@
    "sfz": "Chordophones/Zithers/Harpsichord, Flemish - Full.sfz",
    "low": 29,
    "high": 84,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 96,
    "gainDb": 2.0,
    "bytes": 126198226,
    "files": 109
@@ -417,6 +448,9 @@
    "sfz": "Chordophones/Zithers/Harpsichord, Italian.sfz",
    "low": 29,
    "high": 84,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 95,
    "gainDb": 1.7,
    "bytes": 74949008,
    "files": 64
@@ -432,6 +466,9 @@
    "overlay": true,
    "low": 24,
    "high": 84,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 96,
    "gainDb": 4.6,
    "bytes": 97149524,
    "files": 58
@@ -447,6 +484,9 @@
    "overlay": true,
    "low": 34,
    "high": 89,
+   "wide": true,
+   "playLow": 22,
+   "playHigh": 100,
    "gainDb": 3.9,
    "bytes": 32285350,
    "files": 53
@@ -461,6 +501,9 @@
    "sfz": "Aerophones/Edge-blown Aerophones/Pipe Organ - Loud.sfz",
    "low": 36,
    "high": 96,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 108,
    "gainDb": -3.5,
    "bytes": 45493449,
    "files": 22
@@ -476,6 +519,9 @@
    "overlay": true,
    "low": 36,
    "high": 96,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 108,
    "gainDb": -7.7,
    "bytes": 44867298,
    "files": 21
@@ -490,6 +536,9 @@
    "sfz": "Aerophones/Edge-blown Aerophones/Renaissance Organ - Full.sfz",
    "low": 36,
    "high": 88,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 100,
    "gainDb": -4.1,
    "bytes": 42153097,
    "files": 28
@@ -504,6 +553,8 @@
    "sfz": "PRESET Button Accordion HN tuned.sfz",
    "low": 43,
    "high": 83,
+   "playLow": 35,
+   "playHigh": 91,
    "gainDb": -6.0,
    "bytes": 4462886,
    "files": 35
@@ -518,6 +569,9 @@
    "sfz": "Idiophones/Struck Idiophones/Vibraphone - Hard Mallets.sfz",
    "low": 53,
    "high": 89,
+   "wide": true,
+   "playLow": 41,
+   "playHigh": 100,
    "gainDb": -1.6,
    "bytes": 42062334,
    "files": 23
@@ -532,6 +586,9 @@
    "sfz": "Idiophones/Struck Idiophones/Vibraphone - Soft Mallets.sfz",
    "low": 53,
    "high": 89,
+   "wide": true,
+   "playLow": 41,
+   "playHigh": 100,
    "gainDb": 6.1,
    "bytes": 42070410,
    "files": 23
@@ -546,6 +603,9 @@
    "sfz": "Idiophones/Struck Idiophones/Marimba.sfz",
    "low": 45,
    "high": 96,
+   "wide": true,
+   "playLow": 29,
+   "playHigh": 108,
    "gainDb": 1.3,
    "bytes": 32031644,
    "files": 31
@@ -560,6 +620,9 @@
    "sfz": "Idiophones/Struck Idiophones/Xylophone - Medium Mallets.sfz",
    "low": 55,
    "high": 97,
+   "wide": true,
+   "playLow": 43,
+   "playHigh": 108,
    "gainDb": 3.0,
    "bytes": 8263813,
    "files": 17
@@ -574,6 +637,9 @@
    "sfz": "Idiophones/Struck Idiophones/Glockenspiel.sfz",
    "low": 67,
    "high": 97,
+   "wide": true,
+   "playLow": 55,
+   "playHigh": 108,
    "gainDb": 7.5,
    "bytes": 17192217,
    "files": 19
@@ -588,6 +654,9 @@
    "sfz": "Idiophones/Struck Idiophones/Tubular Bells 2.sfz",
    "low": 60,
    "high": 79,
+   "wide": true,
+   "playLow": 48,
+   "playHigh": 89,
    "gainDb": -0.8,
    "bytes": 75499079,
    "files": 23
@@ -602,6 +671,9 @@
    "sfz": "jSteelDrum.sfz",
    "low": 56,
    "high": 87,
+   "wide": true,
+   "playLow": 48,
+   "playHigh": 95,
    "gainDb": -4.4,
    "bytes": 38503669,
    "files": 369
@@ -617,6 +689,9 @@
    "overlay": true,
    "low": 24,
    "high": 98,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 98,
    "gainDb": 2.3,
    "bytes": 102871268,
    "files": 43
@@ -632,6 +707,9 @@
    "overlay": true,
    "low": 24,
    "high": 90,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 98,
    "gainDb": 0.0,
    "bytes": 67664850,
    "files": 37
@@ -647,6 +725,9 @@
    "overlay": true,
    "low": 24,
    "high": 90,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 98,
    "gainDb": 6.2,
    "bytes": 27387322,
    "files": 88
@@ -662,6 +743,9 @@
    "overlay": true,
    "low": 24,
    "high": 90,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 98,
    "gainDb": 4.6,
    "bytes": 40119666,
    "files": 88
@@ -677,6 +761,9 @@
    "overlay": true,
    "low": 55,
    "high": 86,
+   "wide": true,
+   "playLow": 43,
+   "playHigh": 98,
    "gainDb": 8.9,
    "bytes": 45962344,
    "files": 22
@@ -692,6 +779,9 @@
    "overlay": true,
    "low": 48,
    "high": 86,
+   "wide": true,
+   "playLow": 36,
+   "playHigh": 98,
    "gainDb": -0.1,
    "bytes": 71702776,
    "files": 26
@@ -706,6 +796,9 @@
    "sfz": "CelloEnsSusVib.sfz",
    "low": 36,
    "high": 77,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 89,
    "gainDb": -2.1,
    "bytes": 72587411,
    "files": 28
@@ -720,6 +813,9 @@
    "sfz": "SViolinVib.sfz",
    "low": 55,
    "high": 96,
+   "wide": true,
+   "playLow": 43,
+   "playHigh": 108,
    "gainDb": 3.9,
    "bytes": 74358578,
    "files": 31
@@ -735,6 +831,9 @@
    "overlay": true,
    "low": 36,
    "high": 76,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 84,
    "gainDb": 5.3,
    "bytes": 64336726,
    "files": 104
@@ -750,6 +849,9 @@
    "overlay": true,
    "low": 36,
    "high": 64,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 72,
    "gainDb": 5.0,
    "bytes": 8768468,
    "files": 36
@@ -765,6 +867,9 @@
    "overlay": true,
    "low": 28,
    "high": 67,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 81,
    "gainDb": 6.0,
    "bytes": 97097136,
    "files": 139
@@ -779,6 +884,9 @@
    "sfz": "Chordophones/Composite Chordophones/Concert Harp.sfz",
    "low": 28,
    "high": 102,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -0.8,
    "bytes": 76701794,
    "files": 46
@@ -793,6 +901,9 @@
    "sfz": "FluteSusVib.sfz",
    "low": 60,
    "high": 96,
+   "wide": true,
+   "playLow": 48,
+   "playHigh": 108,
    "gainDb": 10.1,
    "bytes": 25168935,
    "files": 14
@@ -808,6 +919,9 @@
    "overlay": true,
    "low": 58,
    "high": 89,
+   "wide": true,
+   "playLow": 46,
+   "playHigh": 101,
    "gainDb": 11.4,
    "bytes": 24022748,
    "files": 18
@@ -822,6 +936,9 @@
    "sfz": "ClarinetSus.sfz",
    "low": 50,
    "high": 90,
+   "wide": true,
+   "playLow": 38,
+   "playHigh": 101,
    "gainDb": -1.4,
    "bytes": 59351881,
    "files": 34
@@ -837,6 +954,9 @@
    "overlay": true,
    "low": 34,
    "high": 73,
+   "wide": true,
+   "playLow": 22,
+   "playHigh": 84,
    "gainDb": 1.0,
    "bytes": 33905292,
    "files": 24
@@ -852,6 +972,9 @@
    "overlay": true,
    "low": 65,
    "high": 91,
+   "wide": true,
+   "playLow": 53,
+   "playHigh": 100,
    "gainDb": 1.9,
    "bytes": 25845032,
    "files": 12
@@ -867,6 +990,9 @@
    "overlay": true,
    "low": 60,
    "high": 86,
+   "wide": true,
+   "playLow": 48,
+   "playHigh": 95,
    "gainDb": 8.1,
    "bytes": 14730312,
    "files": 14
@@ -881,6 +1007,9 @@
    "sfz": "MTG Solo Saxophones/MTG Soprano Sax.sfz",
    "low": 56,
    "high": 88,
+   "wide": true,
+   "playLow": 44,
+   "playHigh": 100,
    "gainDb": 1.3,
    "bytes": 27346396,
    "files": 185
@@ -895,6 +1024,9 @@
    "sfz": "MTG Solo Saxophones/MTG Alto Sax.sfz",
    "low": 49,
    "high": 81,
+   "wide": true,
+   "playLow": 37,
+   "playHigh": 93,
    "gainDb": 6.8,
    "bytes": 28992369,
    "files": 181
@@ -909,6 +1041,9 @@
    "sfz": "Programs/Sax.sfz",
    "low": 49,
    "high": 80,
+   "wide": true,
+   "playLow": 37,
+   "playHigh": 92,
    "gainDb": -0.2,
    "bytes": 202466745,
    "files": 262
@@ -923,6 +1058,9 @@
    "sfz": "MTG Solo Saxophones/MTG Tenor Sax.sfz",
    "low": 44,
    "high": 76,
+   "wide": true,
+   "playLow": 32,
+   "playHigh": 88,
    "gainDb": 7.5,
    "bytes": 28370233,
    "files": 174
@@ -937,6 +1075,9 @@
    "sfz": "MTG Solo Saxophones/MTG Baritone Sax.sfz",
    "low": 36,
    "high": 69,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 81,
    "gainDb": 9.0,
    "bytes": 26194356,
    "files": 244
@@ -951,6 +1092,9 @@
    "sfz": "TrumpetSusVib.sfz",
    "low": 52,
    "high": 82,
+   "wide": true,
+   "playLow": 41,
+   "playHigh": 96,
    "gainDb": 8.7,
    "bytes": 21593756,
    "files": 23
@@ -966,6 +1110,9 @@
    "overlay": true,
    "low": 58,
    "high": 84,
+   "wide": true,
+   "playLow": 46,
+   "playHigh": 93,
    "gainDb": 7.4,
    "bytes": 24448420,
    "files": 16
@@ -981,6 +1128,9 @@
    "overlay": true,
    "low": 58,
    "high": 84,
+   "wide": true,
+   "playLow": 46,
+   "playHigh": 93,
    "gainDb": 11.6,
    "bytes": 18496720,
    "files": 16
@@ -995,6 +1145,9 @@
    "sfz": "FHornSus.sfz",
    "low": 36,
    "high": 76,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 89,
    "gainDb": -3.2,
    "bytes": 50635730,
    "files": 30
@@ -1010,6 +1163,9 @@
    "overlay": true,
    "low": 46,
    "high": 77,
+   "wide": true,
+   "playLow": 34,
+   "playHigh": 89,
    "gainDb": 2.2,
    "bytes": 20280260,
    "files": 17
@@ -1025,6 +1181,9 @@
    "overlay": true,
    "low": 34,
    "high": 65,
+   "wide": true,
+   "playLow": 22,
+   "playHigh": 77,
    "gainDb": 9.7,
    "bytes": 60140376,
    "files": 31
@@ -1040,6 +1199,9 @@
    "overlay": true,
    "low": 29,
    "high": 62,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 74,
    "gainDb": 3.3,
    "bytes": 31239652,
    "files": 23
@@ -1054,6 +1216,9 @@
    "sfz": "SpanishClassicalGuitar-20190618.sfz",
    "low": 40,
    "high": 88,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 96,
    "gainDb": -1.7,
    "bytes": 5290292,
    "files": 49
@@ -1069,6 +1234,9 @@
    "overlay": true,
    "low": 38,
    "high": 84,
+   "wide": true,
+   "playLow": 25,
+   "playHigh": 96,
    "gainDb": -0.5,
    "bytes": 222806369,
    "files": 273
@@ -1083,6 +1251,9 @@
    "sfz": "EGuitarFSBS-jazz bridge 20260807.sfz",
    "low": 40,
    "high": 86,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 97,
    "gainDb": -2.2,
    "bytes": 66963516,
    "files": 121
@@ -1097,6 +1268,9 @@
    "sfz": "EGuitarFSBS-clean bridge 20260807.sfz",
    "low": 40,
    "high": 86,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 97,
    "gainDb": -2.4,
    "bytes": 128060753,
    "files": 121
@@ -1111,8 +1285,11 @@
    "sfz": "Programs/07-black_twang.sfz",
    "low": 40,
    "high": 86,
+   "wide": true,
+   "playLow": 28,
+   "playHigh": 98,
    "gainDb": 8.1,
-   "bytes": 193054326,
+   "bytes": 193121582,
    "files": 637
   },
   {
@@ -1125,6 +1302,9 @@
    "sfz": "EGuitarFSBS-dist1 bridge 20220911.sfz",
    "low": 40,
    "high": 86,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 97,
    "gainDb": -2.7,
    "bytes": 312818198,
    "files": 121
@@ -1139,6 +1319,9 @@
    "sfz": "EGuitarFSBS-dist2 bridge 20220911.sfz",
    "low": 40,
    "high": 86,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 97,
    "gainDb": -3.0,
    "bytes": 135791997,
    "files": 121
@@ -1153,6 +1336,9 @@
    "sfz": "d_smolken_rubner_bass_pizz.sfz",
    "low": 28,
    "high": 60,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 69,
    "gainDb": 2.6,
    "bytes": 136767466,
    "files": 182
@@ -1167,6 +1353,9 @@
    "sfz": "ergo_pizz.sfz",
    "low": 24,
    "high": 57,
+   "wide": true,
+   "playLow": 16,
+   "playHigh": 66,
    "gainDb": 3.7,
    "bytes": 127268035,
    "files": 162
@@ -1181,8 +1370,11 @@
    "sfz": "fashionbass.sfz",
    "low": 25,
    "high": 67,
+   "wide": true,
+   "playLow": 18,
+   "playHigh": 81,
    "gainDb": -1.7,
-   "bytes": 343993901,
+   "bytes": 345154335,
    "files": 427
   },
   {
@@ -1195,6 +1387,9 @@
    "sfz": "swagbass.sfz",
    "low": 24,
    "high": 67,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 81,
    "gainDb": 1.8,
    "bytes": 147270806,
    "files": 306
@@ -1209,6 +1404,9 @@
    "sfz": "growlybass_dirty.sfz",
    "low": 33,
    "high": 67,
+   "wide": true,
+   "playLow": 25,
+   "playHigh": 87,
    "gainDb": -0.1,
    "bytes": 186239639,
    "files": 311
@@ -1223,8 +1421,11 @@
    "sfz": "linguine.sfz",
    "low": 33,
    "high": 72,
+   "wide": true,
+   "playLow": 25,
+   "playHigh": 97,
    "gainDb": -4.6,
-   "bytes": 125485245,
+   "bytes": 125946885,
    "files": 205
   },
   {
@@ -1237,6 +1438,9 @@
    "sfz": "SynthStrings2 20200528.sfz",
    "low": 24,
    "high": 96,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -1.7,
    "bytes": 5847065,
    "files": 19
@@ -1251,6 +1455,9 @@
    "sfz": "SynthPadChoir 20200516.sfz",
    "low": 33,
    "high": 96,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 108,
    "gainDb": -4.5,
    "bytes": 6910621,
    "files": 13
@@ -1265,6 +1472,9 @@
    "sfz": "NewAge 20190730.sfz",
    "low": 34,
    "high": 96,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 108,
    "gainDb": -6.2,
    "bytes": 4609516,
    "files": 17
@@ -1279,6 +1489,9 @@
    "sfz": "SynthPadBowed 20190719.sfz",
    "low": 32,
    "high": 96,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 108,
    "gainDb": -3.1,
    "bytes": 12169471,
    "files": 33
@@ -1293,6 +1506,9 @@
    "sfz": "SynthSoundtrack 20200521.sfz",
    "low": 33,
    "high": 96,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 104,
    "gainDb": -1.5,
    "bytes": 10447903,
    "files": 16
@@ -1307,6 +1523,9 @@
    "sfz": "SynthBrass1 20210426.sfz",
    "low": 27,
    "high": 96,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -6.9,
    "bytes": 3172028,
    "files": 13
@@ -1321,6 +1540,9 @@
    "sfz": "SynthSquare 20200512.sfz",
    "low": 24,
    "high": 96,
+   "wide": true,
+   "playLow": 21,
+   "playHigh": 108,
    "gainDb": -5.6,
    "bytes": 7429034,
    "files": 20
@@ -1335,6 +1557,9 @@
    "sfz": "SynthBass2 20210405.sfz",
    "low": 32,
    "high": 72,
+   "wide": true,
+   "playLow": 24,
+   "playHigh": 96,
    "gainDb": -6.0,
    "bytes": 2757513,
    "files": 10
@@ -1349,6 +1574,8 @@
    "sfz": "MuldjordKit 20201018.sfz",
    "low": 48,
    "high": 66,
+   "playLow": 48,
+   "playHigh": 66,
    "gainDb": -0.2,
    "bytes": 138891725,
    "files": 241
@@ -1363,10 +1590,9 @@
    "sfz": "Programs/01-basic-kit.sfz",
    "low": 36,
    "high": 83,
-   "silent": [
-    44,
-    52
-   ],
+   "wide": true,
+   "playLow": 35,
+   "playHigh": 84,
    "gainDb": 5.7,
    "bytes": 442615150,
    "files": 1782
@@ -1381,6 +1607,9 @@
    "sfz": "Membranophones/Struck Membranophones/Timpani 2 - Scale.sfz",
    "low": 38,
    "high": 59,
+   "wide": true,
+   "playLow": 27,
+   "playHigh": 70,
    "gainDb": -3.0,
    "bytes": 93774568,
    "files": 55
@@ -1395,6 +1624,8 @@
    "sfz": "WorldPercussion 20200905.sfz",
    "low": 48,
    "high": 71,
+   "playLow": 48,
+   "playHigh": 71,
    "gainDb": -3.0,
    "bytes": 8158254,
    "files": 232
@@ -1409,6 +1640,9 @@
    "sfz": "Aerophones/Free Aerophones/Harmonica-Hohner-Super64 - Vib.sfz",
    "low": 48,
    "high": 97,
+   "wide": true,
+   "playLow": 36,
+   "playHigh": 108,
    "gainDb": 4.7,
    "bytes": 10806821,
    "files": 27
@@ -1423,6 +1657,9 @@
    "sfz": "Bagpipe 20260806.sfz",
    "low": 65,
    "high": 81,
+   "wide": true,
+   "playLow": 36,
+   "playHigh": 91,
    "gainDb": -4.1,
    "bytes": 16305537,
    "files": 27
@@ -1437,6 +1674,9 @@
    "sfz": "Aerophones/Edge-blown Aerophones/Ocarina, Typical - SusVib.sfz",
    "low": 69,
    "high": 86,
+   "wide": true,
+   "playLow": 57,
+   "playHigh": 96,
    "gainDb": 4.4,
    "bytes": 23386669,
    "files": 21
@@ -1452,6 +1692,9 @@
    "overlay": true,
    "low": 60,
    "high": 91,
+   "wide": true,
+   "playLow": 49,
+   "playHigh": 101,
    "gainDb": 3.7,
    "bytes": 3227824,
    "files": 18
@@ -1467,6 +1710,9 @@
    "overlay": true,
    "low": 47,
    "high": 84,
+   "wide": true,
+   "playLow": 35,
+   "playHigh": 95,
    "gainDb": 6.1,
    "bytes": 35339346,
    "files": 48
@@ -1481,6 +1727,9 @@
    "sfz": "Programs/03-cithara_barbarica_nail.sfz",
    "low": 52,
    "high": 72,
+   "wide": true,
+   "playLow": 40,
+   "playHigh": 81,
    "gainDb": 9.0,
    "bytes": 77086519,
    "files": 44
@@ -1495,6 +1744,9 @@
    "sfz": "Chordophones/Composite Chordophones/Strumstick.sfz",
    "low": 48,
    "high": 84,
+   "wide": true,
+   "playLow": 38,
+   "playHigh": 93,
    "gainDb": 8.4,
    "bytes": 89531524,
    "files": 58

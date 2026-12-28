@@ -2,9 +2,14 @@
 // 読み込み時間・メモリ・欠けたファイル・鳴らない鍵盤・音量・処理の重さを 1 行の JSON で出す。
 // カタログの gainDb は、この結果の loudness_db を基準値にそろえて決める。
 //
-// 使い方: rp-audit <file.sfz> [低い鍵盤 高い鍵盤] [--wav out.wav]
+// 使い方: rp-audit <file.sfz> [低い鍵盤 高い鍵盤] [--wide wide.sfz] [--play 低い端 高い端] [--wav out.wav]
+//         rp-audit --export <file.sfz> [wide.sfz]
+// 鳴らない鍵盤は 128 鍵すべてで、音量は [低い鍵盤 高い鍵盤] の中で調べる。--wide と --play は、
+// rp_engine_load の wide_path と low・high にあたる。--export は、読み込んだ SFZ を 1 つにまとめて出す。
 
 #include "rp_engine.h"
+
+#include <sfizz.h>
 
 #include <algorithm>
 #include <chrono>
@@ -13,6 +18,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
+#include <iterator>
 #include <string>
 #include <thread>
 #include <vector>
@@ -102,6 +109,26 @@ struct Recorder {
     }
 };
 
+/// #include と #define を展開した SFZ を出す。
+int exportInstrument(const char *path, const char *widePath)
+{
+    sfizz_synth_t *synth = sfizz_create_synth();
+    std::string text;
+    if (widePath != nullptr) {
+        std::ifstream file(widePath, std::ios::binary);
+        text.assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+    }
+    const bool loaded = (widePath != nullptr ? sfizz_load_string(synth, path, text.c_str()) : sfizz_load_file(synth, path))
+        && sfizz_get_num_missing_files(synth) == 0;
+    if (loaded) {
+        char *exported = sfizz_export_string(synth, path, SFIZZ_EXPORT_GROUPS_ONLY);
+        std::fputs(exported, stdout);
+        sfizz_free_memory(exported);
+    }
+    sfizz_free(synth);
+    return loaded ? 0 : 1;
+}
+
 double decibels(double value) { return 20.0 * std::log10(std::max(value, 1.0e-7)); }
 
 void writeWave(const std::string &path, const std::vector<float> &samples)
@@ -138,19 +165,32 @@ void writeWave(const std::string &path, const std::vector<float> &samples)
 
 int main(int argc, char **argv)
 {
+    if (argc >= 3 && std::strcmp(argv[1], "--export") == 0)
+        return exportInstrument(argv[2], argc > 3 ? argv[3] : nullptr);
+
     std::string sfz;
+    std::string wide;
     std::string wave;
+    int playLow = 0;
+    int playHigh = 127;
     std::vector<int> range;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--wav") == 0 && i + 1 < argc)
             wave = argv[++i];
+        else if (std::strcmp(argv[i], "--wide") == 0 && i + 1 < argc)
+            wide = argv[++i];
+        else if (std::strcmp(argv[i], "--play") == 0 && i + 2 < argc) {
+            playLow = std::atoi(argv[++i]);
+            playHigh = std::atoi(argv[++i]);
+        }
         else if (sfz.empty())
             sfz = argv[i];
         else
             range.push_back(std::atoi(argv[i]));
     }
     if (sfz.empty()) {
-        std::fprintf(stderr, "usage: rp-audit <file.sfz> [low high] [--wav out.wav]\n");
+        std::fprintf(stderr, "usage: rp-audit <file.sfz> [low high] [--wide wide.sfz] [--play low high] [--wav out.wav]\n"
+                             "       rp-audit --export <file.sfz> [wide.sfz]\n");
         return 2;
     }
     const int low = range.size() > 0 ? range[0] : 36;
@@ -160,7 +200,7 @@ int main(int argc, char **argv)
     rp_engine_set_sample_rate(engine, kRate);
     const double before = residentMegabytes();
     const auto start = Clock::now();
-    const bool loaded = rp_engine_load(engine, sfz.c_str(), 0.0f);
+    const bool loaded = rp_engine_load(engine, sfz.c_str(), wide.empty() ? nullptr : wide.c_str(), playLow, playHigh, 0.0f);
     const double loadSeconds = seconds(Clock::now() - start);
     const double after = residentMegabytes();
     if (!loaded) {
@@ -174,7 +214,7 @@ int main(int argc, char **argv)
     // 全鍵盤を速く弾いて、鳴らない鍵盤を探す。
     std::string silent;
     std::string levels;
-    for (int key = low; key <= high; ++key) {
+    for (int key = 0; key < 128; ++key) {
         rp_engine_midi(engine, 0x90, static_cast<uint8_t>(key), 90);
         const auto level = recorder.run(0.5, 8.0);
         rp_engine_midi(engine, 0x80, static_cast<uint8_t>(key), 0);

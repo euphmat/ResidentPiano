@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "strings.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.02 ampeg_release=0.9 sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav lokey=21 hikey=23 hivel=62 volume=18 pitch_keycenter=30
+<region> ampeg_attack=0.02 ampeg_release=0.9 sample=Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v3_rr1.wav lokey=21 hikey=23 lovel=63 volume=6 pitch_keycenter=30

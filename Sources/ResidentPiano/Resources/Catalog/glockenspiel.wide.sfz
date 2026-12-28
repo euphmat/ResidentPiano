@@ -1,0 +1,11 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Glockenspiel.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Glockenspiel/glock_soft_G4_01.wav lokey=55 hikey=66 hivel=83 volume=28.354654 xfout_lovel=0 xfout_hivel=83 pitch_keycenter=67
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Glockenspiel/glock_medium_G4_01.wav lokey=55 hikey=66 volume=19.036282 xfin_hivel=83 xfout_lovel=84 pitch_keycenter=67
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Glockenspiel/glock_loud_G4_01.wav lokey=55 hikey=66 lovel=84 volume=18.19155 xfin_lovel=84 xfin_hivel=127 pitch_keycenter=67
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Glockenspiel/glock_soft_C7_03.wav lokey=98 hikey=108 hivel=83 volume=29.601357 xfout_lovel=0 xfout_hivel=83 pitch_keycenter=96
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Glockenspiel/glock_medium_C7_01.wav offset=101 lokey=98 hikey=108 volume=26.288723 xfin_hivel=83 xfout_lovel=84 pitch_keycenter=96
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Glockenspiel/glock_loud_C7_01.wav lokey=98 hikey=108 lovel=84 volume=19.208162 xfin_lovel=84 xfin_hivel=127 pitch_keycenter=96

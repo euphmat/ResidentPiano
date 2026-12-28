@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "SynthBrass1 20210426.sfz"
+
+<control>
+<global>
+<region> loop_mode=loop_continuous ampeg_release=0.5 sample=samples/F#1.flac loop_start=91884 loop_end=389356 lokey=21 hikey=26 pitch_keycenter=30
+<region> loop_mode=loop_continuous ampeg_release=0.5 sample=samples/C7.flac loop_start=80577 loop_end=303197 lokey=99 hikey=108 pitch_keycenter=96

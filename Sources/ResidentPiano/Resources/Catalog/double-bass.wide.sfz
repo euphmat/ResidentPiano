@@ -1,0 +1,17 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "d_smolken_rubner_bass_pizz.sfz"
+
+<control>
+<global>
+<region> group=5 off_by=5 lokey=61 hikey=69 hivel=74 seq_length=4 amp_velcurve_54=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_pa.wav
+<region> group=5 off_by=5 lokey=61 hikey=69 hivel=74 seq_length=4 amp_velcurve_54=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_pb.wav seq_position=2
+<region> group=5 off_by=5 lokey=61 hikey=69 hivel=74 seq_length=4 amp_velcurve_54=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_pc.wav seq_position=3
+<region> group=5 off_by=5 lokey=61 hikey=69 hivel=74 seq_length=4 amp_velcurve_54=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_pd.wav seq_position=4
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=75 hivel=120 seq_length=4 amp_velcurve_120=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_ma.wav
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=75 hivel=120 seq_length=4 amp_velcurve_120=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_mb.wav seq_position=2
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=75 hivel=120 seq_length=4 amp_velcurve_120=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_mc.wav seq_position=3
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=75 hivel=120 seq_length=4 amp_velcurve_120=1 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_md.wav seq_position=4
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=121 seq_length=4 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_fa.wav
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=121 seq_length=4 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_fb.wav seq_position=2
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=121 seq_length=4 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_fc.wav seq_position=3
+<region> group=5 off_by=5 lokey=61 hikey=69 lovel=121 seq_length=4 pitch_keycenter=57 bend_up=1200 bend_down=-1200 ampeg_release=0.4 sample=pizz/pizz_a3_fd.wav seq_position=4

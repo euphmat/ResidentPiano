@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Vibraphone - Soft Mallets.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Vibraphone/Soft Mallets/Vibes_soft_F2_v1_rr1_Main.wav offset=90 lokey=41 hikey=52 hivel=83 volume=31.08191 pitch_keycenter=53
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Vibraphone/Soft Mallets/Vibes_soft_F2_v2_rr1_Main.wav offset=113 lokey=41 hikey=52 lovel=84 volume=3.401338 pitch_keycenter=53
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Vibraphone/Soft Mallets/Vibes_soft_E5_v1_rr1_Main.wav offset=90 lokey=90 hikey=100 hivel=83 volume=28.59292 pitch_keycenter=88
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Vibraphone/Soft Mallets/Vibes_soft_E5_v2_rr1_Main.wav offset=90 lokey=90 hikey=100 lovel=84 volume=4.531124 pitch_keycenter=88

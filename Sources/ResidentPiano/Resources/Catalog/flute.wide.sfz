@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "FluteSusVib.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.001 ampeg_release=0.7 ampeg_dynamic=on sample=Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav lokey=48 hikey=59 volume=8
+<region> ampeg_attack=0.001 ampeg_release=0.7 ampeg_dynamic=on sample=Woodwinds/Flute/susvib/LDFlute_susvib_C6_v1_1.wav lokey=97 hikey=108 volume=2 pitch_keycenter=96

@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "strings-spiccato.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.001 ampeg_release=3 sample=Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v1_rr1.wav lokey=21 hikey=23 hivel=62 hirand=0.5 volume=26.9 pitch_keycenter=28
+<region> ampeg_attack=0.001 ampeg_release=3 sample=Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr1.wav lokey=21 hikey=23 lovel=63 hirand=0.5 volume=6.8 pitch_keycenter=28
+<region> ampeg_attack=0.001 ampeg_release=3 sample=Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v1_rr2.wav lokey=21 hikey=23 hivel=62 lorand=0.5 volume=22.2 pitch_keycenter=28
+<region> ampeg_attack=0.001 ampeg_release=3 sample=Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr2.wav lokey=21 hikey=23 lovel=63 lorand=0.5 volume=8.8 pitch_keycenter=28

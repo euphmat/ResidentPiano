@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "viola.sfz"
+
+<control>
+<global>
+<region> sample=Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav lokey=36 hikey=47 hivel=62 volume=24.4 pitch_keycenter=48 ampeg_attack=0.001 ampeg_release=1 ampeg_dynamic=on
+<region> sample=Strings/Viola Section/susvib/ViolaEns_susvib_C2_v2_1.wav lokey=36 hikey=47 lovel=63 volume=7.6 pitch_keycenter=48 ampeg_attack=0.001 ampeg_release=1 ampeg_dynamic=on
+<region> sample=Strings/Viola Section/susvib/ViolaEns_susvib_D5_v1_1.wav lokey=87 hikey=98 hivel=62 volume=25.5 pitch_keycenter=86 ampeg_attack=0.001 ampeg_release=1 ampeg_dynamic=on
+<region> sample=Strings/Viola Section/susvib/ViolaEns_susvib_D5_v2_1.wav lokey=87 hikey=98 lovel=63 volume=8.3 pitch_keycenter=86 ampeg_attack=0.001 ampeg_release=1 ampeg_dynamic=on

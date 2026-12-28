@@ -1,0 +1,21 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "solo-cello.sfz"
+
+<control>
+<global>
+<region> sample=Samples/sus/C2_p_d.wav lokey=24 hikey=34 lovel=1 hivel=32 hihdcc107=0.12598424 seq_length=2 volume=-4.4 amp_velcurve_32=1 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C2_p_g.wav lokey=24 hikey=34 lovel=1 hivel=32 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=-5.3 amp_velcurve_32=1 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C2_mp_d.wav lokey=24 hikey=34 lovel=33 hivel=64 hihdcc107=0.12598424 seq_length=2 volume=-3 amp_velcurve_64=1 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C2_mp_g.wav lokey=24 hikey=34 lovel=33 hivel=64 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=-3.2 amp_velcurve_64=1 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C2_mf_d.wav lokey=24 hikey=34 lovel=65 hivel=96 hihdcc107=0.12598424 seq_length=2 volume=-1.7 amp_velcurve_96=1 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C2_mf_g.wav lokey=24 hikey=34 lovel=65 hivel=96 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=-2.5 amp_velcurve_96=1 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C2_f_d.wav lokey=24 hikey=34 lovel=97 hihdcc107=0.12598424 seq_length=2 volume=-1.7 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C2_f_g.wav lokey=24 hikey=34 lovel=97 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=2.4 pitch_keycenter=36 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_p_d.wav lokey=78 hikey=84 lovel=1 hivel=32 hihdcc107=0.12598424 seq_length=2 volume=0.9 amp_velcurve_32=1 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_p_g.wav lokey=78 hikey=84 lovel=1 hivel=32 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=-0.2 amp_velcurve_32=1 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_mp_d.wav lokey=78 hikey=84 lovel=33 hivel=64 hihdcc107=0.12598424 seq_length=2 volume=-2.3 amp_velcurve_64=1 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_mp_g.wav lokey=78 hikey=84 lovel=33 hivel=64 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=4.9 amp_velcurve_64=1 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_mf_d.wav lokey=78 hikey=84 lovel=65 hivel=96 hihdcc107=0.12598424 seq_length=2 volume=0.1 amp_velcurve_96=1 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_mf_g.wav lokey=78 hikey=84 lovel=65 hivel=96 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=-4.6 amp_velcurve_96=1 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_f_d.wav lokey=78 hikey=84 lovel=97 hihdcc107=0.12598424 seq_length=2 volume=0.8 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4
+<region> sample=Samples/sus/C5_f_g.wav lokey=78 hikey=84 lovel=97 hihdcc107=0.12598424 seq_length=2 seq_position=2 volume=-0.2 pitch_keycenter=72 ampeg_attack=0.02 ampeg_release=0.4

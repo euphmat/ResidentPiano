@@ -1,0 +1,327 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+<group> lokey=33 hikey=38 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=37 ampeg_release=0.6
+<region> sample=release/db2_rel_rr1.wav hirand=0.2 lokey=25 hikey=38
+<region> sample=release/db2_rel_rr2.wav lorand=0.2 hirand=0.4 lokey=25 hikey=38
+<region> sample=release/db2_rel_rr3.wav lorand=0.4 hirand=0.6 lokey=25 hikey=38
+<region> sample=release/db2_rel_rr4.wav lorand=0.6 hirand=0.8 lokey=25 hikey=38
+<region> sample=release/db2_rel_rr5.wav lorand=0.8 lokey=25 hikey=38
+<group> lokey=39 hikey=40 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=40 ampeg_release=0.6
+<region> sample=release/e2_rel_rr1.wav hirand=0.2
+<region> sample=release/e2_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/e2_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/e2_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/e2_rel_rr5.wav lorand=0.8
+<group> lokey=41 hikey=43 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=42 ampeg_release=0.6
+<region> sample=release/gb2_rel_rr1.wav hirand=0.2
+<region> sample=release/gb2_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/gb2_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/gb2_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/gb2_rel_rr5.wav lorand=0.8
+<group> lokey=44 hikey=46 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=45 ampeg_release=0.6
+<region> sample=release/a2_rel_rr1.wav hirand=0.2
+<region> sample=release/a2_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/a2_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/a2_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/a2_rel_rr5.wav lorand=0.8
+<group> lokey=47 hikey=49 trigger=release volume=-4 amp_random=6 rt_decay=7 ampeg_release=0.6
+<region> sample=release/c3_rel_rr1.wav hirand=0.2 pitch_keycenter=48
+<region> sample=release/c3_rel_rr2.wav lorand=0.2 hirand=0.4 pitch_keycenter=48
+<region> sample=release/c3_rel_rr3.wav lorand=0.4 hirand=0.6 pitch_keycenter=48
+<region> sample=release/c3_rel_rr4.wav lorand=0.6 hirand=0.8 pitch_keycenter=48
+<region> sample=release/c3_rel_rr5.wav lorand=0.8 pitch_keycenter=47
+<group> lokey=50 hikey=52 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=51 ampeg_release=0.6
+<region> sample=release/eb3_rel_rr1.wav hirand=0.2
+<region> sample=release/eb3_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/eb3_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/eb3_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/eb3_rel_rr5.wav lorand=0.8
+<group> lokey=53 hikey=55 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=54 ampeg_release=0.6
+<region> sample=release/gb3_rel_rr1.wav hirand=0.2
+<region> sample=release/gb3_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/gb3_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/gb3_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/gb3_rel_rr5.wav lorand=0.8
+<group> lokey=56 hikey=58 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=57 ampeg_release=0.6
+<region> sample=release/a3_rel_rr1.wav hirand=0.2
+<region> sample=release/a3_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/a3_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/a3_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/a3_rel_rr5.wav lorand=0.8
+<group> lokey=59 hikey=61 trigger=release volume=-4 amp_random=6 rt_decay=7 ampeg_release=0.6
+<region> sample=release/c4_rel_rr1.wav hirand=0.2
+<region> sample=release/c4_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/c4_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/c4_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/c4_rel_rr5.wav lorand=0.8
+<group> lokey=62 hikey=64 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=63 ampeg_release=0.6
+<region> sample=release/eb4_rel_rr1.wav hirand=0.2
+<region> sample=release/eb4_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/eb4_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/eb4_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/eb4_rel_rr5.wav lorand=0.8
+<group> lokey=65 hikey=67 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=66 ampeg_release=0.6
+<region> sample=release/gb4_rel_rr1.wav hirand=0.2
+<region> sample=release/gb4_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/gb4_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/gb4_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/gb4_rel_rr5.wav lorand=0.8
+<group> lokey=68 hikey=70 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=69 ampeg_release=0.6
+<region> sample=release/a4_rel_rr1.wav hirand=0.2
+<region> sample=release/a4_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/a4_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/a4_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/a4_rel_rr5.wav lorand=0.8
+<group> lokey=71 hikey=73 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=72 ampeg_release=0.6
+<region> sample=release/c5_rel_rr1.wav hirand=0.2
+<region> sample=release/c5_rel_rr2.wav lorand=0.2 hirand=0.4
+<region> sample=release/c5_rel_rr3.wav lorand=0.4 hirand=0.6
+<region> sample=release/c5_rel_rr4.wav lorand=0.6 hirand=0.8
+<region> sample=release/c5_rel_rr5.wav lorand=0.8
+<group> lokey=74 hikey=79 trigger=release volume=-4 amp_random=6 rt_decay=7 pitch_keycenter=75 ampeg_release=0.6
+<region> sample=release/eb5_rel_rr1.wav hirand=0.2 lokey=74 hikey=87
+<region> sample=release/eb5_rel_rr2.wav lorand=0.2 hirand=0.4 lokey=74 hikey=87
+<region> sample=release/eb5_rel_rr3.wav lorand=0.4 hirand=0.6 lokey=74 hikey=87
+<region> sample=release/eb5_rel_rr4.wav lorand=0.6 hirand=0.8 lokey=74 hikey=87
+<region> sample=release/eb5_rel_rr5.wav lorand=0.8 lokey=74 hikey=87
+<group> lokey=81 hikey=81 pitch_keycenter=81 ampeg_release=0.3
+<group> lokey=82 hikey=82 pitch_keycenter=82 ampeg_release=0.3
+<group> lokey=83 hikey=83 pitch_keycenter=83 ampeg_release=0.3
+<group> lokey=84 hikey=84 pitch_keycenter=84 ampeg_release=0.3
+<group> lokey=33 hikey=38 pitch_keycenter=37 ampeg_release=0.3
+<region> sample=sustain/db2_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1 lokey=25 hikey=38
+<region> sample=sustain/db2_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1 lokey=25 hikey=38
+<region> sample=sustain/db2_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1 lokey=25 hikey=38
+<region> sample=sustain/db2_ff_rr1.wav lovel=121 hirand=0.25 lokey=25 hikey=38
+<region> sample=sustain/db2_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1 lokey=25 hikey=38
+<region> sample=sustain/db2_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1 lokey=25 hikey=38
+<region> sample=sustain/db2_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1 lokey=25 hikey=38
+<region> sample=sustain/db2_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5 lokey=25 hikey=38
+<region> sample=sustain/db2_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1 lokey=25 hikey=38
+<region> sample=sustain/db2_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1 lokey=25 hikey=38
+<region> sample=sustain/db2_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1 lokey=25 hikey=38
+<region> sample=sustain/db2_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75 lokey=25 hikey=38
+<region> sample=sustain/db2_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1 lokey=25 hikey=38
+<region> sample=sustain/db2_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1 lokey=25 hikey=38
+<region> sample=sustain/db2_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1 lokey=25 hikey=38
+<region> sample=sustain/db2_ff_rr4.wav lovel=121 lorand=0.75 lokey=25 hikey=38
+<group> lokey=39 hikey=40 pitch_keycenter=40 ampeg_release=0.3
+<region> sample=sustain/e2_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/e2_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/e2_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/e2_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/e2_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/e2_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/e2_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/e2_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/e2_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/e2_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/e2_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/e2_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/e2_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/e2_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/e2_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/e2_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=41 hikey=43 pitch_keycenter=42 ampeg_release=0.3
+<region> sample=sustain/gb2_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/gb2_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/gb2_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/gb2_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/gb2_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/gb2_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/gb2_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/gb2_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/gb2_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/gb2_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/gb2_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/gb2_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/gb2_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/gb2_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/gb2_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/gb2_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=44 hikey=46 pitch_keycenter=45 ampeg_release=0.3
+<region> sample=sustain/a2_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/a2_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/a2_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/a2_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/a2_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/a2_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/a2_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/a2_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/a2_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/a2_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/a2_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/a2_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/a2_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/a2_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/a2_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/a2_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=47 hikey=49 pitch_keycenter=48 ampeg_release=0.3
+<region> sample=sustain/c3_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/c3_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/c3_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/c3_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/c3_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/c3_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/c3_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/c3_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/c3_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/c3_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/c3_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/c3_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/c3_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/c3_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/c3_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/c3_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=50 hikey=52 pitch_keycenter=51 ampeg_release=0.3
+<region> sample=sustain/eb3_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/eb3_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/eb3_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/eb3_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/eb3_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/eb3_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/eb3_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/eb3_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/eb3_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/eb3_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/eb3_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/eb3_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/eb3_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/eb3_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/eb3_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/eb3_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=53 hikey=55 pitch_keycenter=54 ampeg_release=0.3
+<region> sample=sustain/gb3_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/gb3_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/gb3_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/gb3_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/gb3_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/gb3_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/gb3_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/gb3_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/gb3_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/gb3_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/gb3_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/gb3_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/gb3_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/gb3_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/gb3_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/gb3_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=56 hikey=58 pitch_keycenter=57 ampeg_release=0.3
+<region> sample=sustain/a3_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/a3_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/a3_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/a3_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/a3_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/a3_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/a3_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/a3_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/a3_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/a3_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/a3_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/a3_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/a3_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/a3_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/a3_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/a3_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=59 hikey=61 ampeg_release=0.3
+<region> sample=sustain/c4_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/c4_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/c4_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/c4_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/c4_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/c4_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/c4_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/c4_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/c4_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/c4_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/c4_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/c4_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/c4_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/c4_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/c4_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/c4_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=62 hikey=64 pitch_keycenter=63 ampeg_release=0.3
+<region> sample=sustain/eb4_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/eb4_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/eb4_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/eb4_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/eb4_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/eb4_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/eb4_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/eb4_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/eb4_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/eb4_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/eb4_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/eb4_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/eb4_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/eb4_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/eb4_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/eb4_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=65 hikey=67 pitch_keycenter=66 ampeg_release=0.3
+<region> sample=sustain/gb4_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/gb4_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/gb4_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/gb4_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/gb4_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/gb4_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/gb4_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/gb4_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/gb4_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/gb4_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/gb4_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/gb4_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/gb4_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/gb4_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/gb4_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/gb4_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=68 hikey=70 pitch_keycenter=69 ampeg_release=0.3
+<region> sample=sustain/a4_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/a4_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/a4_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/a4_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/a4_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/a4_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/a4_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/a4_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/a4_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/a4_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/a4_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/a4_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/a4_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/a4_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/a4_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/a4_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=71 hikey=73 pitch_keycenter=72 ampeg_release=0.3
+<region> sample=sustain/c5_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1
+<region> sample=sustain/c5_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1
+<region> sample=sustain/c5_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1
+<region> sample=sustain/c5_ff_rr1.wav lovel=121 hirand=0.25
+<region> sample=sustain/c5_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1
+<region> sample=sustain/c5_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1
+<region> sample=sustain/c5_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1
+<region> sample=sustain/c5_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5
+<region> sample=sustain/c5_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1
+<region> sample=sustain/c5_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1
+<region> sample=sustain/c5_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1
+<region> sample=sustain/c5_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75
+<region> sample=sustain/c5_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1
+<region> sample=sustain/c5_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1
+<region> sample=sustain/c5_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1
+<region> sample=sustain/c5_ff_rr4.wav lovel=121 lorand=0.75
+<group> lokey=74 hikey=79 pitch_keycenter=75 ampeg_release=0.3
+<region> sample=sustain/eb5_pp_rr1.wav hivel=60 hirand=0.25 amp_velcurve_60=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_p_rr1.wav lovel=61 hivel=95 hirand=0.25 amp_velcurve_95=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_f_rr1.wav lovel=96 hivel=120 hirand=0.25 amp_velcurve_120=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_ff_rr1.wav lovel=121 hirand=0.25 lokey=74 hikey=87
+<region> sample=sustain/eb5_pp_rr2.wav hivel=60 lorand=0.25 hirand=0.5 amp_velcurve_60=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_p_rr2.wav lovel=61 hivel=95 lorand=0.25 hirand=0.5 amp_velcurve_95=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_f_rr2.wav lovel=96 hivel=120 lorand=0.25 hirand=0.5 amp_velcurve_120=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_ff_rr2.wav lovel=121 lorand=0.25 hirand=0.5 lokey=74 hikey=87
+<region> sample=sustain/eb5_pp_rr3.wav hivel=60 lorand=0.5 hirand=0.75 amp_velcurve_60=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_p_rr3.wav lovel=61 hivel=95 lorand=0.5 hirand=0.75 amp_velcurve_95=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_f_rr3.wav lovel=96 hivel=120 lorand=0.5 hirand=0.75 amp_velcurve_120=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_ff_rr3.wav lovel=121 lorand=0.5 hirand=0.75 lokey=74 hikey=87
+<region> sample=sustain/eb5_pp_rr4.wav hivel=60 lorand=0.75 amp_velcurve_60=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_p_rr4.wav lovel=61 hivel=95 lorand=0.75 amp_velcurve_95=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_f_rr4.wav lovel=96 hivel=120 lorand=0.75 amp_velcurve_120=1 lokey=74 hikey=87
+<region> sample=sustain/eb5_ff_rr4.wav lovel=121 lorand=0.75 lokey=74 hikey=87

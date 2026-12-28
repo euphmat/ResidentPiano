@@ -26,6 +26,11 @@ public struct InstrumentLibrary: Sendable {
         directory(of: instrument).appendingPathComponent(instrument.sfz)
     }
 
+    /// 音がない鍵盤を補った SFZ。アプリに同梱していて、補う必要のない楽器では nil。
+    public func wideSFZURL(of instrument: Instrument) -> URL? {
+        instrument.wide == true ? catalogDirectory.appendingPathComponent("\(instrument.id).wide.sfz") : nil
+    }
+
     /// ダウンロードがすべて終わったときに置く印。中身は音源のコミットで、カタログが新しくなれば取り直す。
     func markerURL(of instrument: Instrument) -> URL {
         directory(of: instrument).appendingPathComponent(".complete")

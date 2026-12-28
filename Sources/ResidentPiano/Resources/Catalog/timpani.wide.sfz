@@ -1,0 +1,17 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Timpani 2 - Scale.sfz"
+
+<control>
+<global>
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani1B_hit_v2_rr1_main.wav lokey=27 hikey=37 hivel=65 seq_position=1 volume=33.43783 xfout_lovel=45 xfout_hivel=65 pitch_keycenter=39 pitch=62
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani1B_hit_v2_rr2_main.wav lokey=27 hikey=37 hivel=65 seq_position=2 volume=33.5205 xfout_lovel=45 xfout_hivel=65 pitch_keycenter=39 pitch=69
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani1B_hit_v3_rr1_main.wav offset=231 lokey=27 hikey=37 lovel=45 hivel=99 seq_position=1 volume=20.491917 xfin_lovel=45 xfin_hivel=65 xfout_lovel=79 xfout_hivel=99 pitch_keycenter=39 pitch=73
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani1B_hit_v3_rr2_main.wav offset=274 lokey=27 hikey=37 lovel=45 hivel=99 seq_position=2 volume=20.549505 xfin_lovel=45 xfin_hivel=65 xfout_lovel=79 xfout_hivel=99 pitch_keycenter=39 pitch=100
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani1B_hit_v5_rr1_main.wav offset=393 lokey=27 hikey=37 lovel=79 seq_position=1 volume=11.369683 xfin_lovel=79 xfin_hivel=99 pitch_keycenter=39 pitch=44
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani1B_hit_v5_rr2_main.wav offset=392 lokey=27 hikey=37 lovel=79 seq_position=2 volume=12.313686 xfin_lovel=79 xfin_hivel=99 pitch_keycenter=39 pitch=70
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani5B_hit_v2_rr1_main.wav offset=44 lokey=60 hikey=70 hivel=65 seq_position=1 volume=33.817642 xfout_lovel=45 xfout_hivel=65 pitch_keycenter=58 pitch=60
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani5B_hit_v2_rr2_main.wav offset=377 lokey=60 hikey=70 hivel=65 seq_position=2 volume=33.49284 xfout_lovel=45 xfout_hivel=65 pitch_keycenter=58 pitch=60
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani5B_hit_v3_rr1_main.wav offset=265 lokey=60 hikey=70 lovel=45 hivel=99 seq_position=1 volume=19.345037 xfin_lovel=45 xfin_hivel=65 xfout_lovel=79 xfout_hivel=99 pitch_keycenter=58 pitch=60
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani5B_hit_v3_rr2_main.wav offset=381 lokey=60 hikey=70 lovel=45 hivel=99 seq_position=2 volume=16.810143 xfin_lovel=45 xfin_hivel=65 xfout_lovel=79 xfout_hivel=99 pitch_keycenter=58 pitch=60
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani5B_hit_v5_rr1_main.wav offset=283 lokey=60 hikey=70 lovel=79 seq_position=1 volume=7.313055 xfin_lovel=79 xfin_hivel=99 pitch_keycenter=58 pitch=60
+<region> seq_length=2 ampeg_attack=0.004 ampeg_release=30 sample=Timpani 2/Hit/Timpani5B_hit_v5_rr2_main.wav offset=382 lokey=60 hikey=70 lovel=79 seq_position=2 volume=10.436626 xfin_lovel=79 xfin_hivel=99 pitch_keycenter=58 pitch=60

@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "SynthSoundtrack 20200521.sfz"
+
+<control>
+<global>
+<region> loop_mode=loop_continuous ampeg_release=2 sample=samples/C2.flac loop_start=205422 loop_end=430640 lokey=24 hikey=32 pitch_keycenter=36
+<region> loop_mode=loop_continuous ampeg_release=2 sample=samples/G#6.flac loop_start=153973 loop_end=320430 lokey=97 hikey=104 pitch_keycenter=92

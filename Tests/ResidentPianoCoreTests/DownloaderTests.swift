@@ -25,7 +25,7 @@ final class DownloaderTests: XCTestCase {
         try """
         {"sources": {"s": {"repo": "a/b", "commit": "c0ffee", "credit": "", "license": ""}},
          "instruments": [{"id": "piano", "name": "", "detail": "", "category": "", "icon": "", "source": "s", "sfz": "piano.sfz",
-                          "low": 21, "high": 108, "gainDb": 0, "bytes": 10, "files": 2}]}
+                          "low": 21, "high": 108, "playLow": 9, "playHigh": 120, "gainDb": 0, "bytes": 10, "files": 2}]}
         """.write(to: catalog.appendingPathComponent("catalog.json"), atomically: true, encoding: .utf8)
         try files.map { "\($0.body.utf8.count)\t\($0.sha1)\t\($0.path)\n" }.joined()
             .write(to: catalog.appendingPathComponent("piano.tsv"), atomically: true, encoding: .utf8)

@@ -30,7 +30,10 @@ void rp_engine_set_sample_rate(rp_engine *engine, double sample_rate);
 
 /// [制御] SFZ を読み込む。演奏中に呼んでもよく、鳴っている音は前の楽器のまま消えていく。
 /// 失敗すると false を返し、音源なしの状態になる。
-bool rp_engine_load(rp_engine *engine, const char *sfz_path, float gain_db);
+///
+/// wide_path は、音がない鍵盤を補った SFZ（scripts/widen.py が作る）。中のパスは sfz_path の場所から
+/// たどる。補う必要のない楽器では NULL。low から high までの外の鍵盤は、オクターブ単位でずらして鳴らす。
+bool rp_engine_load(rp_engine *engine, const char *sfz_path, const char *wide_path, int low, int high, float gain_db);
 /// [制御] 音源を捨ててメモリを返す。音声出力が止まっている間だけ呼べる。
 void rp_engine_unload(rp_engine *engine);
 /// [制御] 音源が読み込まれているか。

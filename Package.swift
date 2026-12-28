@@ -36,7 +36,12 @@ let package = Package(
         ),
         .target(name: "ResidentPianoCore"),
         .executableTarget(name: "rp-fetch", dependencies: ["ResidentPianoCore"], path: "Tools/fetch"),
-        .executableTarget(name: "rp-audit", dependencies: ["RPEngine"], path: "Tools/audit"),
+        .executableTarget(
+            name: "rp-audit",
+            dependencies: ["RPEngine"],
+            path: "Tools/audit",
+            cxxSettings: [.unsafeFlags(["-I\(sfizz)/include"])]
+        ),
         .testTarget(name: "RPEngineTests", dependencies: ["RPEngine"]),
         .testTarget(name: "ResidentPianoCoreTests", dependencies: ["ResidentPianoCore"]),
     ] + appTargets,
