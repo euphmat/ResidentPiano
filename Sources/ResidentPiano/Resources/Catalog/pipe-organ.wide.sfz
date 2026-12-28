@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Pipe Organ - Loud.sfz"
+
+<control>
+<global>
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.5 sample=Pipe Organ/Loud/Rode_Man3Open_C1.wav offset=1986 lokey=24 hikey=35 volume=15.814443 pitch_keycenter=36 pitch=-2
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.5 sample=Pipe Organ/Loud/Rode_Man3Open_C6.wav offset=1728 lokey=98 hikey=108 volume=16.358738 pitch_keycenter=96

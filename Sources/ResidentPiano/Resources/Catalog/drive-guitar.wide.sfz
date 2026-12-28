@@ -1,0 +1,17 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "EGuitarFSBS-dist1 bridge 20220911.sfz"
+
+<control>
+<global>
+<region> lokey=24 hikey=34 hivel=92 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_soft_01.flac hirand=0.25
+<region> lokey=24 hikey=34 hivel=92 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_soft_02.flac lorand=0.25 hirand=0.5
+<region> lokey=24 hikey=34 hivel=92 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_soft_03.flac lorand=0.5 hirand=0.75
+<region> lokey=24 hikey=34 hivel=92 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_soft_04.flac lorand=0.75
+<region> lokey=24 hikey=34 lovel=93 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_01.flac hirand=0.25
+<region> lokey=24 hikey=34 lovel=93 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_02.flac lorand=0.25 hirand=0.5
+<region> lokey=24 hikey=34 lovel=93 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_03.flac lorand=0.5 hirand=0.75
+<region> lokey=24 hikey=34 lovel=93 pitch_keycenter=36 ampeg_release=0.5 sample=samples/bridge/C2_s1_04.flac lorand=0.75
+<region> lokey=87 hikey=97 pitch_keycenter=85 ampeg_release=0.5 sample=samples/bridge/C#6_s6_01.flac hirand=0.25
+<region> lokey=87 hikey=97 pitch_keycenter=85 ampeg_release=0.5 sample=samples/bridge/C#6_s6_02.flac lorand=0.25 hirand=0.5
+<region> lokey=87 hikey=97 pitch_keycenter=85 ampeg_release=0.5 sample=samples/bridge/C#6_s6_03.flac lorand=0.5 hirand=0.75
+<region> lokey=87 hikey=97 pitch_keycenter=85 ampeg_release=0.5 sample=samples/bridge/C#6_s6_04.flac lorand=0.75

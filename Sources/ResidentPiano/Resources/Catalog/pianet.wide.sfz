@@ -1,0 +1,11 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Pianet T.sfz"
+
+<control>
+<global>
+<region> off_time=0.5 off_mode=time note_polyphony=1 lovel=1 hivel=82 amp_veltrack=0 amp_veltrack_oncc99=100 group_volume=-2 ampeg_release_oncc72=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 sample=Samples/29_F1_P.flac lokey=21 hikey=28 pitch_keycenter=29
+<region> off_time=0.5 off_mode=time note_polyphony=1 lovel=83 amp_veltrack=0 amp_veltrack_oncc99=100 group_volume=-2 ampeg_release_oncc72=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 sample=Samples/29_F1_FF.flac offset=101 lokey=21 hikey=28 pitch_keycenter=29
+<region> sample=Samples/29_F1_release.flac group=1 off_time=0.5 off_mode=time note_polyphony=1 lokey=21 hikey=28 trigger=release volume=-11 amp_veltrack=0 amp_veltrack_oncc99=100 rt_decay=6 pitch_keytrack=0 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1
+<region> off_time=0.5 off_mode=time note_polyphony=1 lovel=1 hivel=82 amp_veltrack=0 amp_veltrack_oncc99=100 group_volume=-2 ampeg_release_oncc72=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 sample=Samples/88_E6_P.flac lokey=89 hikey=100 pitch_keycenter=88
+<region> off_time=0.5 off_mode=time note_polyphony=1 lovel=83 amp_veltrack=0 amp_veltrack_oncc99=100 group_volume=-2 ampeg_release_oncc72=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 sample=Samples/88_E6_FF.flac lokey=89 hikey=100 pitch_keycenter=88
+<region> sample=Samples/88_E6_release.flac end=7111 group=1 off_time=0.5 off_mode=time note_polyphony=1 lokey=89 hikey=100 trigger=release volume=-24 amp_veltrack=0 amp_veltrack_oncc99=100 rt_decay=6 pitch_keytrack=0 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1

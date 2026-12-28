@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "TrumpetSusVib.sfz"
+
+<control>
+<global>
+<region> seq_position=1 ampeg_attack=0.001 ampeg_release=0.5 ampeg_dynamic=on sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v1_rr1.wav lokey=41 hikey=51 hivel=62 volume=15 pitch_keycenter=53
+<region> seq_position=1 ampeg_attack=0.001 ampeg_release=0.5 ampeg_dynamic=on sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v2_rr1.wav lokey=41 hikey=51 lovel=63 volume=5 pitch_keycenter=53
+<region> seq_position=1 ampeg_attack=0.001 ampeg_release=0.5 ampeg_dynamic=on sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v1_rr1.wav lokey=85 hikey=96 hivel=62 volume=15 pitch_keycenter=84
+<region> seq_position=1 ampeg_attack=0.001 ampeg_release=0.5 ampeg_dynamic=on sample=Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v2_rr1.wav lokey=85 hikey=96 lovel=63 volume=5 pitch_keycenter=84

@@ -1,0 +1,10 @@
+<control>
+default_path=Samples/
+set_cc100=126
+
+<global>
+bend_up=200
+bend_down=-200
+ampeg_attack=0.0002
+
+#include "Programs/acoustic.sfz"

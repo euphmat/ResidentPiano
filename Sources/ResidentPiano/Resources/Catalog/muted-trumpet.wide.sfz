@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "muted-trumpet.sfz"
+
+<control>
+<global>
+<region> sample=Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A#2_v1_rr1.wav lokey=46 hikey=57 hivel=62 seq_position=1 volume=27.7 pitch_keycenter=58 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A#2_v3_rr1.wav lokey=46 hikey=57 lovel=63 seq_position=1 volume=11 pitch_keycenter=58 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A4_v1_rr1.wav lokey=85 hikey=93 hivel=62 seq_position=1 volume=20.7 pitch_keycenter=81 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A4_v3_rr1.wav lokey=85 hikey=93 lovel=63 seq_position=1 volume=7 pitch_keycenter=81 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on

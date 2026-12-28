@@ -1,0 +1,8 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Concert Harp.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=30 sample=Concert Harp/KSHarp_E1_f1.wav offset=453 lokey=21 hikey=27 volume=11.205517 pitch_keycenter=28 pitch=22
+<region> ampeg_attack=0.004 ampeg_release=30 sample=Concert Harp/KSHarp_F7_p1.wav offset=359 lokey=103 hikey=108 hivel=100 volume=29.414673 xfout_lovel=70 xfout_hivel=100 pitch_keycenter=101 pitch=3
+<region> ampeg_attack=0.004 ampeg_release=30 sample=Concert Harp/KSHarp_F7_f1.wav offset=1426 lokey=103 hikey=108 lovel=70 volume=12.165235 xfin_lovel=70 xfin_hivel=100 pitch_keycenter=101 pitch=22

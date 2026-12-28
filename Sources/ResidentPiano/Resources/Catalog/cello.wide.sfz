@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "CelloEnsSusVib.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Cello Section/susvib/susvib_C1_v1_1.wav lokey=24 hikey=35 hivel=62 volume=16 pitch_keycenter=36
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Cello Section/susvib/susvib_C1_v3_1.wav lokey=24 hikey=35 lovel=63 volume=4 pitch_keycenter=36
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Cello Section/susvib/susvib_F4_v1_1.wav lokey=78 hikey=89 hivel=62 volume=16 pitch_keycenter=77
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Cello Section/susvib/susvib_F4_v3_1.wav lokey=78 hikey=89 lovel=63 volume=4 pitch_keycenter=77

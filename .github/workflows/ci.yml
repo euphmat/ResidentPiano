@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    # Apple Silicon の macos-15 は混雑で割り当てられず中止されることが続いたため、Intel の macOS 15 で動かす。
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    # 同じリポジトリのブランチは push で動くので、プルリクエストでは繰り返さない。
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        id: sfizz
+        with:
+          path: .deps/sfizz
+          key: sfizz-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-sfizz.sh') }}
+      - name: sfizz をビルドする
+        run: scripts/build-sfizz.sh
+      # 後のテストが落ちても、数分かかるビルドを次に使えるようにする。
+      - uses: actions/cache/save@v4
+        if: steps.sfizz.outputs.cache-hit != 'true'
+        with:
+          path: .deps/sfizz
+          key: ${{ steps.sfizz.outputs.cache-primary-key }}
+      - name: 単体テスト
+        run: swift test
+      - name: アプリを組み立てる
+        run: scripts/build-app.sh
+      # GitHub の共有マシンからは、公開ファイルの直接の取得が混雑で断られる。
+      # 実際の音源はリポジトリごと取り、アプリと同じ取得処理に渡す。
+      - uses: actions/checkout@v5
+        with:
+          repository: sfzinstruments/GregSullivan.E-Pianos
+          ref: 8c3e581acda3594b553948ff0222d4f84a698376
+          path: build/source/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376
+      - name: 常駐・検知・復帰を確かめる
+        run: |
+          swift run --configuration release rp-fetch build/instruments wurlitzer
+          Tests/e2e/run.sh build/ResidentPiano.app build/instruments
+        env:
+          RESIDENTPIANO_SOURCE_HOST: file://${{ github.workspace }}/build/source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: build/*.png
+          if-no-files-found: ignore
+      - name: 配布用に固める
+        run: ditto -c -k --keepParent build/ResidentPiano.app build/ResidentPiano.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ResidentPiano
+          path: build/ResidentPiano.zip

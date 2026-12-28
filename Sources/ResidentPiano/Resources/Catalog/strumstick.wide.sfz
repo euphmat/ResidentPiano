@@ -1,0 +1,11 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Strumstick.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl1_rr1.wav lokey=38 hikey=47 hivel=65 volume=17.611591 pitch_keycenter=50
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl2_rr1.wav lokey=38 hikey=47 lovel=66 hivel=99 volume=4.926087 pitch_keycenter=50
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl3_rr1.wav lokey=38 hikey=47 lovel=100 volume=-3.763252 pitch_keycenter=50
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl1_rr1.wav lokey=85 hikey=93 hivel=65 volume=9.352552 pitch_keycenter=81
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl2_rr1.wav lokey=85 hikey=93 lovel=66 hivel=99 volume=1.713689 pitch_keycenter=81
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl3_rr1.wav lokey=85 hikey=93 lovel=100 volume=-3.109807 pitch_keycenter=81

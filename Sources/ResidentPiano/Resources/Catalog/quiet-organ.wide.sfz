@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "quiet-organ.sfz"
+
+<control>
+<global>
+<region> sample=Aerophones/Edge-blown Aerophones/Pipe Organ/Quiet/NT5_Man3Quiet_C1_rr1.wav offset=1365 lokey=24 hikey=35 volume=38.1 amp_veltrack=0 pitch_keycenter=36 pitch=6 ampeg_attack=0.004 ampeg_release=0.5
+<region> sample=Aerophones/Edge-blown Aerophones/Pipe Organ/Quiet/NT5_Man3Quiet_C6_rr1.wav offset=1785 lokey=98 hikey=108 volume=23.5 amp_veltrack=0 pitch_keycenter=96 pitch=1 ampeg_attack=0.004 ampeg_release=0.5

@@ -1,0 +1,10 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "trombone.sfz"
+
+<control>
+<global>
+<region> sample=Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v1_1.wav lokey=22 hikey=33 hivel=62 volume=20.7 pitch_keycenter=34 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v2_1.wav lokey=22 hikey=33 lovel=63 volume=15.2 pitch_keycenter=34 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Tenor Trombone/sus/tenortbn_sus_F3_v1_1.wav lokey=66 hikey=77 hivel=41 volume=19.4 pitch_keycenter=65 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Tenor Trombone/sus/tenortbn_sus_F3_v2_1.wav lokey=66 hikey=77 lovel=42 hivel=83 volume=7 pitch_keycenter=65 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on
+<region> sample=Brass/Tenor Trombone/sus/tenortbn_sus_F3_v3_1.wav lokey=66 hikey=77 lovel=84 volume=3.4 pitch_keycenter=65 ampeg_attack=0.001 ampeg_release=0.6 ampeg_dynamic=on

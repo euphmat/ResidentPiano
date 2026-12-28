@@ -1,0 +1,491 @@
+// Chordophones/Zithers/Dan Tranh - Normal.sfz の録音ごとの音量のむらをならしたもの
+// 音源: Versilian Community Sample Library — Versilian Studios (CC0 1.0)
+// scripts/build_overlays.py が作る。手で編集しない。
+
+<global>
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/B1_mf_1.wav
+pitch_keycenter=47
+lokey=47
+hikey=48
+offset=57
+volume=14.5
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/B1_f_1.wav
+pitch_keycenter=47
+lokey=47
+hikey=48
+offset=36
+volume=10.3
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/B1_ff_1.wav
+pitch_keycenter=47
+lokey=47
+hikey=48
+volume=6.9
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#2_mf_1.wav
+pitch_keycenter=49
+lokey=49
+hikey=50
+volume=16.0
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#2_f_1.wav
+pitch_keycenter=49
+lokey=49
+hikey=50
+volume=6.4
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#2_ff_1.wav
+pitch_keycenter=49
+lokey=49
+hikey=50
+volume=5.1
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#2_mf_1.wav
+pitch_keycenter=51
+lokey=51
+hikey=52
+volume=15.3
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#2_f_1.wav
+pitch_keycenter=51
+lokey=51
+hikey=52
+volume=7.3
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#2_ff_1.wav
+pitch_keycenter=51
+lokey=51
+hikey=52
+volume=5.7
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#2_mf_1.wav
+pitch_keycenter=54
+lokey=53
+hikey=55
+volume=15.1
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#2_f_1.wav
+pitch_keycenter=54
+lokey=53
+hikey=55
+volume=6.5
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#2_ff_1.wav
+pitch_keycenter=54
+lokey=53
+hikey=55
+volume=3.2
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#2_mf_1.wav
+pitch_keycenter=56
+lokey=56
+hikey=57
+volume=16.6
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#2_f_1.wav
+pitch_keycenter=56
+lokey=56
+hikey=57
+volume=11.5
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#2_ff_1.wav
+pitch_keycenter=56
+lokey=56
+hikey=57
+volume=2.0
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/B2_mf_1.wav
+pitch_keycenter=59
+lokey=58
+hikey=60
+volume=14.1
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/B2_f_1.wav
+pitch_keycenter=59
+lokey=58
+hikey=60
+volume=5.0
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/B2_ff_1.wav
+pitch_keycenter=59
+lokey=58
+hikey=60
+volume=0.2
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#3_mf_1.wav
+pitch_keycenter=61
+lokey=61
+hikey=62
+volume=15.5
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#3_f_1.wav
+pitch_keycenter=61
+lokey=61
+hikey=62
+offset=20
+volume=6.9
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#3_ff_1.wav
+pitch_keycenter=61
+lokey=61
+hikey=62
+volume=3.4
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#3_mf_1.wav
+pitch_keycenter=63
+lokey=63
+hikey=64
+volume=15.8
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#3_f_1.wav
+pitch_keycenter=63
+lokey=63
+hikey=64
+volume=7.8
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#3_ff_1.wav
+pitch_keycenter=63
+lokey=63
+hikey=64
+volume=3.9
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#3_mf_1.wav
+pitch_keycenter=66
+lokey=65
+hikey=67
+volume=13.2
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#3_f_1.wav
+pitch_keycenter=66
+lokey=65
+hikey=67
+offset=125
+volume=7.8
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#3_ff_1.wav
+pitch_keycenter=66
+lokey=65
+hikey=67
+volume=4.2
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#3_mf_1.wav
+pitch_keycenter=68
+lokey=68
+hikey=69
+volume=15.7
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#3_f_1.wav
+pitch_keycenter=68
+lokey=68
+hikey=69
+offset=305
+volume=8.2
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#3_ff_1.wav
+pitch_keycenter=68
+lokey=68
+hikey=69
+volume=4.1
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/B3_mf_1.wav
+pitch_keycenter=71
+lokey=70
+hikey=72
+volume=16.1
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/B3_f_1.wav
+pitch_keycenter=71
+lokey=70
+hikey=72
+offset=11
+volume=8.6
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/B3_ff_1.wav
+pitch_keycenter=71
+lokey=70
+hikey=72
+volume=3.7
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#4_mf_1.wav
+pitch_keycenter=73
+lokey=73
+hikey=74
+volume=14.9
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#4_f_1.wav
+pitch_keycenter=73
+lokey=73
+hikey=74
+volume=5.7
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/C#4_ff_1.wav
+pitch_keycenter=73
+lokey=73
+hikey=74
+volume=3.5
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#4_mf_1.wav
+pitch_keycenter=75
+lokey=75
+hikey=76
+volume=15.4
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#4_f_1.wav
+pitch_keycenter=75
+lokey=75
+hikey=76
+volume=8.3
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/D#4_ff_1.wav
+pitch_keycenter=75
+lokey=75
+hikey=76
+volume=1.6
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#4_mf_1.wav
+pitch_keycenter=78
+lokey=77
+hikey=79
+volume=16.8
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#4_f_1.wav
+pitch_keycenter=78
+lokey=77
+hikey=79
+volume=7.2
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/F#4_ff_1.wav
+pitch_keycenter=78
+lokey=77
+hikey=79
+volume=6.7
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#4_mf_1.wav
+pitch_keycenter=80
+lokey=80
+hikey=81
+volume=14.5
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#4_f_1.wav
+pitch_keycenter=80
+lokey=80
+hikey=81
+volume=7.7
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/G#4_ff_1.wav
+pitch_keycenter=80
+lokey=80
+hikey=81
+volume=5.4
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=0
+hivel=65
+sample=Chordophones/Zithers/Dan Tranh/Normal/B4_mf_1.wav
+pitch_keycenter=83
+lokey=82
+hikey=84
+volume=20.4
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=66
+hivel=99
+sample=Chordophones/Zithers/Dan Tranh/Normal/B4_f_1.wav
+pitch_keycenter=83
+lokey=82
+hikey=84
+volume=10.3
+<region>
+ampeg_attack=0.004000
+ampeg_release=0.300000
+lovel=100
+hivel=127
+sample=Chordophones/Zithers/Dan Tranh/Normal/B4_ff_1.wav
+pitch_keycenter=83
+lokey=82
+hikey=84
+volume=6.1

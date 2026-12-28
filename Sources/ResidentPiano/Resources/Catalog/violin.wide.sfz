@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "SViolinVib.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_p.wav lokey=43 hikey=54 hivel=62 volume=21 pitch_keycenter=55
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_f.wav lokey=43 hikey=54 lovel=63 volume=6 pitch_keycenter=55
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_p.wav lokey=97 hikey=108 hivel=62 volume=21 pitch_keycenter=96
+<region> ampeg_attack=0.001 ampeg_release=0.8 ampeg_dynamic=on sample=Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_f.wav lokey=97 hikey=108 lovel=63 volume=6 pitch_keycenter=96

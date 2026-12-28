@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Xylophone - Medium Mallets.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Xylophone/Medium Mallets/Xylo_Medium_G3_pp_01_far.wav lokey=43 hikey=54 hivel=83 volume=22.810545 pitch_keycenter=55
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Xylophone/Medium Mallets/Xylo_Medium_G3_ff_01_far.wav lokey=43 hikey=54 lovel=84 volume=1.425835 pitch_keycenter=55
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Xylophone/Medium Mallets/Xylo_Medium_C7_pp_01_far.wav lokey=98 hikey=108 hivel=83 volume=16.578978 pitch_keycenter=96
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Xylophone/Medium Mallets/Xylo_Medium_C7_ff_01_far.wav lokey=98 hikey=108 lovel=84 volume=4.621578 pitch_keycenter=96

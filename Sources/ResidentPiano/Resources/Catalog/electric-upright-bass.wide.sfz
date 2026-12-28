@@ -1,0 +1,15 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "ergo_pizz.sfz"
+
+<control>
+<global>
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_1_f.wav lovel=120 seq_length=4
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_2_f.wav lovel=120 seq_length=4 seq_position=2
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_3_f.wav lovel=120 seq_length=4 seq_position=3
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_4_f.wav lovel=120 seq_length=4 seq_position=4
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_1_mf.wav lovel=70 hivel=119 seq_length=3 amp_velcurve_119=1
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_2_mf.wav lovel=70 hivel=119 seq_length=3 seq_position=2 amp_velcurve_119=1
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_3_mf.wav lovel=70 hivel=119 seq_length=3 seq_position=3 amp_velcurve_119=1
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_1_p.wav lovel=1 hivel=69 seq_length=3 amp_velcurve_69=1
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_2_p.wav lovel=1 hivel=69 seq_length=3 seq_position=2 amp_velcurve_69=1
+<region> lokey=58 hikey=66 pitch_keycenter=54 bend_up=1200 bend_down=-1200 ampeg_release=0.2 sample=ergo/pizz/Gb3_3_p.wav lovel=1 hivel=69 seq_length=3 seq_position=3 amp_velcurve_69=1

@@ -1,0 +1,13 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Harpsichord, Flemish - Full.sfz"
+
+<control>
+<global>
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.4 sample=Harpsichord, Flemish/Sustains/Low/HarpsiRH_Low_Far_F#0_rr1.wav lokey=21 hikey=28 pitch_keycenter=30
+<region> trigger=release amp_veltrack=0 ampeg_release=0.3 sample=Harpsichord, Flemish/Releases/Low/HarpsiRH_LowRel_Far_F#0_rr1.wav lokey=21 hikey=28 volume=-10.495188 pitch_keycenter=30
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.4 sample=Harpsichord, Flemish/Sustains/High/HarpsiRH_High_Far_F#1_rr1.wav lokey=21 hikey=28 volume=-0.253976 pitch_keycenter=30
+<region> trigger=release amp_veltrack=0 ampeg_release=0.3 sample=Harpsichord, Flemish/Releases/High/HarpsiRH_HighRel_Far_F#1_rr1.wav offset=27 lokey=21 hikey=28 volume=-7.094404 pitch_keycenter=30
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.4 sample=Harpsichord, Flemish/Sustains/Low/HarpsiRH_Low_Far_C5_rr1.wav lokey=85 hikey=96 volume=1.61504 pitch_keycenter=84
+<region> trigger=release amp_veltrack=0 ampeg_release=0.3 sample=Harpsichord, Flemish/Releases/Low/HarpsiRH_LowRel_Far_C5_rr1.wav lokey=85 hikey=96 volume=-10.551577 pitch_keycenter=84
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.4 sample=Harpsichord, Flemish/Sustains/High/HarpsiRH_High_Far_C6_rr1.wav lokey=85 hikey=96 volume=3.180666 pitch_keycenter=84
+<region> trigger=release amp_veltrack=0 ampeg_release=0.3 sample=Harpsichord, Flemish/Releases/High/HarpsiRH_HighRel_Far_C6_rr1.wav lokey=85 hikey=96 volume=-5.84479 pitch_keycenter=84

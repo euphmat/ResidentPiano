@@ -1,0 +1,11 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "balafon.sfz"
+
+<control>
+<global>
+<region> sample=Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl1_rr1_Mid.wav offset=209 lokey=49 hikey=59 hivel=65 volume=20.6 pitch_keycenter=61 ampeg_attack=0.004 ampeg_release=30
+<region> sample=Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl2_rr1_Mid.wav offset=208 lokey=49 hikey=59 lovel=66 hivel=99 volume=13.6 pitch_keycenter=61 ampeg_attack=0.004 ampeg_release=30
+<region> sample=Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl3_rr1_Mid.wav offset=200 lokey=49 hikey=59 lovel=100 volume=4.3 pitch_keycenter=61 ampeg_attack=0.004 ampeg_release=30
+<region> sample=Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl1_rr1_Mid.wav offset=195 lokey=92 hikey=101 hivel=65 volume=14.8 pitch_keycenter=89 ampeg_attack=0.004 ampeg_release=30
+<region> sample=Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl2_rr1_Mid.wav offset=174 lokey=92 hikey=101 lovel=66 hivel=99 volume=8.5 pitch_keycenter=89 ampeg_attack=0.004 ampeg_release=30
+<region> sample=Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl3_rr1_Mid.wav offset=168 lokey=92 hikey=101 lovel=100 volume=2.9 pitch_keycenter=89 ampeg_attack=0.004 ampeg_release=30

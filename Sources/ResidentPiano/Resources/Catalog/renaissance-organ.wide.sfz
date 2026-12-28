@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Renaissance Organ - Full.sfz"
+
+<control>
+<global>
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.3 sample=Renaissance Organ/Full/RenOrgan_Full_Room_C1_rr1.wav lokey=24 hikey=35 volume=6.507564 pitch_keycenter=36 pitch=-1
+<region> amp_veltrack=0 ampeg_attack=0.004 ampeg_release=0.3 sample=Renaissance Organ/Full/RenOrgan_Full_Room_E5_rr1.wav lokey=90 hikey=100 volume=4.317221 pitch_keycenter=88 pitch=4

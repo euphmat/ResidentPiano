@@ -1,0 +1,11 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "dan-tranh.sfz"
+
+<control>
+<global>
+<region> sample=Chordophones/Zithers/Dan Tranh/Normal/B1_mf_1.wav offset=57 lokey=35 hikey=46 hivel=65 volume=14.5 pitch_keycenter=47 ampeg_attack=0.004 ampeg_release=0.3
+<region> sample=Chordophones/Zithers/Dan Tranh/Normal/B1_f_1.wav offset=36 lokey=35 hikey=46 lovel=66 hivel=99 volume=10.3 pitch_keycenter=47 ampeg_attack=0.004 ampeg_release=0.3
+<region> sample=Chordophones/Zithers/Dan Tranh/Normal/B1_ff_1.wav lokey=35 hikey=46 lovel=100 volume=6.9 pitch_keycenter=47 ampeg_attack=0.004 ampeg_release=0.3
+<region> sample=Chordophones/Zithers/Dan Tranh/Normal/B4_mf_1.wav lokey=85 hikey=95 hivel=65 volume=20.4 pitch_keycenter=83 ampeg_attack=0.004 ampeg_release=0.3
+<region> sample=Chordophones/Zithers/Dan Tranh/Normal/B4_f_1.wav lokey=85 hikey=95 lovel=66 hivel=99 volume=10.3 pitch_keycenter=83 ampeg_attack=0.004 ampeg_release=0.3
+<region> sample=Chordophones/Zithers/Dan Tranh/Normal/B4_ff_1.wav lokey=85 hikey=95 lovel=100 volume=6.1 pitch_keycenter=83 ampeg_attack=0.004 ampeg_release=0.3

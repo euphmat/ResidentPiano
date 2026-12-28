@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Harmonica-Hohner-Super64 - Vib.sfz"
+
+<control>
+<global>
+<region> ampeg_release=0.1 sample=Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_C2.wav lokey=36 hikey=47 volume=6.155485 pitch_keycenter=48 ampeg_attack=0.004
+<region> trigger=release ampeg_attack=0.1 ampeg_decay=0.5 ampeg_sustain=0 sample=Harmonica-Hohner-Super64/Releases/Vib/Hohner-Super64_Vib_rel_C2.wav lokey=36 hikey=47 volume=-0.364296 pitch_keycenter=48 pitch=-12
+<region> ampeg_release=0.1 sample=Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_C6.wav lokey=98 hikey=108 volume=6.068372 pitch_keycenter=96 pitch=-1 ampeg_attack=0.1
+<region> trigger=release ampeg_attack=0.1 ampeg_decay=0.5 ampeg_sustain=0 sample=Harmonica-Hohner-Super64/Releases/Vib/Hohner-Super64_Vib_rel_C6.wav lokey=98 hikey=108 volume=1.161332 pitch_keycenter=96

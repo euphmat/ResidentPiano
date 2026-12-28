@@ -1,0 +1,426 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+<control> set_hdcc3=0.5 set_hdcc7=0.78740156 set_hdcc10=0.5 set_hdcc72=0.3 set_hdcc80=0.5 set_hdcc99=1 label_cc7=Vol label_cc11=Exp label_cc71=Attack label_cc72=Release label_cc3=Vib Rate label_cc1=Vibrato label_cc64=Legato label_cc99=Veltrack label_cc98=Offset label_cc80=Noises
+<curve> curve_index=7 v0=1 v100=0 v101=1 v127=0
+<curve> curve_index=8 v0=1 v100=0 v127=0
+<curve> curve_index=9 v0=0 v1=1 v127=1
+<global>
+<master>
+<group> offset_oncc98=3000 group=1 off_by=2 off_time=0.05 off_mode=time hivel=100 sustain_sw=off sostenuto_sw=off seq_length=3 amp_veltrack_oncc99=-100 amp_veltrack_curvecc99=2 fil1_type=lpf_1p cutoff1=3000 ampeg_attack_oncc71=1 ampeg_attack_oncc98=0.02 ampeg_attack_oncc131=0.1 ampeg_attack_curvecc131=8 ampeg_release_oncc72=1 fileg_hold=2 fileg_decay=40 fileg_sustain=0 fileg_release=10 pitchlfo_fade=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc11=100 amplitude_curvecc11=4 pitchlfo_freq_oncc3=10 pitchlfo_depth=0 pitchlfo_depth_oncc1=50 cutoff1_oncc131=-2400 cutoff1_curvecc131=7 fileg_depth=3600
+<region> sample=Samples/sop_p_01.flac lokey=56 hikey=56 seq_position=1 volume=-1 pitch_keycenter=56 pitch=-13 lokey=44 hikey=56
+<region> sample=Samples/sop_p_02.flac lokey=57 hikey=57 seq_position=1 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_p_03.flac lokey=58 hikey=58 seq_position=1 volume=-1 pitch_keycenter=58 pitch=-13
+<region> sample=Samples/sop_p_04.flac lokey=59 hikey=59 seq_position=1 volume=-1 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_p_05.flac lokey=60 hikey=60 seq_position=1 pitch=2
+<region> sample=Samples/sop_p_06.flac lokey=61 hikey=61 seq_position=1 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_p_07.flac lokey=62 hikey=62 seq_position=1 pitch_keycenter=62 pitch=-6
+<region> sample=Samples/sop_p_08.flac lokey=63 hikey=63 seq_position=1 pitch_keycenter=63 pitch=-8
+<region> sample=Samples/sop_p_09.flac lokey=64 hikey=64 seq_position=1 volume=-2 pitch_keycenter=64 pitch=-6
+<region> sample=Samples/sop_p_10.flac lokey=65 hikey=65 seq_position=1 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_p_11.flac lokey=66 hikey=66 seq_position=1 volume=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_p_12.flac lokey=67 hikey=67 seq_position=1 pitch_keycenter=67 pitch=-7
+<region> sample=Samples/sop_p_13.flac lokey=68 hikey=68 seq_position=1 pitch_keycenter=68 pitch=-14
+<region> sample=Samples/sop_p_14.flac lokey=69 hikey=69 seq_position=1 pitch_keycenter=69 pitch=-12
+<region> sample=Samples/sop_p_15.flac lokey=70 hikey=70 seq_position=1 pitch_keycenter=70 pitch=-16
+<region> sample=Samples/sop_p_16.flac lokey=71 hikey=71 seq_position=1 volume=1 pitch_keycenter=71 pitch=-8
+<region> sample=Samples/sop_p_17.flac lokey=72 hikey=72 seq_position=1 volume=-2 pitch_keycenter=72 pitch=-21
+<region> sample=Samples/sop_p_18.flac lokey=73 hikey=73 seq_position=1 volume=1 pitch_keycenter=73 pitch=-21
+<region> sample=Samples/sop_p_19.flac lokey=74 hikey=74 seq_position=1 volume=0.5 pitch_keycenter=74 pitch=-18
+<region> sample=Samples/sop_p_20.flac lokey=75 hikey=75 seq_position=1 pitch_keycenter=75 pitch=-18
+<region> sample=Samples/sop_p_21.flac lokey=76 hikey=76 seq_position=1 pitch_keycenter=76 pitch=-17
+<region> sample=Samples/sop_p_22.flac lokey=77 hikey=77 seq_position=1 pitch_keycenter=77 pitch=-24
+<region> sample=Samples/sop_p_23.flac lokey=78 hikey=78 seq_position=1 pitch_keycenter=78 pitch=-17
+<region> sample=Samples/sop_p_24.flac lokey=79 hikey=79 seq_position=1 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_p_25.flac lokey=80 hikey=80 seq_position=1 pitch_keycenter=80 pitch=-16
+<region> sample=Samples/sop_p_26.flac lokey=81 hikey=81 seq_position=1 volume=-2 pitch_keycenter=81 pitch=-28
+<region> sample=Samples/sop_p_27.flac lokey=82 hikey=82 seq_position=1 volume=-1.5 pitch_keycenter=82 pitch=-26
+<region> sample=Samples/sop_p_28.flac lokey=83 hikey=83 seq_position=1 volume=-2 pitch_keycenter=83 pitch=-37
+<region> sample=Samples/sop_p_29.flac lokey=84 hikey=84 seq_position=1 volume=-2 pitch_keycenter=84 pitch=-39
+<region> sample=Samples/sop_p_30.flac lokey=85 hikey=85 seq_position=1 pitch_keycenter=85 pitch=-32
+<region> sample=Samples/sop_p_31.flac lokey=86 hikey=86 seq_position=1 volume=1 pitch_keycenter=86 pitch=-34
+<region> sample=Samples/sop_p_32.flac lokey=87 hikey=87 seq_position=1 pitch_keycenter=87 pitch=-35
+<region> sample=Samples/sop_p_33.flac lokey=88 hikey=88 seq_position=1 volume=-1.5 pitch_keycenter=88 pitch=-15 lokey=88 hikey=100
+<region> sample=Samples/sop_p_02.flac lokey=56 hikey=56 seq_position=2 pitch_keycenter=57 pitch=-11 lokey=44 hikey=56
+<region> sample=Samples/sop_p_03.flac lokey=57 hikey=57 seq_position=2 volume=-1 pitch_keycenter=58 pitch=-13
+<region> sample=Samples/sop_p_04.flac lokey=58 hikey=58 seq_position=2 volume=-1 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_p_05.flac lokey=59 hikey=59 seq_position=2 pitch=2
+<region> sample=Samples/sop_p_06.flac lokey=60 hikey=60 seq_position=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_p_07.flac lokey=61 hikey=61 seq_position=2 pitch_keycenter=62 pitch=-6
+<region> sample=Samples/sop_p_08.flac lokey=62 hikey=62 seq_position=2 pitch_keycenter=63 pitch=-8
+<region> sample=Samples/sop_p_09.flac lokey=63 hikey=63 seq_position=2 volume=-2 pitch_keycenter=64 pitch=-6
+<region> sample=Samples/sop_p_10.flac lokey=64 hikey=64 seq_position=2 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_p_11.flac lokey=65 hikey=65 seq_position=2 volume=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_p_12.flac lokey=66 hikey=66 seq_position=2 pitch_keycenter=67 pitch=-7
+<region> sample=Samples/sop_p_13.flac lokey=67 hikey=67 seq_position=2 pitch_keycenter=68 pitch=-14
+<region> sample=Samples/sop_p_14.flac lokey=68 hikey=68 seq_position=2 pitch_keycenter=69 pitch=-12
+<region> sample=Samples/sop_p_15.flac lokey=69 hikey=69 seq_position=2 pitch_keycenter=70 pitch=-16
+<region> sample=Samples/sop_p_16.flac lokey=70 hikey=70 seq_position=2 volume=1 pitch_keycenter=71 pitch=-8
+<region> sample=Samples/sop_p_17.flac lokey=71 hikey=71 seq_position=2 volume=-2 pitch_keycenter=72 pitch=-21
+<region> sample=Samples/sop_p_18.flac lokey=72 hikey=72 seq_position=2 volume=1 pitch_keycenter=73 pitch=-21
+<region> sample=Samples/sop_p_19.flac lokey=73 hikey=73 seq_position=2 volume=0.5 pitch_keycenter=74 pitch=-18
+<region> sample=Samples/sop_p_20.flac lokey=74 hikey=74 seq_position=2 pitch_keycenter=75 pitch=-18
+<region> sample=Samples/sop_p_21.flac lokey=75 hikey=75 seq_position=2 pitch_keycenter=76 pitch=-17
+<region> sample=Samples/sop_p_22.flac lokey=76 hikey=76 seq_position=2 pitch_keycenter=77 pitch=-24
+<region> sample=Samples/sop_p_23.flac lokey=77 hikey=77 seq_position=2 pitch_keycenter=78 pitch=-17
+<region> sample=Samples/sop_p_24.flac lokey=78 hikey=78 seq_position=2 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_p_25.flac lokey=79 hikey=79 seq_position=2 pitch_keycenter=80 pitch=-16
+<region> sample=Samples/sop_p_26.flac lokey=80 hikey=80 seq_position=2 volume=-2 pitch_keycenter=81 pitch=-28
+<region> sample=Samples/sop_p_27.flac lokey=81 hikey=81 seq_position=2 volume=-1.5 pitch_keycenter=82 pitch=-26
+<region> sample=Samples/sop_p_28.flac lokey=82 hikey=82 seq_position=2 volume=-2 pitch_keycenter=83 pitch=-37
+<region> sample=Samples/sop_p_29.flac lokey=83 hikey=83 seq_position=2 volume=-2 pitch_keycenter=84 pitch=-39
+<region> sample=Samples/sop_p_30.flac lokey=84 hikey=84 seq_position=2 pitch_keycenter=85 pitch=-32
+<region> sample=Samples/sop_p_31.flac lokey=85 hikey=85 seq_position=2 volume=1 pitch_keycenter=86 pitch=-34
+<region> sample=Samples/sop_p_32.flac lokey=86 hikey=86 seq_position=2 pitch_keycenter=87 pitch=-35
+<region> sample=Samples/sop_p_33.flac lokey=87 hikey=87 seq_position=2 volume=-1.5 pitch_keycenter=88 pitch=-15
+<region> sample=Samples/sop_p_31.flac lokey=88 hikey=88 seq_position=2 volume=1 pitch_keycenter=86 pitch=-34 lokey=88 hikey=100
+<region> sample=Samples/sop_p_03.flac lokey=56 hikey=56 seq_position=3 volume=-1 pitch_keycenter=58 pitch=-13 lokey=44 hikey=56
+<region> sample=Samples/sop_p_01.flac lokey=57 hikey=57 seq_position=3 volume=-1 pitch_keycenter=56 pitch=-13
+<region> sample=Samples/sop_p_02.flac lokey=58 hikey=58 seq_position=3 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_p_03.flac lokey=59 hikey=59 seq_position=3 volume=-1 pitch_keycenter=58 pitch=-13
+<region> sample=Samples/sop_p_04.flac lokey=60 hikey=60 seq_position=3 volume=-1 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_p_05.flac lokey=61 hikey=61 seq_position=3 pitch=2
+<region> sample=Samples/sop_p_06.flac lokey=62 hikey=62 seq_position=3 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_p_07.flac lokey=63 hikey=63 seq_position=3 pitch_keycenter=62 pitch=-6
+<region> sample=Samples/sop_p_08.flac lokey=64 hikey=64 seq_position=3 pitch_keycenter=63 pitch=-8
+<region> sample=Samples/sop_p_09.flac lokey=65 hikey=65 seq_position=3 volume=-2 pitch_keycenter=64 pitch=-6
+<region> sample=Samples/sop_p_10.flac lokey=66 hikey=66 seq_position=3 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_p_11.flac lokey=67 hikey=67 seq_position=3 volume=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_p_12.flac lokey=68 hikey=68 seq_position=3 pitch_keycenter=67 pitch=-7
+<region> sample=Samples/sop_p_13.flac lokey=69 hikey=69 seq_position=3 pitch_keycenter=68 pitch=-14
+<region> sample=Samples/sop_p_14.flac lokey=70 hikey=70 seq_position=3 pitch_keycenter=69 pitch=-12
+<region> sample=Samples/sop_p_15.flac lokey=71 hikey=71 seq_position=3 pitch_keycenter=70 pitch=-16
+<region> sample=Samples/sop_p_16.flac lokey=72 hikey=72 seq_position=3 volume=1 pitch_keycenter=71 pitch=-8
+<region> sample=Samples/sop_p_17.flac lokey=73 hikey=73 seq_position=3 volume=-2 pitch_keycenter=72 pitch=-21
+<region> sample=Samples/sop_p_18.flac lokey=74 hikey=74 seq_position=3 volume=1 pitch_keycenter=73 pitch=-21
+<region> sample=Samples/sop_p_19.flac lokey=75 hikey=75 seq_position=3 volume=0.5 pitch_keycenter=74 pitch=-18
+<region> sample=Samples/sop_p_20.flac lokey=76 hikey=76 seq_position=3 pitch_keycenter=75 pitch=-18
+<region> sample=Samples/sop_p_21.flac lokey=77 hikey=77 seq_position=3 pitch_keycenter=76 pitch=-17
+<region> sample=Samples/sop_p_22.flac lokey=78 hikey=78 seq_position=3 pitch_keycenter=77 pitch=-24
+<region> sample=Samples/sop_p_23.flac lokey=79 hikey=79 seq_position=3 pitch_keycenter=78 pitch=-17
+<region> sample=Samples/sop_p_24.flac lokey=80 hikey=80 seq_position=3 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_p_25.flac lokey=81 hikey=81 seq_position=3 pitch_keycenter=80 pitch=-16
+<region> sample=Samples/sop_p_26.flac lokey=82 hikey=82 seq_position=3 volume=-2 pitch_keycenter=81 pitch=-28
+<region> sample=Samples/sop_p_27.flac lokey=83 hikey=83 seq_position=3 volume=-1.5 pitch_keycenter=82 pitch=-26
+<region> sample=Samples/sop_p_28.flac lokey=84 hikey=84 seq_position=3 volume=-2 pitch_keycenter=83 pitch=-37
+<region> sample=Samples/sop_p_29.flac lokey=85 hikey=85 seq_position=3 volume=-2 pitch_keycenter=84 pitch=-39
+<region> sample=Samples/sop_p_30.flac lokey=86 hikey=86 seq_position=3 pitch_keycenter=85 pitch=-32
+<region> sample=Samples/sop_p_31.flac lokey=87 hikey=87 seq_position=3 volume=1 pitch_keycenter=86 pitch=-34
+<region> sample=Samples/sop_p_32.flac lokey=88 hikey=88 seq_position=3 pitch_keycenter=87 pitch=-35 lokey=88 hikey=100
+<group> offset_oncc98=3000 group=1 off_by=2 off_time=0.05 off_mode=time lovel=101 sustain_sw=off sostenuto_sw=off seq_length=3 amp_veltrack_oncc99=-100 amp_veltrack_curvecc99=2 fil1_type=lpf_1p cutoff1=3000 ampeg_attack_oncc71=1 ampeg_attack_oncc98=0.02 ampeg_attack_oncc131=0.1 ampeg_attack_curvecc131=8 ampeg_release_oncc72=1 fileg_hold=2 fileg_decay=40 fileg_sustain=0 fileg_release=10 pitchlfo_fade=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc11=100 amplitude_curvecc11=4 pitchlfo_freq_oncc3=10 pitchlfo_depth=0 pitchlfo_depth_oncc1=50 cutoff1_oncc131=-2400 cutoff1_curvecc131=7 fileg_depth=3600
+<region> sample=Samples/sop_f_01.flac lokey=56 hikey=56 seq_position=1 volume=-3 pitch_keycenter=56 pitch=-13 lokey=44 hikey=56
+<region> sample=Samples/sop_f_02.flac lokey=57 hikey=57 seq_position=1 volume=-1 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_f_03.flac lokey=58 hikey=58 seq_position=1 volume=-3.5 pitch_keycenter=58 pitch=-12
+<region> sample=Samples/sop_f_04.flac lokey=59 hikey=59 seq_position=1 volume=-3 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_f_05.flac lokey=60 hikey=60 seq_position=1 pitch=4
+<region> sample=Samples/sop_f_06.flac lokey=61 hikey=61 seq_position=1 volume=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_f_07.flac lokey=62 hikey=62 seq_position=1 pitch_keycenter=62 pitch=-5
+<region> sample=Samples/sop_f_08.flac lokey=63 hikey=63 seq_position=1 volume=-2 pitch_keycenter=63 pitch=-5
+<region> sample=Samples/sop_f_09.flac lokey=64 hikey=64 seq_position=1 volume=-1.5 pitch_keycenter=64 pitch=-7
+<region> sample=Samples/sop_f_10.flac lokey=65 hikey=65 seq_position=1 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_f_11.flac lokey=66 hikey=66 seq_position=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_f_12.flac lokey=67 hikey=67 seq_position=1 pitch_keycenter=67 pitch=-10
+<region> sample=Samples/sop_f_13.flac lokey=68 hikey=68 seq_position=1 pitch_keycenter=68 pitch=-11
+<region> sample=Samples/sop_f_14.flac lokey=69 hikey=69 seq_position=1 volume=-1 pitch_keycenter=69 pitch=-10
+<region> sample=Samples/sop_f_15.flac lokey=70 hikey=70 seq_position=1 pitch_keycenter=70 pitch=-14
+<region> sample=Samples/sop_f_16.flac lokey=71 hikey=71 seq_position=1 volume=3 pitch_keycenter=71 pitch=-13
+<region> sample=Samples/sop_f_17.flac lokey=72 hikey=72 seq_position=1 volume=-3 pitch_keycenter=72 pitch=-18
+<region> sample=Samples/sop_f_18.flac lokey=73 hikey=73 seq_position=1 pitch_keycenter=73 pitch=-20
+<region> sample=Samples/sop_f_19.flac lokey=74 hikey=74 seq_position=1 pitch_keycenter=74 pitch=-20
+<region> sample=Samples/sop_f_20.flac lokey=75 hikey=75 seq_position=1 pitch_keycenter=75 pitch=-23
+<region> sample=Samples/sop_f_21.flac lokey=76 hikey=76 seq_position=1 volume=-1.5 pitch_keycenter=76 pitch=-14
+<region> sample=Samples/sop_f_22.flac lokey=77 hikey=77 seq_position=1 volume=-1 pitch_keycenter=77 pitch=-19
+<region> sample=Samples/sop_f_23.flac lokey=78 hikey=78 seq_position=1 pitch_keycenter=78 pitch=-15
+<region> sample=Samples/sop_f_24.flac lokey=79 hikey=79 seq_position=1 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_f_25.flac lokey=80 hikey=80 seq_position=1 pitch_keycenter=80 pitch=-25
+<region> sample=Samples/sop_f_26.flac lokey=81 hikey=81 seq_position=1 volume=-1.5 pitch_keycenter=81 pitch=-21
+<region> sample=Samples/sop_f_27.flac lokey=82 hikey=82 seq_position=1 volume=-1.5 pitch_keycenter=82 pitch=-21
+<region> sample=Samples/sop_f_28.flac lokey=83 hikey=83 seq_position=1 volume=-1 pitch_keycenter=83 pitch=-45
+<region> sample=Samples/sop_f_29.flac lokey=84 hikey=84 seq_position=1 volume=-2 pitch_keycenter=84 pitch=-37
+<region> sample=Samples/sop_f_30.flac lokey=85 hikey=85 seq_position=1 pitch_keycenter=85 pitch=-35
+<region> sample=Samples/sop_f_31.flac lokey=86 hikey=86 seq_position=1 pitch_keycenter=86 pitch=-41
+<region> sample=Samples/sop_f_32.flac lokey=87 hikey=87 seq_position=1 pitch_keycenter=87 pitch=-38
+<region> sample=Samples/sop_f_33.flac lokey=88 hikey=88 seq_position=1 pitch_keycenter=88 pitch=-32 lokey=88 hikey=100
+<region> sample=Samples/sop_f_02.flac lokey=56 hikey=56 seq_position=2 volume=-1 pitch_keycenter=57 pitch=-11 lokey=44 hikey=56
+<region> sample=Samples/sop_f_03.flac lokey=57 hikey=57 seq_position=2 volume=-3.5 pitch_keycenter=58 pitch=-12
+<region> sample=Samples/sop_f_04.flac lokey=58 hikey=58 seq_position=2 volume=-3 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_f_05.flac lokey=59 hikey=59 seq_position=2 pitch=4
+<region> sample=Samples/sop_f_06.flac lokey=60 hikey=60 seq_position=2 volume=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_f_07.flac lokey=61 hikey=61 seq_position=2 pitch_keycenter=62 pitch=-5
+<region> sample=Samples/sop_f_08.flac lokey=62 hikey=62 seq_position=2 volume=-2 pitch_keycenter=63 pitch=-5
+<region> sample=Samples/sop_f_09.flac lokey=63 hikey=63 seq_position=2 volume=-1.5 pitch_keycenter=64 pitch=-7
+<region> sample=Samples/sop_f_10.flac lokey=64 hikey=64 seq_position=2 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_f_11.flac lokey=65 hikey=65 seq_position=2 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_f_12.flac lokey=66 hikey=66 seq_position=2 pitch_keycenter=67 pitch=-10
+<region> sample=Samples/sop_f_13.flac lokey=67 hikey=67 seq_position=2 pitch_keycenter=68 pitch=-11
+<region> sample=Samples/sop_f_14.flac lokey=68 hikey=68 seq_position=2 volume=-1 pitch_keycenter=69 pitch=-10
+<region> sample=Samples/sop_f_15.flac lokey=69 hikey=69 seq_position=2 pitch_keycenter=70 pitch=-14
+<region> sample=Samples/sop_f_16.flac lokey=70 hikey=70 seq_position=2 volume=3 pitch_keycenter=71 pitch=-13
+<region> sample=Samples/sop_f_17.flac lokey=71 hikey=71 seq_position=2 volume=-3 pitch_keycenter=72 pitch=-18
+<region> sample=Samples/sop_f_18.flac lokey=72 hikey=72 seq_position=2 pitch_keycenter=73 pitch=-20
+<region> sample=Samples/sop_f_19.flac lokey=73 hikey=73 seq_position=2 pitch_keycenter=74 pitch=-20
+<region> sample=Samples/sop_f_20.flac lokey=74 hikey=74 seq_position=2 pitch_keycenter=75 pitch=-23
+<region> sample=Samples/sop_f_21.flac lokey=75 hikey=75 seq_position=2 volume=-1.5 pitch_keycenter=76 pitch=-14
+<region> sample=Samples/sop_f_22.flac lokey=76 hikey=76 seq_position=2 volume=-1 pitch_keycenter=77 pitch=-19
+<region> sample=Samples/sop_f_23.flac lokey=77 hikey=77 seq_position=2 pitch_keycenter=78 pitch=-15
+<region> sample=Samples/sop_f_24.flac lokey=78 hikey=78 seq_position=2 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_f_25.flac lokey=79 hikey=79 seq_position=2 pitch_keycenter=80 pitch=-25
+<region> sample=Samples/sop_f_26.flac lokey=80 hikey=80 seq_position=2 volume=-1.5 pitch_keycenter=81 pitch=-21
+<region> sample=Samples/sop_f_27.flac lokey=81 hikey=81 seq_position=2 volume=-1.5 pitch_keycenter=82 pitch=-21
+<region> sample=Samples/sop_f_28.flac lokey=82 hikey=82 seq_position=2 volume=-1 pitch_keycenter=83 pitch=-45
+<region> sample=Samples/sop_f_29.flac lokey=83 hikey=83 seq_position=2 volume=-2 pitch_keycenter=84 pitch=-37
+<region> sample=Samples/sop_f_30.flac lokey=84 hikey=84 seq_position=2 pitch_keycenter=85 pitch=-35
+<region> sample=Samples/sop_f_31.flac lokey=85 hikey=85 seq_position=2 pitch_keycenter=86 pitch=-41
+<region> sample=Samples/sop_f_32.flac lokey=86 hikey=86 seq_position=2 pitch_keycenter=87 pitch=-38
+<region> sample=Samples/sop_f_33.flac lokey=87 hikey=87 seq_position=2 pitch_keycenter=88 pitch=-32
+<region> sample=Samples/sop_f_31.flac lokey=88 hikey=88 seq_position=2 pitch_keycenter=86 pitch=-41 lokey=88 hikey=100
+<region> sample=Samples/sop_f_03.flac lokey=56 hikey=56 seq_position=3 volume=-3.5 pitch_keycenter=58 pitch=-12 lokey=44 hikey=56
+<region> sample=Samples/sop_f_01.flac lokey=57 hikey=57 seq_position=3 volume=-3 pitch_keycenter=56 pitch=-13
+<region> sample=Samples/sop_f_02.flac lokey=58 hikey=58 seq_position=3 volume=-1 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_f_03.flac lokey=59 hikey=59 seq_position=3 volume=-3.5 pitch_keycenter=58 pitch=-12
+<region> sample=Samples/sop_f_04.flac lokey=60 hikey=60 seq_position=3 volume=-3 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_f_05.flac lokey=61 hikey=61 seq_position=3 pitch=4
+<region> sample=Samples/sop_f_06.flac lokey=62 hikey=62 seq_position=3 volume=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_f_07.flac lokey=63 hikey=63 seq_position=3 pitch_keycenter=62 pitch=-5
+<region> sample=Samples/sop_f_08.flac lokey=64 hikey=64 seq_position=3 volume=-2 pitch_keycenter=63 pitch=-5
+<region> sample=Samples/sop_f_09.flac lokey=65 hikey=65 seq_position=3 volume=-1.5 pitch_keycenter=64 pitch=-7
+<region> sample=Samples/sop_f_10.flac lokey=66 hikey=66 seq_position=3 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_f_11.flac lokey=67 hikey=67 seq_position=3 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_f_12.flac lokey=68 hikey=68 seq_position=3 pitch_keycenter=67 pitch=-10
+<region> sample=Samples/sop_f_13.flac lokey=69 hikey=69 seq_position=3 pitch_keycenter=68 pitch=-11
+<region> sample=Samples/sop_f_14.flac lokey=70 hikey=70 seq_position=3 volume=-1 pitch_keycenter=69 pitch=-10
+<region> sample=Samples/sop_f_15.flac lokey=71 hikey=71 seq_position=3 pitch_keycenter=70 pitch=-14
+<region> sample=Samples/sop_f_16.flac lokey=72 hikey=72 seq_position=3 volume=3 pitch_keycenter=71 pitch=-13
+<region> sample=Samples/sop_f_17.flac lokey=73 hikey=73 seq_position=3 volume=-3 pitch_keycenter=72 pitch=-18
+<region> sample=Samples/sop_f_18.flac lokey=74 hikey=74 seq_position=3 pitch_keycenter=73 pitch=-20
+<region> sample=Samples/sop_f_19.flac lokey=75 hikey=75 seq_position=3 pitch_keycenter=74 pitch=-20
+<region> sample=Samples/sop_f_20.flac lokey=76 hikey=76 seq_position=3 pitch_keycenter=75 pitch=-23
+<region> sample=Samples/sop_f_21.flac lokey=77 hikey=77 seq_position=3 volume=-1.5 pitch_keycenter=76 pitch=-14
+<region> sample=Samples/sop_f_22.flac lokey=78 hikey=78 seq_position=3 volume=-1 pitch_keycenter=77 pitch=-19
+<region> sample=Samples/sop_f_23.flac lokey=79 hikey=79 seq_position=3 pitch_keycenter=78 pitch=-15
+<region> sample=Samples/sop_f_24.flac lokey=80 hikey=80 seq_position=3 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_f_25.flac lokey=81 hikey=81 seq_position=3 pitch_keycenter=80 pitch=-25
+<region> sample=Samples/sop_f_26.flac lokey=82 hikey=82 seq_position=3 volume=-1.5 pitch_keycenter=81 pitch=-21
+<region> sample=Samples/sop_f_27.flac lokey=83 hikey=83 seq_position=3 volume=-1.5 pitch_keycenter=82 pitch=-21
+<region> sample=Samples/sop_f_28.flac lokey=84 hikey=84 seq_position=3 volume=-1 pitch_keycenter=83 pitch=-45
+<region> sample=Samples/sop_f_29.flac lokey=85 hikey=85 seq_position=3 volume=-2 pitch_keycenter=84 pitch=-37
+<region> sample=Samples/sop_f_30.flac lokey=86 hikey=86 seq_position=3 pitch_keycenter=85 pitch=-35
+<region> sample=Samples/sop_f_31.flac lokey=87 hikey=87 seq_position=3 pitch_keycenter=86 pitch=-41
+<region> sample=Samples/sop_f_32.flac lokey=88 hikey=88 seq_position=3 pitch_keycenter=87 pitch=-38 lokey=88 hikey=100
+<master> polyphony=1
+<group> polyphony=256 offset_random=40000 offset_oncc64=20000 off_time=0.05 off_mode=time hivel=100 lohdcc64=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=3 trigger=legato amp_veltrack_oncc99=-100 amp_veltrack_curvecc99=2 fil1_type=lpf_1p cutoff1=3000 ampeg_attack=0.05 ampeg_release_oncc72=1 fileg_hold=2 fileg_decay=40 fileg_sustain=0 fileg_release=10 pitchlfo_fade=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc11=100 amplitude_curvecc11=4 pitchlfo_freq_oncc3=10 pitchlfo_depth=0 pitchlfo_depth_oncc1=50 cutoff1_oncc131=-2400 cutoff1_curvecc131=7 fileg_depth=3600
+<region> sample=Samples/sop_p_01.flac group=2 polyphony=1 lokey=56 hikey=56 seq_position=1 volume=-1 pitch_keycenter=56 pitch=-13 lokey=44 hikey=56
+<region> sample=Samples/sop_p_02.flac group=2 polyphony=1 lokey=57 hikey=57 seq_position=1 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_p_03.flac group=2 polyphony=1 lokey=58 hikey=58 seq_position=1 volume=-1 pitch_keycenter=58 pitch=-13
+<region> sample=Samples/sop_p_04.flac group=2 polyphony=1 lokey=59 hikey=59 seq_position=1 volume=-1 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_p_05.flac group=2 polyphony=1 lokey=60 hikey=60 seq_position=1 pitch=2
+<region> sample=Samples/sop_p_06.flac group=2 polyphony=1 lokey=61 hikey=61 seq_position=1 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_p_07.flac group=2 polyphony=1 lokey=62 hikey=62 seq_position=1 pitch_keycenter=62 pitch=-6
+<region> sample=Samples/sop_p_08.flac group=2 polyphony=1 lokey=63 hikey=63 seq_position=1 pitch_keycenter=63 pitch=-8
+<region> sample=Samples/sop_p_09.flac group=2 polyphony=1 lokey=64 hikey=64 seq_position=1 volume=-2 pitch_keycenter=64 pitch=-6
+<region> sample=Samples/sop_p_10.flac group=2 polyphony=1 lokey=65 hikey=65 seq_position=1 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_p_11.flac group=2 polyphony=1 lokey=66 hikey=66 seq_position=1 volume=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_p_12.flac group=2 polyphony=1 lokey=67 hikey=67 seq_position=1 pitch_keycenter=67 pitch=-7
+<region> sample=Samples/sop_p_13.flac group=2 polyphony=1 lokey=68 hikey=68 seq_position=1 pitch_keycenter=68 pitch=-14
+<region> sample=Samples/sop_p_14.flac group=2 polyphony=1 lokey=69 hikey=69 seq_position=1 pitch_keycenter=69 pitch=-12
+<region> sample=Samples/sop_p_15.flac group=2 polyphony=1 lokey=70 hikey=70 seq_position=1 pitch_keycenter=70 pitch=-16
+<region> sample=Samples/sop_p_16.flac group=2 polyphony=1 lokey=71 hikey=71 seq_position=1 volume=1 pitch_keycenter=71 pitch=-8
+<region> sample=Samples/sop_p_17.flac group=2 polyphony=1 lokey=72 hikey=72 seq_position=1 volume=-2 pitch_keycenter=72 pitch=-21
+<region> sample=Samples/sop_p_18.flac group=2 polyphony=1 lokey=73 hikey=73 seq_position=1 volume=1 pitch_keycenter=73 pitch=-21
+<region> sample=Samples/sop_p_19.flac group=2 polyphony=1 lokey=74 hikey=74 seq_position=1 volume=0.5 pitch_keycenter=74 pitch=-18
+<region> sample=Samples/sop_p_20.flac group=2 polyphony=1 lokey=75 hikey=75 seq_position=1 pitch_keycenter=75 pitch=-18
+<region> sample=Samples/sop_p_21.flac group=2 polyphony=1 lokey=76 hikey=76 seq_position=1 pitch_keycenter=76 pitch=-17
+<region> sample=Samples/sop_p_22.flac group=2 polyphony=1 lokey=77 hikey=77 seq_position=1 pitch_keycenter=77 pitch=-24
+<region> sample=Samples/sop_p_23.flac group=2 polyphony=1 lokey=78 hikey=78 seq_position=1 pitch_keycenter=78 pitch=-17
+<region> sample=Samples/sop_p_24.flac group=2 polyphony=1 lokey=79 hikey=79 seq_position=1 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_p_25.flac group=2 polyphony=1 lokey=80 hikey=80 seq_position=1 pitch_keycenter=80 pitch=-16
+<region> sample=Samples/sop_p_26.flac group=2 polyphony=1 lokey=81 hikey=81 seq_position=1 volume=-2 pitch_keycenter=81 pitch=-28
+<region> sample=Samples/sop_p_27.flac group=2 polyphony=1 lokey=82 hikey=82 seq_position=1 volume=-1.5 pitch_keycenter=82 pitch=-26
+<region> sample=Samples/sop_p_28.flac group=2 polyphony=1 lokey=83 hikey=83 seq_position=1 volume=-2 pitch_keycenter=83 pitch=-37
+<region> sample=Samples/sop_p_29.flac group=2 polyphony=1 lokey=84 hikey=84 seq_position=1 volume=-2 pitch_keycenter=84 pitch=-39
+<region> sample=Samples/sop_p_30.flac group=2 polyphony=1 lokey=85 hikey=85 seq_position=1 pitch_keycenter=85 pitch=-32
+<region> sample=Samples/sop_p_31.flac group=2 polyphony=1 lokey=86 hikey=86 seq_position=1 volume=1 pitch_keycenter=86 pitch=-34
+<region> sample=Samples/sop_p_32.flac group=2 polyphony=1 lokey=87 hikey=87 seq_position=1 pitch_keycenter=87 pitch=-35
+<region> sample=Samples/sop_p_33.flac group=2 polyphony=1 lokey=88 hikey=88 seq_position=1 volume=-1.5 pitch_keycenter=88 pitch=-15 lokey=88 hikey=100
+<region> sample=Samples/sop_p_02.flac group=2 polyphony=1 lokey=56 hikey=56 seq_position=2 pitch_keycenter=57 pitch=-11 lokey=44 hikey=56
+<region> sample=Samples/sop_p_03.flac group=2 polyphony=1 lokey=57 hikey=57 seq_position=2 volume=-1 pitch_keycenter=58 pitch=-13
+<region> sample=Samples/sop_p_04.flac group=2 polyphony=1 lokey=58 hikey=58 seq_position=2 volume=-1 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_p_05.flac group=2 polyphony=1 lokey=59 hikey=59 seq_position=2 pitch=2
+<region> sample=Samples/sop_p_06.flac group=2 polyphony=1 lokey=60 hikey=60 seq_position=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_p_07.flac group=2 polyphony=1 lokey=61 hikey=61 seq_position=2 pitch_keycenter=62 pitch=-6
+<region> sample=Samples/sop_p_08.flac group=2 polyphony=1 lokey=62 hikey=62 seq_position=2 pitch_keycenter=63 pitch=-8
+<region> sample=Samples/sop_p_09.flac group=2 polyphony=1 lokey=63 hikey=63 seq_position=2 volume=-2 pitch_keycenter=64 pitch=-6
+<region> sample=Samples/sop_p_10.flac group=2 polyphony=1 lokey=64 hikey=64 seq_position=2 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_p_11.flac group=2 polyphony=1 lokey=65 hikey=65 seq_position=2 volume=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_p_12.flac group=2 polyphony=1 lokey=66 hikey=66 seq_position=2 pitch_keycenter=67 pitch=-7
+<region> sample=Samples/sop_p_13.flac group=2 polyphony=1 lokey=67 hikey=67 seq_position=2 pitch_keycenter=68 pitch=-14
+<region> sample=Samples/sop_p_14.flac group=2 polyphony=1 lokey=68 hikey=68 seq_position=2 pitch_keycenter=69 pitch=-12
+<region> sample=Samples/sop_p_15.flac group=2 polyphony=1 lokey=69 hikey=69 seq_position=2 pitch_keycenter=70 pitch=-16
+<region> sample=Samples/sop_p_16.flac group=2 polyphony=1 lokey=70 hikey=70 seq_position=2 volume=1 pitch_keycenter=71 pitch=-8
+<region> sample=Samples/sop_p_17.flac group=2 polyphony=1 lokey=71 hikey=71 seq_position=2 volume=-2 pitch_keycenter=72 pitch=-21
+<region> sample=Samples/sop_p_18.flac group=2 polyphony=1 lokey=72 hikey=72 seq_position=2 volume=1 pitch_keycenter=73 pitch=-21
+<region> sample=Samples/sop_p_19.flac group=2 polyphony=1 lokey=73 hikey=73 seq_position=2 volume=0.5 pitch_keycenter=74 pitch=-18
+<region> sample=Samples/sop_p_20.flac group=2 polyphony=1 lokey=74 hikey=74 seq_position=2 pitch_keycenter=75 pitch=-18
+<region> sample=Samples/sop_p_21.flac group=2 polyphony=1 lokey=75 hikey=75 seq_position=2 pitch_keycenter=76 pitch=-17
+<region> sample=Samples/sop_p_22.flac group=2 polyphony=1 lokey=76 hikey=76 seq_position=2 pitch_keycenter=77 pitch=-24
+<region> sample=Samples/sop_p_23.flac group=2 polyphony=1 lokey=77 hikey=77 seq_position=2 pitch_keycenter=78 pitch=-17
+<region> sample=Samples/sop_p_24.flac group=2 polyphony=1 lokey=78 hikey=78 seq_position=2 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_p_25.flac group=2 polyphony=1 lokey=79 hikey=79 seq_position=2 pitch_keycenter=80 pitch=-16
+<region> sample=Samples/sop_p_26.flac group=2 polyphony=1 lokey=80 hikey=80 seq_position=2 volume=-2 pitch_keycenter=81 pitch=-28
+<region> sample=Samples/sop_p_27.flac group=2 polyphony=1 lokey=81 hikey=81 seq_position=2 volume=-1.5 pitch_keycenter=82 pitch=-26
+<region> sample=Samples/sop_p_28.flac group=2 polyphony=1 lokey=82 hikey=82 seq_position=2 volume=-2 pitch_keycenter=83 pitch=-37
+<region> sample=Samples/sop_p_29.flac group=2 polyphony=1 lokey=83 hikey=83 seq_position=2 volume=-2 pitch_keycenter=84 pitch=-39
+<region> sample=Samples/sop_p_30.flac group=2 polyphony=1 lokey=84 hikey=84 seq_position=2 pitch_keycenter=85 pitch=-32
+<region> sample=Samples/sop_p_31.flac group=2 polyphony=1 lokey=85 hikey=85 seq_position=2 volume=1 pitch_keycenter=86 pitch=-34
+<region> sample=Samples/sop_p_32.flac group=2 polyphony=1 lokey=86 hikey=86 seq_position=2 pitch_keycenter=87 pitch=-35
+<region> sample=Samples/sop_p_33.flac group=2 polyphony=1 lokey=87 hikey=87 seq_position=2 volume=-1.5 pitch_keycenter=88 pitch=-15
+<region> sample=Samples/sop_p_31.flac group=2 polyphony=1 lokey=88 hikey=88 seq_position=2 volume=1 pitch_keycenter=86 pitch=-34 lokey=88 hikey=100
+<region> sample=Samples/sop_p_03.flac group=2 polyphony=1 lokey=56 hikey=56 seq_position=3 volume=-1 pitch_keycenter=58 pitch=-13 lokey=44 hikey=56
+<region> sample=Samples/sop_p_01.flac group=2 polyphony=1 lokey=57 hikey=57 seq_position=3 volume=-1 pitch_keycenter=56 pitch=-13
+<region> sample=Samples/sop_p_02.flac group=2 polyphony=1 lokey=58 hikey=58 seq_position=3 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_p_03.flac group=2 polyphony=1 lokey=59 hikey=59 seq_position=3 volume=-1 pitch_keycenter=58 pitch=-13
+<region> sample=Samples/sop_p_04.flac group=2 polyphony=1 lokey=60 hikey=60 seq_position=3 volume=-1 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_p_05.flac group=2 polyphony=1 lokey=61 hikey=61 seq_position=3 pitch=2
+<region> sample=Samples/sop_p_06.flac group=2 polyphony=1 lokey=62 hikey=62 seq_position=3 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_p_07.flac group=2 polyphony=1 lokey=63 hikey=63 seq_position=3 pitch_keycenter=62 pitch=-6
+<region> sample=Samples/sop_p_08.flac group=2 polyphony=1 lokey=64 hikey=64 seq_position=3 pitch_keycenter=63 pitch=-8
+<region> sample=Samples/sop_p_09.flac group=2 polyphony=1 lokey=65 hikey=65 seq_position=3 volume=-2 pitch_keycenter=64 pitch=-6
+<region> sample=Samples/sop_p_10.flac group=2 polyphony=1 lokey=66 hikey=66 seq_position=3 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_p_11.flac group=2 polyphony=1 lokey=67 hikey=67 seq_position=3 volume=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_p_12.flac group=2 polyphony=1 lokey=68 hikey=68 seq_position=3 pitch_keycenter=67 pitch=-7
+<region> sample=Samples/sop_p_13.flac group=2 polyphony=1 lokey=69 hikey=69 seq_position=3 pitch_keycenter=68 pitch=-14
+<region> sample=Samples/sop_p_14.flac group=2 polyphony=1 lokey=70 hikey=70 seq_position=3 pitch_keycenter=69 pitch=-12
+<region> sample=Samples/sop_p_15.flac group=2 polyphony=1 lokey=71 hikey=71 seq_position=3 pitch_keycenter=70 pitch=-16
+<region> sample=Samples/sop_p_16.flac group=2 polyphony=1 lokey=72 hikey=72 seq_position=3 volume=1 pitch_keycenter=71 pitch=-8
+<region> sample=Samples/sop_p_17.flac group=2 polyphony=1 lokey=73 hikey=73 seq_position=3 volume=-2 pitch_keycenter=72 pitch=-21
+<region> sample=Samples/sop_p_18.flac group=2 polyphony=1 lokey=74 hikey=74 seq_position=3 volume=1 pitch_keycenter=73 pitch=-21
+<region> sample=Samples/sop_p_19.flac group=2 polyphony=1 lokey=75 hikey=75 seq_position=3 volume=0.5 pitch_keycenter=74 pitch=-18
+<region> sample=Samples/sop_p_20.flac group=2 polyphony=1 lokey=76 hikey=76 seq_position=3 pitch_keycenter=75 pitch=-18
+<region> sample=Samples/sop_p_21.flac group=2 polyphony=1 lokey=77 hikey=77 seq_position=3 pitch_keycenter=76 pitch=-17
+<region> sample=Samples/sop_p_22.flac group=2 polyphony=1 lokey=78 hikey=78 seq_position=3 pitch_keycenter=77 pitch=-24
+<region> sample=Samples/sop_p_23.flac group=2 polyphony=1 lokey=79 hikey=79 seq_position=3 pitch_keycenter=78 pitch=-17
+<region> sample=Samples/sop_p_24.flac group=2 polyphony=1 lokey=80 hikey=80 seq_position=3 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_p_25.flac group=2 polyphony=1 lokey=81 hikey=81 seq_position=3 pitch_keycenter=80 pitch=-16
+<region> sample=Samples/sop_p_26.flac group=2 polyphony=1 lokey=82 hikey=82 seq_position=3 volume=-2 pitch_keycenter=81 pitch=-28
+<region> sample=Samples/sop_p_27.flac group=2 polyphony=1 lokey=83 hikey=83 seq_position=3 volume=-1.5 pitch_keycenter=82 pitch=-26
+<region> sample=Samples/sop_p_28.flac group=2 polyphony=1 lokey=84 hikey=84 seq_position=3 volume=-2 pitch_keycenter=83 pitch=-37
+<region> sample=Samples/sop_p_29.flac group=2 polyphony=1 lokey=85 hikey=85 seq_position=3 volume=-2 pitch_keycenter=84 pitch=-39
+<region> sample=Samples/sop_p_30.flac group=2 polyphony=1 lokey=86 hikey=86 seq_position=3 pitch_keycenter=85 pitch=-32
+<region> sample=Samples/sop_p_31.flac group=2 polyphony=1 lokey=87 hikey=87 seq_position=3 volume=1 pitch_keycenter=86 pitch=-34
+<region> sample=Samples/sop_p_32.flac group=2 polyphony=1 lokey=88 hikey=88 seq_position=3 pitch_keycenter=87 pitch=-35 lokey=88 hikey=100
+<group> polyphony=256 offset_random=40000 offset_oncc64=20000 off_time=0.05 off_mode=time lovel=101 lohdcc64=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=3 trigger=legato amp_veltrack_oncc99=-100 amp_veltrack_curvecc99=2 fil1_type=lpf_1p cutoff1=3000 ampeg_attack=0.05 ampeg_release_oncc72=1 fileg_hold=2 fileg_decay=40 fileg_sustain=0 fileg_release=10 pitchlfo_fade=2 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc11=100 amplitude_curvecc11=4 pitchlfo_freq_oncc3=10 pitchlfo_depth=0 pitchlfo_depth_oncc1=50 cutoff1_oncc131=-2400 cutoff1_curvecc131=7 fileg_depth=3600
+<region> sample=Samples/sop_f_01.flac group=2 polyphony=1 lokey=56 hikey=56 seq_position=1 volume=-3 pitch_keycenter=56 pitch=-13 lokey=44 hikey=56
+<region> sample=Samples/sop_f_02.flac group=2 polyphony=1 lokey=57 hikey=57 seq_position=1 volume=-1 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_f_03.flac group=2 polyphony=1 lokey=58 hikey=58 seq_position=1 volume=-3.5 pitch_keycenter=58 pitch=-12
+<region> sample=Samples/sop_f_04.flac group=2 polyphony=1 lokey=59 hikey=59 seq_position=1 volume=-3 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_f_05.flac group=2 polyphony=1 lokey=60 hikey=60 seq_position=1 pitch=4
+<region> sample=Samples/sop_f_06.flac group=2 polyphony=1 lokey=61 hikey=61 seq_position=1 volume=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_f_07.flac group=2 polyphony=1 lokey=62 hikey=62 seq_position=1 pitch_keycenter=62 pitch=-5
+<region> sample=Samples/sop_f_08.flac group=2 polyphony=1 lokey=63 hikey=63 seq_position=1 volume=-2 pitch_keycenter=63 pitch=-5
+<region> sample=Samples/sop_f_09.flac group=2 polyphony=1 lokey=64 hikey=64 seq_position=1 volume=-1.5 pitch_keycenter=64 pitch=-7
+<region> sample=Samples/sop_f_10.flac group=2 polyphony=1 lokey=65 hikey=65 seq_position=1 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_f_11.flac group=2 polyphony=1 lokey=66 hikey=66 seq_position=1 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_f_12.flac group=2 polyphony=1 lokey=67 hikey=67 seq_position=1 pitch_keycenter=67 pitch=-10
+<region> sample=Samples/sop_f_13.flac group=2 polyphony=1 lokey=68 hikey=68 seq_position=1 pitch_keycenter=68 pitch=-11
+<region> sample=Samples/sop_f_14.flac group=2 polyphony=1 lokey=69 hikey=69 seq_position=1 volume=-1 pitch_keycenter=69 pitch=-10
+<region> sample=Samples/sop_f_15.flac group=2 polyphony=1 lokey=70 hikey=70 seq_position=1 pitch_keycenter=70 pitch=-14
+<region> sample=Samples/sop_f_16.flac group=2 polyphony=1 lokey=71 hikey=71 seq_position=1 volume=3 pitch_keycenter=71 pitch=-13
+<region> sample=Samples/sop_f_17.flac group=2 polyphony=1 lokey=72 hikey=72 seq_position=1 volume=-3 pitch_keycenter=72 pitch=-18
+<region> sample=Samples/sop_f_18.flac group=2 polyphony=1 lokey=73 hikey=73 seq_position=1 pitch_keycenter=73 pitch=-20
+<region> sample=Samples/sop_f_19.flac group=2 polyphony=1 lokey=74 hikey=74 seq_position=1 pitch_keycenter=74 pitch=-20
+<region> sample=Samples/sop_f_20.flac group=2 polyphony=1 lokey=75 hikey=75 seq_position=1 pitch_keycenter=75 pitch=-23
+<region> sample=Samples/sop_f_21.flac group=2 polyphony=1 lokey=76 hikey=76 seq_position=1 volume=-1.5 pitch_keycenter=76 pitch=-14
+<region> sample=Samples/sop_f_22.flac group=2 polyphony=1 lokey=77 hikey=77 seq_position=1 volume=-1 pitch_keycenter=77 pitch=-19
+<region> sample=Samples/sop_f_23.flac group=2 polyphony=1 lokey=78 hikey=78 seq_position=1 pitch_keycenter=78 pitch=-15
+<region> sample=Samples/sop_f_24.flac group=2 polyphony=1 lokey=79 hikey=79 seq_position=1 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_f_25.flac group=2 polyphony=1 lokey=80 hikey=80 seq_position=1 pitch_keycenter=80 pitch=-25
+<region> sample=Samples/sop_f_26.flac group=2 polyphony=1 lokey=81 hikey=81 seq_position=1 volume=-1.5 pitch_keycenter=81 pitch=-21
+<region> sample=Samples/sop_f_27.flac group=2 polyphony=1 lokey=82 hikey=82 seq_position=1 volume=-1.5 pitch_keycenter=82 pitch=-21
+<region> sample=Samples/sop_f_28.flac group=2 polyphony=1 lokey=83 hikey=83 seq_position=1 volume=-1 pitch_keycenter=83 pitch=-45
+<region> sample=Samples/sop_f_29.flac group=2 polyphony=1 lokey=84 hikey=84 seq_position=1 volume=-2 pitch_keycenter=84 pitch=-37
+<region> sample=Samples/sop_f_30.flac group=2 polyphony=1 lokey=85 hikey=85 seq_position=1 pitch_keycenter=85 pitch=-35
+<region> sample=Samples/sop_f_31.flac group=2 polyphony=1 lokey=86 hikey=86 seq_position=1 pitch_keycenter=86 pitch=-41
+<region> sample=Samples/sop_f_32.flac group=2 polyphony=1 lokey=87 hikey=87 seq_position=1 pitch_keycenter=87 pitch=-38
+<region> sample=Samples/sop_f_33.flac group=2 polyphony=1 lokey=88 hikey=88 seq_position=1 pitch_keycenter=88 pitch=-32 lokey=88 hikey=100
+<region> sample=Samples/sop_f_02.flac group=2 polyphony=1 lokey=56 hikey=56 seq_position=2 volume=-1 pitch_keycenter=57 pitch=-11 lokey=44 hikey=56
+<region> sample=Samples/sop_f_03.flac group=2 polyphony=1 lokey=57 hikey=57 seq_position=2 volume=-3.5 pitch_keycenter=58 pitch=-12
+<region> sample=Samples/sop_f_04.flac group=2 polyphony=1 lokey=58 hikey=58 seq_position=2 volume=-3 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_f_05.flac group=2 polyphony=1 lokey=59 hikey=59 seq_position=2 pitch=4
+<region> sample=Samples/sop_f_06.flac group=2 polyphony=1 lokey=60 hikey=60 seq_position=2 volume=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_f_07.flac group=2 polyphony=1 lokey=61 hikey=61 seq_position=2 pitch_keycenter=62 pitch=-5
+<region> sample=Samples/sop_f_08.flac group=2 polyphony=1 lokey=62 hikey=62 seq_position=2 volume=-2 pitch_keycenter=63 pitch=-5
+<region> sample=Samples/sop_f_09.flac group=2 polyphony=1 lokey=63 hikey=63 seq_position=2 volume=-1.5 pitch_keycenter=64 pitch=-7
+<region> sample=Samples/sop_f_10.flac group=2 polyphony=1 lokey=64 hikey=64 seq_position=2 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_f_11.flac group=2 polyphony=1 lokey=65 hikey=65 seq_position=2 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_f_12.flac group=2 polyphony=1 lokey=66 hikey=66 seq_position=2 pitch_keycenter=67 pitch=-10
+<region> sample=Samples/sop_f_13.flac group=2 polyphony=1 lokey=67 hikey=67 seq_position=2 pitch_keycenter=68 pitch=-11
+<region> sample=Samples/sop_f_14.flac group=2 polyphony=1 lokey=68 hikey=68 seq_position=2 volume=-1 pitch_keycenter=69 pitch=-10
+<region> sample=Samples/sop_f_15.flac group=2 polyphony=1 lokey=69 hikey=69 seq_position=2 pitch_keycenter=70 pitch=-14
+<region> sample=Samples/sop_f_16.flac group=2 polyphony=1 lokey=70 hikey=70 seq_position=2 volume=3 pitch_keycenter=71 pitch=-13
+<region> sample=Samples/sop_f_17.flac group=2 polyphony=1 lokey=71 hikey=71 seq_position=2 volume=-3 pitch_keycenter=72 pitch=-18
+<region> sample=Samples/sop_f_18.flac group=2 polyphony=1 lokey=72 hikey=72 seq_position=2 pitch_keycenter=73 pitch=-20
+<region> sample=Samples/sop_f_19.flac group=2 polyphony=1 lokey=73 hikey=73 seq_position=2 pitch_keycenter=74 pitch=-20
+<region> sample=Samples/sop_f_20.flac group=2 polyphony=1 lokey=74 hikey=74 seq_position=2 pitch_keycenter=75 pitch=-23
+<region> sample=Samples/sop_f_21.flac group=2 polyphony=1 lokey=75 hikey=75 seq_position=2 volume=-1.5 pitch_keycenter=76 pitch=-14
+<region> sample=Samples/sop_f_22.flac group=2 polyphony=1 lokey=76 hikey=76 seq_position=2 volume=-1 pitch_keycenter=77 pitch=-19
+<region> sample=Samples/sop_f_23.flac group=2 polyphony=1 lokey=77 hikey=77 seq_position=2 pitch_keycenter=78 pitch=-15
+<region> sample=Samples/sop_f_24.flac group=2 polyphony=1 lokey=78 hikey=78 seq_position=2 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_f_25.flac group=2 polyphony=1 lokey=79 hikey=79 seq_position=2 pitch_keycenter=80 pitch=-25
+<region> sample=Samples/sop_f_26.flac group=2 polyphony=1 lokey=80 hikey=80 seq_position=2 volume=-1.5 pitch_keycenter=81 pitch=-21
+<region> sample=Samples/sop_f_27.flac group=2 polyphony=1 lokey=81 hikey=81 seq_position=2 volume=-1.5 pitch_keycenter=82 pitch=-21
+<region> sample=Samples/sop_f_28.flac group=2 polyphony=1 lokey=82 hikey=82 seq_position=2 volume=-1 pitch_keycenter=83 pitch=-45
+<region> sample=Samples/sop_f_29.flac group=2 polyphony=1 lokey=83 hikey=83 seq_position=2 volume=-2 pitch_keycenter=84 pitch=-37
+<region> sample=Samples/sop_f_30.flac group=2 polyphony=1 lokey=84 hikey=84 seq_position=2 pitch_keycenter=85 pitch=-35
+<region> sample=Samples/sop_f_31.flac group=2 polyphony=1 lokey=85 hikey=85 seq_position=2 pitch_keycenter=86 pitch=-41
+<region> sample=Samples/sop_f_32.flac group=2 polyphony=1 lokey=86 hikey=86 seq_position=2 pitch_keycenter=87 pitch=-38
+<region> sample=Samples/sop_f_33.flac group=2 polyphony=1 lokey=87 hikey=87 seq_position=2 pitch_keycenter=88 pitch=-32
+<region> sample=Samples/sop_f_31.flac group=2 polyphony=1 lokey=88 hikey=88 seq_position=2 pitch_keycenter=86 pitch=-41 lokey=88 hikey=100
+<region> sample=Samples/sop_f_03.flac group=2 polyphony=1 lokey=56 hikey=56 seq_position=3 volume=-3.5 pitch_keycenter=58 pitch=-12 lokey=44 hikey=56
+<region> sample=Samples/sop_f_01.flac group=2 polyphony=1 lokey=57 hikey=57 seq_position=3 volume=-3 pitch_keycenter=56 pitch=-13
+<region> sample=Samples/sop_f_02.flac group=2 polyphony=1 lokey=58 hikey=58 seq_position=3 volume=-1 pitch_keycenter=57 pitch=-11
+<region> sample=Samples/sop_f_03.flac group=2 polyphony=1 lokey=59 hikey=59 seq_position=3 volume=-3.5 pitch_keycenter=58 pitch=-12
+<region> sample=Samples/sop_f_04.flac group=2 polyphony=1 lokey=60 hikey=60 seq_position=3 volume=-3 pitch_keycenter=59 pitch=-10
+<region> sample=Samples/sop_f_05.flac group=2 polyphony=1 lokey=61 hikey=61 seq_position=3 pitch=4
+<region> sample=Samples/sop_f_06.flac group=2 polyphony=1 lokey=62 hikey=62 seq_position=3 volume=2 pitch_keycenter=61 pitch=-2
+<region> sample=Samples/sop_f_07.flac group=2 polyphony=1 lokey=63 hikey=63 seq_position=3 pitch_keycenter=62 pitch=-5
+<region> sample=Samples/sop_f_08.flac group=2 polyphony=1 lokey=64 hikey=64 seq_position=3 volume=-2 pitch_keycenter=63 pitch=-5
+<region> sample=Samples/sop_f_09.flac group=2 polyphony=1 lokey=65 hikey=65 seq_position=3 volume=-1.5 pitch_keycenter=64 pitch=-7
+<region> sample=Samples/sop_f_10.flac group=2 polyphony=1 lokey=66 hikey=66 seq_position=3 pitch_keycenter=65 pitch=-9
+<region> sample=Samples/sop_f_11.flac group=2 polyphony=1 lokey=67 hikey=67 seq_position=3 pitch_keycenter=66 pitch=-3
+<region> sample=Samples/sop_f_12.flac group=2 polyphony=1 lokey=68 hikey=68 seq_position=3 pitch_keycenter=67 pitch=-10
+<region> sample=Samples/sop_f_13.flac group=2 polyphony=1 lokey=69 hikey=69 seq_position=3 pitch_keycenter=68 pitch=-11
+<region> sample=Samples/sop_f_14.flac group=2 polyphony=1 lokey=70 hikey=70 seq_position=3 volume=-1 pitch_keycenter=69 pitch=-10
+<region> sample=Samples/sop_f_15.flac group=2 polyphony=1 lokey=71 hikey=71 seq_position=3 pitch_keycenter=70 pitch=-14
+<region> sample=Samples/sop_f_16.flac group=2 polyphony=1 lokey=72 hikey=72 seq_position=3 volume=3 pitch_keycenter=71 pitch=-13
+<region> sample=Samples/sop_f_17.flac group=2 polyphony=1 lokey=73 hikey=73 seq_position=3 volume=-3 pitch_keycenter=72 pitch=-18
+<region> sample=Samples/sop_f_18.flac group=2 polyphony=1 lokey=74 hikey=74 seq_position=3 pitch_keycenter=73 pitch=-20
+<region> sample=Samples/sop_f_19.flac group=2 polyphony=1 lokey=75 hikey=75 seq_position=3 pitch_keycenter=74 pitch=-20
+<region> sample=Samples/sop_f_20.flac group=2 polyphony=1 lokey=76 hikey=76 seq_position=3 pitch_keycenter=75 pitch=-23
+<region> sample=Samples/sop_f_21.flac group=2 polyphony=1 lokey=77 hikey=77 seq_position=3 volume=-1.5 pitch_keycenter=76 pitch=-14
+<region> sample=Samples/sop_f_22.flac group=2 polyphony=1 lokey=78 hikey=78 seq_position=3 volume=-1 pitch_keycenter=77 pitch=-19
+<region> sample=Samples/sop_f_23.flac group=2 polyphony=1 lokey=79 hikey=79 seq_position=3 pitch_keycenter=78 pitch=-15
+<region> sample=Samples/sop_f_24.flac group=2 polyphony=1 lokey=80 hikey=80 seq_position=3 pitch_keycenter=79 pitch=-21
+<region> sample=Samples/sop_f_25.flac group=2 polyphony=1 lokey=81 hikey=81 seq_position=3 pitch_keycenter=80 pitch=-25
+<region> sample=Samples/sop_f_26.flac group=2 polyphony=1 lokey=82 hikey=82 seq_position=3 volume=-1.5 pitch_keycenter=81 pitch=-21
+<region> sample=Samples/sop_f_27.flac group=2 polyphony=1 lokey=83 hikey=83 seq_position=3 volume=-1.5 pitch_keycenter=82 pitch=-21
+<region> sample=Samples/sop_f_28.flac group=2 polyphony=1 lokey=84 hikey=84 seq_position=3 volume=-1 pitch_keycenter=83 pitch=-45
+<region> sample=Samples/sop_f_29.flac group=2 polyphony=1 lokey=85 hikey=85 seq_position=3 volume=-2 pitch_keycenter=84 pitch=-37
+<region> sample=Samples/sop_f_30.flac group=2 polyphony=1 lokey=86 hikey=86 seq_position=3 pitch_keycenter=85 pitch=-35
+<region> sample=Samples/sop_f_31.flac group=2 polyphony=1 lokey=87 hikey=87 seq_position=3 pitch_keycenter=86 pitch=-41
+<region> sample=Samples/sop_f_32.flac group=2 polyphony=1 lokey=88 hikey=88 seq_position=3 pitch_keycenter=87 pitch=-38 lokey=88 hikey=100
+<global>
+<master>
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=1 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=2 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=3 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=4 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=5 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=6 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=7 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=51 hikey=51 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=8 seq_position=8 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=51 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<master>
+<group> lokey=52 hikey=52 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=7 seq_position=1 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=52 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=52 hikey=52 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=7 seq_position=2 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=52 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=52 hikey=52 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=7 seq_position=3 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=52 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=52 hikey=52 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=7 seq_position=4 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=52 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=52 hikey=52 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=7 seq_position=5 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=52 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=52 hikey=52 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=7 seq_position=6 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=52 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200
+<group> lokey=52 hikey=52 lohdcc80=0.007874016 sustain_sw=off sostenuto_sw=off seq_length=7 seq_position=7 amp_veltrack=0 fil1_type=lpf_1p cutoff1=24000 pitch_keycenter=52 amplitude_oncc7=100 amplitude_curvecc7=4 pan_oncc10=100 pan_curvecc10=1 amplitude_oncc80=200

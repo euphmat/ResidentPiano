@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Tubular Bells 2.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=30 sample=Tubular Bells 2/TB_hit_C4_v2_1.wav lokey=48 hikey=59 hivel=83 volume=25.057604
+<region> ampeg_attack=0.004 ampeg_release=30 sample=Tubular Bells 2/TB_hit_C4_v4_1.wav lokey=48 hikey=59 lovel=84 volume=8.123357
+<region> ampeg_attack=0.004 ampeg_release=30 sample=Tubular Bells 2/TB_hit_F5_v2_2.wav lokey=80 hikey=89 hivel=83 volume=20.739006 pitch_keycenter=77
+<region> ampeg_attack=0.004 ampeg_release=30 sample=Tubular Bells 2/TB_hit_F5_v4_1.wav lokey=80 hikey=89 lovel=84 volume=6.808567 pitch_keycenter=77

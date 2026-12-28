@@ -1,0 +1,24 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "fashionbass.sfz"
+
+<control>
+<global>
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_pp_rr3.wav hivel=40 lorand=0.666 amp_velcurve_40=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_p_rr3.wav lovel=41 hivel=65 lorand=0.666 amp_velcurve_65=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_mf_rr3.wav lovel=66 hivel=85 lorand=0.666 amp_velcurve_85=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_f_rr3.wav lovel=86 hivel=110 lorand=0.666 amp_velcurve_110=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_ff_rr3.wav lovel=111 lorand=0.666
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_pp_rr2.wav hivel=40 lorand=0.333 hirand=0.666 amp_velcurve_40=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_p_rr2.wav lovel=41 hivel=65 lorand=0.333 hirand=0.666 amp_velcurve_65=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_mf_rr2.wav lovel=66 hivel=85 lorand=0.333 hirand=0.666 amp_velcurve_85=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_f_rr2.wav lovel=86 hivel=110 lorand=0.333 hirand=0.666 amp_velcurve_110=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_ff_rr2.wav lovel=111 lorand=0.333 hirand=0.666
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_pp_rr1.wav hivel=40 hirand=0.333 amp_velcurve_40=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_p_rr1.wav lovel=41 hivel=65 hirand=0.333 amp_velcurve_65=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_mf_rr1.wav lovel=66 hivel=85 hirand=0.333 amp_velcurve_85=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_f_rr1.wav lovel=86 hivel=110 hirand=0.333 amp_velcurve_110=1
+<region> lokey=73 hikey=81 pitch_keycenter=69 ampeg_release=0.05 sample=notes/a4_ff_rr1.wav lovel=111 hirand=0.333
+<region> lokey=73 hikey=81 trigger=release volume=-8 rt_decay=5 pitch_keycenter=69 ampeg_release=0.15 sample=release/a4_release_rr4.wav lorand=0.75
+<region> lokey=73 hikey=81 trigger=release volume=-8 rt_decay=5 pitch_keycenter=69 ampeg_release=0.15 sample=release/a4_release_rr3.wav lorand=0.5 hirand=0.75
+<region> lokey=73 hikey=81 trigger=release volume=-8 rt_decay=5 pitch_keycenter=69 ampeg_release=0.15 sample=release/a4_release_rr2.wav lorand=0.25 hirand=0.5
+<region> lokey=73 hikey=81 trigger=release volume=-8 rt_decay=5 pitch_keycenter=69 ampeg_release=0.15 sample=release/a4_release_rr1.wav hirand=0.25

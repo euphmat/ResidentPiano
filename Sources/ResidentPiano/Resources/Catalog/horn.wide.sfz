@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "FHornSus.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.001 ampeg_release=0.7 ampeg_dynamic=on sample=Brass/F Horn/sus/MOHorn_sus_A0_v1_1.wav lokey=21 hikey=32 volume=11 pitch_keycenter=33
+<region> ampeg_attack=0.001 ampeg_release=0.7 ampeg_dynamic=on sample=Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav lokey=78 hikey=89 volume=11 pitch_keycenter=77

@@ -1,0 +1,7 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "SynthBass2 20210405.sfz"
+
+<control>
+<global>
+<region> ampeg_release=0.5 sample=samples/C2.flac lokey=24 hikey=27 pitch_keycenter=36
+<region> ampeg_release=0.5 sample=samples/C6.flac lokey=89 hikey=96 pitch_keycenter=84

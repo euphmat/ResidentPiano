@@ -1,0 +1,899 @@
+// ストリングスのピチカート（コントラバス・チェロ・ビオラ・バイオリンを鍵盤に並べたもの）
+// 音源: VSCO 2 Community Edition (CC0 1.0) — Versilian Studios
+// scripts/build_overlays.py が作る。手で編集しない。
+
+<global>
+ampeg_attack=0.001
+ampeg_release=4.0
+
+<group> // ContrabassPizz.sfz
+group_volume=0.0
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav
+lokey=33
+hikey=34
+pitch_keycenter=34
+lovel=0
+hivel=62
+volume=22.0
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav
+lokey=35
+hikey=35
+pitch_keycenter=36
+lovel=0
+hivel=62
+volume=21.6
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav
+lokey=24
+hikey=28
+pitch_keycenter=28
+lovel=0
+hivel=62
+volume=28.7
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav
+lokey=29
+hikey=30
+pitch_keycenter=30
+lovel=0
+hivel=62
+volume=32.8
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr1.wav
+lokey=31
+hikey=32
+pitch_keycenter=31
+lovel=0
+hivel=62
+volume=32.0
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v3_rr1.wav
+lokey=33
+hikey=34
+pitch_keycenter=34
+lovel=63
+hivel=127
+volume=6.6
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr1.wav
+lokey=35
+hikey=35
+pitch_keycenter=36
+lovel=63
+hivel=127
+volume=12.4
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr1.wav
+lokey=24
+hikey=28
+pitch_keycenter=28
+lovel=63
+hivel=127
+volume=7.1
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v3_rr1.wav
+lokey=29
+hikey=30
+pitch_keycenter=30
+lovel=63
+hivel=127
+volume=12.6
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr1.wav
+lokey=31
+hikey=32
+pitch_keycenter=31
+lovel=63
+hivel=127
+volume=13.5
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr2.wav
+lokey=33
+hikey=34
+pitch_keycenter=34
+lovel=0
+hivel=62
+volume=19.4
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr2.wav
+lokey=35
+hikey=35
+pitch_keycenter=36
+lovel=0
+hivel=62
+volume=17.6
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr2.wav
+lokey=24
+hikey=28
+pitch_keycenter=28
+lovel=0
+hivel=62
+volume=25.4
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr2.wav
+lokey=29
+hikey=30
+pitch_keycenter=30
+lovel=0
+hivel=62
+volume=28.2
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr2.wav
+lokey=31
+hikey=32
+pitch_keycenter=31
+lovel=0
+hivel=62
+volume=25.5
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v3_rr2.wav
+lokey=33
+hikey=34
+pitch_keycenter=34
+lovel=63
+hivel=127
+volume=10.9
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr2.wav
+lokey=35
+hikey=35
+pitch_keycenter=36
+lovel=63
+hivel=127
+volume=13.3
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr2.wav
+lokey=24
+hikey=28
+pitch_keycenter=28
+lovel=63
+hivel=127
+volume=9.5
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v3_rr2.wav
+lokey=29
+hikey=30
+pitch_keycenter=30
+lovel=63
+hivel=127
+volume=10.4
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr2.wav
+lokey=31
+hikey=32
+pitch_keycenter=31
+lovel=63
+hivel=127
+volume=11.3
+
+<group> // CelloEnsPizz.sfz
+group_volume=0.0
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav
+lokey=45
+hikey=48
+pitch_keycenter=47
+lovel=0
+hivel=62
+volume=16.0
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav
+lokey=36
+hikey=37
+pitch_keycenter=36
+lovel=0
+hivel=62
+volume=15.1
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=0
+hivel=62
+volume=23.0
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=0
+hivel=62
+volume=22.1
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=0
+hivel=62
+volume=16.3
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=0
+hivel=62
+volume=12.9
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_B1_v2_RR1.wav
+lokey=45
+hikey=48
+pitch_keycenter=47
+lovel=63
+hivel=127
+volume=5.7
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_C1_v2_RR1.wav
+lokey=36
+hikey=37
+pitch_keycenter=36
+lovel=63
+hivel=127
+volume=1.1
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_D2_v2_RR1.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=63
+hivel=127
+volume=2.8
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_E1_v2_RR1.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=63
+hivel=127
+volume=10.0
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_F2_v2_RR1.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=63
+hivel=127
+volume=5.4
+<region>
+seq_length=2
+seq_position=1
+sample=Strings/Cello Section/pizzT/pizzT_G1_v2_RR1.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=63
+hivel=127
+volume=3.3
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_B1_v1_RR2.wav
+lokey=45
+hikey=48
+pitch_keycenter=47
+lovel=0
+hivel=62
+volume=17.0
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_C1_v1_RR2.wav
+lokey=36
+hikey=37
+pitch_keycenter=36
+lovel=0
+hivel=62
+volume=15.8
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_D2_v1_RR2.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=0
+hivel=62
+volume=13.0
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_E1_v1_RR2.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=0
+hivel=62
+volume=18.9
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_F2_v1_RR2.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=0
+hivel=62
+volume=19.7
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_G1_v1_RR2.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=0
+hivel=62
+volume=11.0
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_B1_v2_RR2.wav
+lokey=45
+hikey=48
+pitch_keycenter=47
+lovel=63
+hivel=127
+volume=5.7
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_C1_v2_RR2.wav
+lokey=36
+hikey=37
+pitch_keycenter=36
+lovel=63
+hivel=127
+volume=3.9
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_D2_v2_RR2.wav
+lokey=49
+hikey=51
+pitch_keycenter=50
+lovel=63
+hivel=127
+volume=9.1
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_E1_v2_RR2.wav
+lokey=38
+hikey=41
+pitch_keycenter=40
+lovel=63
+hivel=127
+volume=9.0
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_F2_v2_RR2.wav
+lokey=52
+hikey=54
+pitch_keycenter=53
+lovel=63
+hivel=127
+volume=6.8
+<region>
+seq_length=2
+seq_position=2
+sample=Strings/Cello Section/pizzT/pizzT_G1_v2_RR2.wav
+lokey=42
+hikey=44
+pitch_keycenter=43
+lovel=63
+hivel=127
+volume=9.1
+
+<group> // ViolaEnsPizz.sfz
+group_volume=0.0
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_B2_v1_rr1.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=0
+hivel=62
+volume=14.8
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_D3_v1_rr1.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=0
+hivel=62
+volume=22.3
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_F3_v1_rr1.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=0
+hivel=62
+volume=16.3
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_G2_v1_rr1.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=0
+hivel=62
+volume=21.8
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_B2_v2_rr1.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=63
+hivel=127
+volume=-1.8
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_D3_v2_rr1.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=63
+hivel=127
+volume=2.9
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_F3_v2_rr1.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=63
+hivel=127
+volume=4.7
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_G2_v2_rr1.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=63
+hivel=127
+volume=6.0
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_B2_v1_rr2.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=0
+hivel=62
+volume=13.9
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_D3_v1_rr2.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=0
+hivel=62
+volume=18.7
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_F3_v1_rr2.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=0
+hivel=62
+volume=14.1
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_G2_v1_rr2.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=0
+hivel=62
+volume=23.3
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_B2_v2_rr2.wav
+lokey=57
+hikey=60
+pitch_keycenter=59
+lovel=63
+hivel=127
+volume=3.0
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_D3_v2_rr2.wav
+lokey=61
+hikey=63
+pitch_keycenter=62
+lovel=63
+hivel=127
+volume=3.0
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_F3_v2_rr2.wav
+lokey=64
+hikey=66
+pitch_keycenter=65
+lovel=63
+hivel=127
+volume=4.1
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Viola Section/pizz/ViolaEns_pizz_G2_v2_rr2.wav
+lokey=55
+hikey=56
+pitch_keycenter=55
+lovel=63
+hivel=127
+volume=9.0
+
+<group> // ViolinEnsPizz.sfz
+group_volume=0.0
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr1.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=0
+hivel=62
+volume=22.4
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v1_rr1.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=0
+hivel=62
+volume=24.9
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr1.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=0
+hivel=62
+volume=9.7
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v1_rr1.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=0
+hivel=62
+volume=20.2
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v1_rr1.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=0
+hivel=62
+volume=17.1
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v1_rr1.wav
+lokey=67
+hikey=67
+pitch_keycenter=66
+lovel=0
+hivel=62
+volume=17.7
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v1_rr1.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=0
+hivel=62
+volume=27.2
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v2_rr1.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=63
+hivel=127
+volume=3.4
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v2_rr1.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=63
+hivel=127
+volume=5.1
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v2_rr1.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=63
+hivel=127
+volume=1.0
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v2_rr1.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=63
+hivel=127
+volume=5.8
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v2_rr1.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=63
+hivel=127
+volume=6.0
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v2_rr1.wav
+lokey=67
+hikey=67
+pitch_keycenter=66
+lovel=63
+hivel=127
+volume=7.3
+<region>
+lorand=0.0
+hirand=0.5
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v2_rr1.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=63
+hivel=127
+volume=6.7
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr2.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=0
+hivel=62
+volume=21.9
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v1_rr2.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=0
+hivel=62
+volume=26.9
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr2.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=0
+hivel=62
+volume=12.3
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v1_rr2.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=0
+hivel=62
+volume=16.9
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v1_rr2.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=0
+hivel=62
+volume=13.9
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v1_rr2.wav
+lokey=67
+hikey=67
+pitch_keycenter=66
+lovel=0
+hivel=62
+volume=20.3
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v1_rr2.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=0
+hivel=62
+volume=23.2
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v2_rr2.wav
+lokey=68
+hikey=70
+pitch_keycenter=69
+lovel=63
+hivel=127
+volume=8.5
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v2_rr2.wav
+lokey=81
+hikey=84
+pitch_keycenter=83
+lovel=63
+hivel=127
+volume=5.5
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v2_rr2.wav
+lokey=71
+hikey=73
+pitch_keycenter=72
+lovel=63
+hivel=127
+volume=0.1
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v2_rr2.wav
+lokey=85
+hikey=98
+pitch_keycenter=86
+lovel=63
+hivel=127
+volume=4.8
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v2_rr2.wav
+lokey=74
+hikey=77
+pitch_keycenter=76
+lovel=63
+hivel=127
+volume=5.6
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v2_rr2.wav
+lokey=67
+hikey=67
+pitch_keycenter=66
+lovel=63
+hivel=127
+volume=9.6
+<region>
+lorand=0.5
+hirand=1.0
+sample=Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v2_rr2.wav
+lokey=78
+hikey=80
+pitch_keycenter=79
+lovel=63
+hivel=127
+volume=5.8

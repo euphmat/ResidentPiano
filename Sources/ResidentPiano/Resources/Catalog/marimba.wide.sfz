@@ -1,0 +1,11 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Marimba.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Marimba/Marimba_hit_Outrigger_F1_soft_01.wav offset=22 lokey=29 hikey=40 hivel=83 volume=34.43655 xfout_lovel=0 xfout_hivel=83 pitch_keycenter=41
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Marimba/Marimba_hit_Outrigger_F1_med_01.wav lokey=29 hikey=40 volume=23.636465 xfin_hivel=83 xfout_lovel=84 pitch_keycenter=41
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Marimba/Marimba_hit_Outrigger_F1_loud_01.wav lokey=29 hikey=40 lovel=84 volume=19.5705 xfin_lovel=84 xfin_hivel=127 pitch_keycenter=41
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Marimba/Marimba_hit_Outrigger_C6_soft_01.wav lokey=98 hikey=108 hivel=83 volume=49.199776 xfout_lovel=0 xfout_hivel=83 pitch_keycenter=96
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Marimba/Marimba_hit_Outrigger_C6_med_01.wav lokey=98 hikey=108 volume=39.395382 xfin_hivel=83 xfout_lovel=84 pitch_keycenter=96
+<region> ampeg_attack=0.004 ampeg_release=15 sample=Marimba/Marimba_hit_Outrigger_C6_loud_01.wav lokey=98 hikey=108 lovel=84 volume=18.808449 xfin_lovel=84 xfin_hivel=127 pitch_keycenter=96

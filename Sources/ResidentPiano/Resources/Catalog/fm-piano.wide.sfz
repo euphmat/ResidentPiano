@@ -1,0 +1,8 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "TX81Z - FM Piano.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=0.1 sample=TX81Z/FM Piano/FMPiano_C0_vl1.wav lokey=21 hikey=23 hivel=65 volume=17.08277 pitch_keycenter=24 pitch=-3
+<region> ampeg_attack=0.004 ampeg_release=0.1 sample=TX81Z/FM Piano/FMPiano_C0_vl2.wav lokey=21 hikey=23 lovel=66 hivel=99 volume=11.650327 pitch_keycenter=24 pitch=-2
+<region> ampeg_attack=0.004 ampeg_release=0.1 sample=TX81Z/FM Piano/FMPiano_C0_vl3.wav lokey=21 hikey=23 lovel=100 volume=9.147053 pitch_keycenter=24 pitch=-2

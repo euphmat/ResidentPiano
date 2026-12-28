@@ -1,0 +1,9 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "Ocarina, Typical - SusVib.sfz"
+
+<control>
+<global>
+<region> ampeg_attack=0.004 ampeg_release=0.2 sample=Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_A3.wav lokey=57 hikey=68 volume=2.421947 pitch_keycenter=69 pitch=-10
+<region> trigger=release ampeg_attack=0.1 ampeg_release=0.3 sample=Ocarina, Typical/Releases/SusVib/StdOcarina_SusVib_A3_rel.wav lokey=57 hikey=68 volume=3.779786 pitch_keycenter=69 pitch=58
+<region> ampeg_attack=0.004 ampeg_release=0.2 sample=Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_C5.wav lokey=87 hikey=96 volume=1.380054 pitch_keycenter=84 pitch=-9
+<region> trigger=release ampeg_attack=0.1 ampeg_release=0.3 sample=Ocarina, Typical/Releases/SusVib/StdOcarina_SusVib_C5_rel.wav lokey=87 hikey=96 volume=6.231957 pitch_keycenter=84 pitch=40

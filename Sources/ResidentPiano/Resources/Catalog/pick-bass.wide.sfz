@@ -1,0 +1,17 @@
+// 音がない鍵盤を近くの録音で鳴らすもの。scripts/build_catalog.py が作る。手で編集しない。
+#include "linguine.sfz"
+
+<control>
+<global>
+<region> lokey=25 hikey=32 hivel=47 amp_velcurve_47=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl1_rr1.wav hirand=0.25
+<region> lokey=25 hikey=32 hivel=47 amp_velcurve_47=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl1_rr2.wav lorand=0.25 hirand=0.5
+<region> lokey=25 hikey=32 hivel=47 amp_velcurve_47=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl1_rr3.wav lorand=0.5 hirand=0.75
+<region> lokey=25 hikey=32 hivel=47 amp_velcurve_47=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl1_rr4.wav lorand=0.75
+<region> lokey=25 hikey=32 lovel=48 hivel=95 amp_velcurve_95=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl2_rr1.wav hirand=0.25
+<region> lokey=25 hikey=32 lovel=48 hivel=95 amp_velcurve_95=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl2_rr2.wav lorand=0.25 hirand=0.5
+<region> lokey=25 hikey=32 lovel=48 hivel=95 amp_velcurve_95=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl2_rr3.wav lorand=0.5 hirand=0.75
+<region> lokey=25 hikey=32 lovel=48 hivel=95 amp_velcurve_95=1 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl2_rr4.wav lorand=0.75
+<region> lokey=25 hikey=32 lovel=96 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl3_rr1.wav hirand=0.25
+<region> lokey=25 hikey=32 lovel=96 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl3_rr2.wav lorand=0.25 hirand=0.5
+<region> lokey=25 hikey=32 lovel=96 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl3_rr3.wav lorand=0.5 hirand=0.75
+<region> lokey=25 hikey=32 lovel=96 pitch_keycenter=37 pitch=10 ampeg_release=0.25 sample=samples/linguine/db2_vl3_rr4.wav lorand=0.75
